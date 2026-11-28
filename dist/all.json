@@ -2,57 +2,6 @@
   "schemaVersion": 2,
   "mediaSources": [
     {
-      "id": "aniyuan-2kdm",
-      "factoryId": "web-selector",
-      "version": 2,
-      "arguments": {
-        "name": "mutefun (mutedm.com)",
-        "description": "站点 mutedm.com。（来源：Kazumi 规则 mutefun v1.6，自动转换）",
-        "iconUrl": "https://www.mutedm.com/favicon.ico",
-        "searchConfig": {
-          "searchUseOnlyFirstWord": true,
-          "searchRemoveSpecial": true,
-          "searchUseSubjectNamesCount": 1,
-          "rawBaseUrl": "",
-          "requestInterval": 3000,
-          "searchUrl": "https://www.mutedm.com/search?q={keyword}",
-          "subjectFormatId": "indexed",
-          "selectorSubjectFormatIndexed": {
-            "selectNames": "section[class*=\"search-results-section\"] a[class*=\"video-card\"] span[class*=\"video-card-title\"]",
-            "selectLinks": "section[class*=\"search-results-section\"] a[class*=\"video-card\"]",
-            "preferShorterName": true
-          },
-          "channelFormatId": "no-channel",
-          "selectorChannelFormatNoChannel": {
-            "selectEpisodes": "div[class*=\"episode-panel\"] div[class*=\"episode-list\"] a",
-            "selectEpisodeLinks": "",
-            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
-          },
-          "defaultResolution": "1080P",
-          "defaultSubtitleLanguage": "CHS",
-          "onlySupportsPlayers": [],
-          "filterByEpisodeSort": true,
-          "filterBySubjectName": true,
-          "selectMedia": {
-            "distinguishSubjectName": true,
-            "distinguishChannelName": false
-          },
-          "matchVideo": {
-            "enableNestedUrl": false,
-            "matchNestedUrl": "$^",
-            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-            "cookies": "quality=1080",
-            "addHeadersToVideo": {
-              "referer": ""
-            },
-            "scanDomMediaUrls": true
-          }
-        },
-        "tier": 4,
-        "channelTiers": {}
-      }
-    },
-    {
       "id": "aniyuan-5dm",
       "factoryId": "web-selector",
       "version": 2,
@@ -261,60 +210,6 @@
         },
         "tier": 3,
         "channelTiers": {}
-      }
-    },
-    {
-      "id": "aniyuan-akianime",
-      "factoryId": "web-selector",
-      "version": 2,
-      "arguments": {
-        "name": "萌番 AkiAnime",
-        "description": "萌番 AkiAnime 动漫源，源网址 https://www.akianime.com/。（来源：AniBaka 规则 akianime rev 8，自动转换）",
-        "iconUrl": "https://www.akianime.com/template/dsn2/static/img/ico.png",
-        "searchConfig": {
-          "searchUrl": "https://www.akianime.com/bgmsearch/{keyword}-------------.html",
-          "searchUseOnlyFirstWord": true,
-          "searchRemoveSpecial": true,
-          "searchUseSubjectNamesCount": 1,
-          "rawBaseUrl": "https://www.akianime.com",
-          "requestInterval": 3000,
-          "subjectFormatId": "a",
-          "selectorSubjectFormatA": {
-            "selectLists": ".vod-detail.search-list a",
-            "preferShorterName": true
-          },
-          "channelFormatId": "index-grouped",
-          "selectorChannelFormatFlattened": {
-            "selectChannelNames": ".anthology-tab a.swiper-slide",
-            "selectEpisodeLists": "ul.anthology-list-play",
-            "selectEpisodesFromList": "a"
-          },
-          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-          "defaultResolution": "1080P",
-          "defaultSubtitleLanguage": "CHS",
-          "onlySupportsPlayers": [],
-          "filterByEpisodeSort": true,
-          "filterBySubjectName": true,
-          "selectMedia": {
-            "distinguishSubjectName": true,
-            "distinguishChannelName": true
-          },
-          "matchVideo": {
-            "enableNestedUrl": false,
-            "matchNestedUrl": "$^",
-            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-            "cookies": "quality=1080",
-            "addHeadersToVideo": {
-              "referer": "https://www.akianime.com/"
-            },
-            "scanDomMediaUrls": true
-          }
-        },
-        "tier": 1,
-        "channelTiers": {
-          "超高画三线": 5,
-          "【高画2】B站片源-App专享": 5
-        }
       }
     },
     {
@@ -536,22 +431,81 @@
         "description": "站点 sbdl.cc。（来源：Kazumi 规则 dalvdm v1.2，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-dalvdm.png",
         "searchConfig": {
+          "channelFormatId": "index-grouped",
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "filterByEpisodeSort": true,
+          "filterBySubjectName": true,
+          "matchVideo": {
+            "addHeadersToVideo": {
+              "referer": ""
+            },
+            "cookies": "quality=1080",
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
+            "scanDomMediaUrls": true
+          },
+          "onlySupportsPlayers": [],
+          "rawBaseUrl": "",
+          "requestInterval": 3000,
+          "searchRemoveSpecial": true,
+          "searchUrl": "https://www.sbdl.cc/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "searchUseOnlyFirstWord": true,
+          "searchUseSubjectNamesCount": 1,
+          "selectMedia": {
+            "distinguishChannelName": true,
+            "distinguishSubjectName": true
+          },
+          "selectorChannelFormatFlattened": {
+            "matchChannelName": "^(?<ch>.+)$",
+            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+            "selectChannelNames": ".swiper-slide",
+            "selectEpisodeLinksFromList": "",
+            "selectEpisodeLists": "div[id^=\"playlist\"][class*=\"lists-box\"]",
+            "selectEpisodesFromList": "a"
+          },
+          "selectorChannelFormatNoChannel": {
+            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+            "selectEpisodeLinks": "",
+            "selectEpisodes": "div[id^=\"playlist\"][class*=\"lists-box\"] a[href*=\"/index.php/vod/play/\"]"
+          },
+          "selectorSubjectFormatJsonPathIndexed": {
+            "linkTemplate": "/index.php/vod/detail/id/{value}.html",
+            "preferShorterName": true,
+            "selectLinks": "$.list[*]['id']",
+            "selectNames": "$.list[*]['name']"
+          },
+          "subjectFormatId": "json-path-indexed"
+        },
+        "tier": 1,
+        "channelTiers": {}
+      },
+      "clientVersions": ">=6.3.0"
+    },
+    {
+      "id": "aniyuan-dm84",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "DM84 (dmbus.cc)",
+        "description": "站点 dmbus.cc。（来源：Kazumi 规则 DM84 v1.4，自动转换）",
+        "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-dm84.png",
+        "searchConfig": {
           "searchUseOnlyFirstWord": true,
           "searchRemoveSpecial": true,
           "searchUseSubjectNamesCount": 1,
           "rawBaseUrl": "",
           "requestInterval": 3000,
-          "searchUrl": "https://www.sbdl.cc/index.php/ajax/suggest?mid=1&wd={keyword}",
-          "subjectFormatId": "json-path-indexed",
-          "selectorSubjectFormatJsonPathIndexed": {
-            "selectLinks": "$.list[*]['id']",
-            "selectNames": "$.list[*]['name']",
-            "linkTemplate": "/index.php/vod/detail/id/{value}.html",
+          "searchUrl": "https://dmbus.cc/s----------.html?wd={keyword}",
+          "subjectFormatId": "a",
+          "selectorSubjectFormatA": {
+            "selectLists": "div > div:nth-of-type(3) > ul > li div > a:nth-of-type(2)",
             "preferShorterName": true
           },
-          "channelFormatId": "index-grouped",
+          "channelFormatId": "no-channel",
           "selectorChannelFormatNoChannel": {
-            "selectEpisodes": "div[id^=\"playlist\"][class*=\"lists-box\"] a[href*=\"/index.php/vod/play/\"]",
+            "selectEpisodes": "div > div:nth-of-type(4) > div > ul li > a",
             "selectEpisodeLinks": "",
             "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
           },
@@ -562,7 +516,7 @@
           "filterBySubjectName": true,
           "selectMedia": {
             "distinguishSubjectName": true,
-            "distinguishChannelName": true
+            "distinguishChannelName": false
           },
           "matchVideo": {
             "enableNestedUrl": false,
@@ -571,70 +525,6 @@
             "cookies": "quality=1080",
             "addHeadersToVideo": {
               "referer": ""
-            },
-            "scanDomMediaUrls": true
-          },
-          "selectorChannelFormatFlattened": {
-            "matchChannelName": "^(?<ch>.+)$",
-            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
-            "selectChannelNames": ".swiper-slide",
-            "selectEpisodeLinksFromList": "",
-            "selectEpisodeLists": "div[id^=\"playlist\"][class*=\"lists-box\"]",
-            "selectEpisodesFromList": "a"
-          }
-        },
-        "tier": 1,
-        "channelTiers": {
-          "默认线路": 5,
-          "高速线路2": 5,
-          "超清专线": 5
-        }
-      },
-      "clientVersions": ">=6.3.0"
-    },
-    {
-      "id": "aniyuan-dm84",
-      "factoryId": "web-selector",
-      "version": 2,
-      "arguments": {
-        "name": "DM84 (dmbus.cc)",
-        "description": "DM84 动漫视频源。（来源：AniBaka 规则 dm84 rev 3，自动转换）",
-        "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-dm84.png",
-        "searchConfig": {
-          "searchUrl": "https://dmbus.cc/s----------.html?wd={keyword}",
-          "searchUseOnlyFirstWord": true,
-          "searchRemoveSpecial": true,
-          "searchUseSubjectNamesCount": 1,
-          "rawBaseUrl": "https://dmbus.cc",
-          "requestInterval": 3000,
-          "subjectFormatId": "a",
-          "selectorSubjectFormatA": {
-            "selectLists": "div.item a",
-            "preferShorterName": true
-          },
-          "channelFormatId": "index-grouped",
-          "selectorChannelFormatFlattened": {
-            "selectChannelNames": "ul.tab_control.play_from > li",
-            "selectEpisodeLists": "ul.play_list",
-            "selectEpisodesFromList": "a"
-          },
-          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-          "defaultResolution": "1080P",
-          "defaultSubtitleLanguage": "CHS",
-          "onlySupportsPlayers": [],
-          "filterByEpisodeSort": true,
-          "filterBySubjectName": true,
-          "selectMedia": {
-            "distinguishSubjectName": true,
-            "distinguishChannelName": true
-          },
-          "matchVideo": {
-            "enableNestedUrl": false,
-            "matchNestedUrl": "$^",
-            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-            "cookies": "quality=1080",
-            "addHeadersToVideo": {
-              "referer": "https://dmbus.cc/"
             },
             "scanDomMediaUrls": true
           }
@@ -804,7 +694,7 @@
             "selectEpisodesFromList": "a"
           }
         },
-        "tier": 1,
+        "tier": 2,
         "channelTiers": {}
       },
       "clientVersions": ">=6.3.0"
@@ -814,82 +704,26 @@
       "factoryId": "web-selector",
       "version": 2,
       "arguments": {
-        "name": "Mgnacg 橘子动漫",
-        "description": "Mgnacg 橘子动漫视频源。（来源：AniBaka 规则 mgnacg rev 2，自动转换）",
+        "name": "mgnacg",
+        "description": "站点 mgnacg.com。（来源：Kazumi 规则 mgnacg v1.2，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-mgnacg.png",
-        "searchConfig": {
-          "searchUrl": "https://www.mgnacg.com/index.php/ajax/suggest?mid=1&wd={keyword}&limit=20",
-          "searchUseOnlyFirstWord": true,
-          "searchRemoveSpecial": true,
-          "searchUseSubjectNamesCount": 1,
-          "rawBaseUrl": "https://www.mgnacg.com",
-          "requestInterval": 3000,
-          "subjectFormatId": "json-path-indexed",
-          "selectorSubjectFormatJsonPathIndexed": {
-            "selectLinks": "$.list[*]['id']",
-            "selectNames": "$.list[*]['name']",
-            "preferShorterName": true,
-            "linkTemplate": "/media/{value}/"
-          },
-          "channelFormatId": "index-grouped",
-          "selectorChannelFormatFlattened": {
-            "selectChannelNames": ".anthology-tab a.swiper-slide",
-            "selectEpisodeLists": "ul.anthology-list-play",
-            "selectEpisodesFromList": "a"
-          },
-          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-          "defaultResolution": "1080P",
-          "defaultSubtitleLanguage": "CHS",
-          "onlySupportsPlayers": [],
-          "filterByEpisodeSort": true,
-          "filterBySubjectName": true,
-          "selectMedia": {
-            "distinguishSubjectName": true,
-            "distinguishChannelName": true
-          },
-          "matchVideo": {
-            "enableNestedUrl": false,
-            "matchNestedUrl": "$^",
-            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-            "cookies": "quality=1080",
-            "addHeadersToVideo": {
-              "referer": "https://www.mgnacg.com/"
-            },
-            "scanDomMediaUrls": true
-          }
-        },
-        "tier": 1,
-        "channelTiers": {
-          "新番线路": 5
-        }
-      },
-      "clientVersions": ">=6.3.0"
-    },
-    {
-      "id": "aniyuan-moonci",
-      "factoryId": "web-selector",
-      "version": 2,
-      "arguments": {
-        "name": "moonci",
-        "description": "站点 moonci.com。（来源：Kazumi 规则 moonci v1.1，自动转换）",
-        "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-moonci.png",
         "searchConfig": {
           "searchUseOnlyFirstWord": true,
           "searchRemoveSpecial": true,
           "searchUseSubjectNamesCount": 1,
           "rawBaseUrl": "",
           "requestInterval": 3000,
-          "searchUrl": "https://www.moonci.com/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "searchUrl": "https://www.mgnacg.com/index.php/ajax/suggest?mid=1&wd={keyword}",
           "subjectFormatId": "json-path-indexed",
           "selectorSubjectFormatJsonPathIndexed": {
             "selectLinks": "$.list[*]['id']",
             "selectNames": "$.list[*]['name']",
-            "linkTemplate": "/anime/{value}.html",
+            "linkTemplate": "/media/{value}.html",
             "preferShorterName": true
           },
           "channelFormatId": "index-grouped",
           "selectorChannelFormatNoChannel": {
-            "selectEpisodes": "div[class*=\"hl-play-source\"] ul[class*=\"hl-plays-list\"] a[href*=\"/play/\"]",
+            "selectEpisodes": "ul[class=\"anthology-list-play size\"] li > a",
             "selectEpisodeLinks": "",
             "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
           },
@@ -913,21 +747,78 @@
             "scanDomMediaUrls": true
           },
           "selectorChannelFormatFlattened": {
+            "matchChannelName": "^(?<ch>.+?)\\s*\\d+$",
+            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+            "selectChannelNames": ".anthology-tab > .swiper-wrapper > a",
+            "selectEpisodeLinksFromList": "",
+            "selectEpisodeLists": ".anthology-list > .anthology-list-box",
+            "selectEpisodesFromList": "a"
+          }
+        },
+        "tier": 1,
+        "channelTiers": {
+          "新番线路": 5
+        }
+      },
+      "clientVersions": ">=6.3.0"
+    },
+    {
+      "id": "aniyuan-moonci",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "aafun (moonci.com)",
+        "description": "站点 moonci.com。（来源：Kazumi 规则 aafun v1.2，自动转换）",
+        "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-moonci.png",
+        "searchConfig": {
+          "channelFormatId": "index-grouped",
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "filterByEpisodeSort": true,
+          "filterBySubjectName": true,
+          "matchVideo": {
+            "addHeadersToVideo": {
+              "referer": ""
+            },
+            "cookies": "quality=1080",
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
+            "scanDomMediaUrls": true
+          },
+          "onlySupportsPlayers": [],
+          "rawBaseUrl": "",
+          "requestInterval": 3000,
+          "searchRemoveSpecial": true,
+          "searchUrl": "https://www.moonci.com/search/-------------.html?wd={keyword}&submit=",
+          "searchUseOnlyFirstWord": true,
+          "searchUseSubjectNamesCount": 1,
+          "selectMedia": {
+            "distinguishChannelName": true,
+            "distinguishSubjectName": true
+          },
+          "selectorChannelFormatFlattened": {
             "matchChannelName": "^(?<ch>.+)$",
             "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
             "selectChannelNames": ".hl-plays-from .hl-tabs-btn",
             "selectEpisodeLinksFromList": "",
             "selectEpisodeLists": "#playlist .hl-tabs-box",
             "selectEpisodesFromList": "a"
-          }
+          },
+          "selectorChannelFormatNoChannel": {
+            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+            "selectEpisodeLinks": "",
+            "selectEpisodes": ".hl-plays-list a"
+          },
+          "selectorSubjectFormatA": {
+            "preferShorterName": true,
+            "selectLists": ".hl-item-title a[href*='/anime/']"
+          },
+          "subjectFormatId": "a"
         },
         "tier": 1,
-        "channelTiers": {
-          "X.2": 5,
-          "X.3": 5
-        }
-      },
-      "clientVersions": ">=6.3.0"
+        "channelTiers": {}
+      }
     },
     {
       "id": "aniyuan-xigua",
@@ -938,11 +829,11 @@
         "description": "西瓜卡通视频源，源网址www.xgcartoon.com。（来源：AniBaka 规则 xigua rev 9，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-xigua.png",
         "searchConfig": {
-          "searchUrl": "https://cn1.xgcartoon.com/search?q={keyword}",
+          "searchUrl": "https://www.xgcartoon.com/search?q={keyword}",
           "searchUseOnlyFirstWord": true,
           "searchRemoveSpecial": true,
           "searchUseSubjectNamesCount": 1,
-          "rawBaseUrl": "https://cn1.xgcartoon.com",
+          "rawBaseUrl": "https://www.xgcartoon.com",
           "requestInterval": 3000,
           "subjectFormatId": "a",
           "selectorSubjectFormatA": {
@@ -969,12 +860,12 @@
             "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
             "cookies": "quality=1080",
             "addHeadersToVideo": {
-              "referer": "https://cn1.xgcartoon.com/"
+              "referer": "https://www.xgcartoon.com/"
             },
             "scanDomMediaUrls": true
           }
         },
-        "tier": 1,
+        "tier": 2,
         "channelTiers": {}
       }
     },
@@ -1042,6 +933,72 @@
       }
     },
     {
+      "id": "aniyuan-akianime",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "akianime",
+        "description": "[选择器已自动修复] 站点 akianime.cc。（来源：Kazumi 规则 akianime v1.4，自动转换）",
+        "iconUrl": "https://www.akianime.cc/favicon.ico",
+        "searchConfig": {
+          "searchUseOnlyFirstWord": true,
+          "searchRemoveSpecial": true,
+          "searchUseSubjectNamesCount": 1,
+          "rawBaseUrl": "",
+          "requestInterval": 3000,
+          "searchUrl": "https://www.akianime.cc/bgmsearch/-------------.html?wd={keyword}",
+          "subjectFormatId": "a",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "div[class=\"vod-detail style-detail cor4 search-list\"] div > div:nth-of-type(2) > a > h3",
+            "selectLinks": "div[class=\"vod-detail style-detail cor4 search-list\"] div > div:nth-of-type(2) > div > div:nth-of-type(1) > a",
+            "preferShorterName": true
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatNoChannel": {
+            "selectEpisodes": ".anthology-list-box a",
+            "selectEpisodeLinks": "",
+            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "filterByEpisodeSort": true,
+          "filterBySubjectName": true,
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
+            "cookies": "quality=1080",
+            "addHeadersToVideo": {
+              "referer": ""
+            },
+            "scanDomMediaUrls": true
+          },
+          "selectorSubjectFormatA": {
+            "selectLists": ".vod-detail a[href]",
+            "preferShorterName": true
+          },
+          "selectorChannelFormatFlattened": {
+            "matchChannelName": "^(?<ch>.+?)\\s*\\d+$",
+            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+            "selectChannelNames": ".anthology-tab > .swiper-wrapper > a",
+            "selectEpisodeLinksFromList": "",
+            "selectEpisodeLists": ".anthology-list > .anthology-list-box",
+            "selectEpisodesFromList": "a"
+          }
+        },
+        "tier": 1,
+        "channelTiers": {
+          "超高画三线": 5,
+          "【高画2】B站片源-App专享": 5
+        }
+      }
+    },
+    {
       "id": "aniyuan-ant",
       "factoryId": "web-selector",
       "version": 2,
@@ -1098,7 +1055,7 @@
       "version": 2,
       "arguments": {
         "name": "baimao (bmddm.com)",
-        "description": "站点 bmddm.com。（来源：纯纯看番社区源 kazumi-baimao v1.0.1，自动转换）",
+        "description": "站点 bmddm.com。（来源：Kazumi 规则 baimao v1.0，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-baimao.png",
         "searchConfig": {
           "searchUseOnlyFirstWord": true,
@@ -1209,7 +1166,7 @@
       "version": 2,
       "arguments": {
         "name": "MXdm (dcc3.com)",
-        "description": "站点 dcc3.com。（来源：纯纯看番社区源 kazumi-mxdm v2.3.1，自动转换）",
+        "description": "站点 dcc3.com。（来源：Kazumi 规则 MXdm v2.4，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-mxdm.png",
         "searchConfig": {
           "searchUseOnlyFirstWord": true,
@@ -1220,12 +1177,12 @@
           "searchUrl": "https://www.dcc3.com/search/?wd={keyword}",
           "subjectFormatId": "a",
           "selectorSubjectFormatA": {
-            "selectLists": "div:nth-of-type(3) > ul > li h3 > a",
+            "selectLists": "div[class*=\"search\"] > ul > li h3 > a",
             "preferShorterName": true
           },
           "channelFormatId": "no-channel",
           "selectorChannelFormatNoChannel": {
-            "selectEpisodes": "div:nth-of-type(4) > div > div > ul li > a",
+            "selectEpisodes": "div[class=\"playlist\"] > div[class=\"row\"] > ul li > a",
             "selectEpisodeLinks": "",
             "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
           },
@@ -1432,57 +1389,6 @@
   ],
   "exportedMediaSourceDataList": {
     "mediaSources": [
-      {
-        "id": "aniyuan-2kdm",
-        "factoryId": "web-selector",
-        "version": 2,
-        "arguments": {
-          "name": "mutefun (mutedm.com)",
-          "description": "站点 mutedm.com。（来源：Kazumi 规则 mutefun v1.6，自动转换）",
-          "iconUrl": "https://www.mutedm.com/favicon.ico",
-          "searchConfig": {
-            "searchUseOnlyFirstWord": true,
-            "searchRemoveSpecial": true,
-            "searchUseSubjectNamesCount": 1,
-            "rawBaseUrl": "",
-            "requestInterval": 3000,
-            "searchUrl": "https://www.mutedm.com/search?q={keyword}",
-            "subjectFormatId": "indexed",
-            "selectorSubjectFormatIndexed": {
-              "selectNames": "section[class*=\"search-results-section\"] a[class*=\"video-card\"] span[class*=\"video-card-title\"]",
-              "selectLinks": "section[class*=\"search-results-section\"] a[class*=\"video-card\"]",
-              "preferShorterName": true
-            },
-            "channelFormatId": "no-channel",
-            "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "div[class*=\"episode-panel\"] div[class*=\"episode-list\"] a",
-              "selectEpisodeLinks": "",
-              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
-            },
-            "defaultResolution": "1080P",
-            "defaultSubtitleLanguage": "CHS",
-            "onlySupportsPlayers": [],
-            "filterByEpisodeSort": true,
-            "filterBySubjectName": true,
-            "selectMedia": {
-              "distinguishSubjectName": true,
-              "distinguishChannelName": false
-            },
-            "matchVideo": {
-              "enableNestedUrl": false,
-              "matchNestedUrl": "$^",
-              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-              "cookies": "quality=1080",
-              "addHeadersToVideo": {
-                "referer": ""
-              },
-              "scanDomMediaUrls": true
-            }
-          },
-          "tier": 4,
-          "channelTiers": {}
-        }
-      },
       {
         "id": "aniyuan-5dm",
         "factoryId": "web-selector",
@@ -1692,60 +1598,6 @@
           },
           "tier": 3,
           "channelTiers": {}
-        }
-      },
-      {
-        "id": "aniyuan-akianime",
-        "factoryId": "web-selector",
-        "version": 2,
-        "arguments": {
-          "name": "萌番 AkiAnime",
-          "description": "萌番 AkiAnime 动漫源，源网址 https://www.akianime.com/。（来源：AniBaka 规则 akianime rev 8，自动转换）",
-          "iconUrl": "https://www.akianime.com/template/dsn2/static/img/ico.png",
-          "searchConfig": {
-            "searchUrl": "https://www.akianime.com/bgmsearch/{keyword}-------------.html",
-            "searchUseOnlyFirstWord": true,
-            "searchRemoveSpecial": true,
-            "searchUseSubjectNamesCount": 1,
-            "rawBaseUrl": "https://www.akianime.com",
-            "requestInterval": 3000,
-            "subjectFormatId": "a",
-            "selectorSubjectFormatA": {
-              "selectLists": ".vod-detail.search-list a",
-              "preferShorterName": true
-            },
-            "channelFormatId": "index-grouped",
-            "selectorChannelFormatFlattened": {
-              "selectChannelNames": ".anthology-tab a.swiper-slide",
-              "selectEpisodeLists": "ul.anthology-list-play",
-              "selectEpisodesFromList": "a"
-            },
-            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "defaultResolution": "1080P",
-            "defaultSubtitleLanguage": "CHS",
-            "onlySupportsPlayers": [],
-            "filterByEpisodeSort": true,
-            "filterBySubjectName": true,
-            "selectMedia": {
-              "distinguishSubjectName": true,
-              "distinguishChannelName": true
-            },
-            "matchVideo": {
-              "enableNestedUrl": false,
-              "matchNestedUrl": "$^",
-              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-              "cookies": "quality=1080",
-              "addHeadersToVideo": {
-                "referer": "https://www.akianime.com/"
-              },
-              "scanDomMediaUrls": true
-            }
-          },
-          "tier": 1,
-          "channelTiers": {
-            "超高画三线": 5,
-            "【高画2】B站片源-App专享": 5
-          }
         }
       },
       {
@@ -1967,22 +1819,81 @@
           "description": "站点 sbdl.cc。（来源：Kazumi 规则 dalvdm v1.2，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-dalvdm.png",
           "searchConfig": {
+            "channelFormatId": "index-grouped",
+            "defaultResolution": "1080P",
+            "defaultSubtitleLanguage": "CHS",
+            "filterByEpisodeSort": true,
+            "filterBySubjectName": true,
+            "matchVideo": {
+              "addHeadersToVideo": {
+                "referer": ""
+              },
+              "cookies": "quality=1080",
+              "enableNestedUrl": false,
+              "matchNestedUrl": "$^",
+              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
+              "scanDomMediaUrls": true
+            },
+            "onlySupportsPlayers": [],
+            "rawBaseUrl": "",
+            "requestInterval": 3000,
+            "searchRemoveSpecial": true,
+            "searchUrl": "https://www.sbdl.cc/index.php/ajax/suggest?mid=1&wd={keyword}",
+            "searchUseOnlyFirstWord": true,
+            "searchUseSubjectNamesCount": 1,
+            "selectMedia": {
+              "distinguishChannelName": true,
+              "distinguishSubjectName": true
+            },
+            "selectorChannelFormatFlattened": {
+              "matchChannelName": "^(?<ch>.+)$",
+              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+              "selectChannelNames": ".swiper-slide",
+              "selectEpisodeLinksFromList": "",
+              "selectEpisodeLists": "div[id^=\"playlist\"][class*=\"lists-box\"]",
+              "selectEpisodesFromList": "a"
+            },
+            "selectorChannelFormatNoChannel": {
+              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+              "selectEpisodeLinks": "",
+              "selectEpisodes": "div[id^=\"playlist\"][class*=\"lists-box\"] a[href*=\"/index.php/vod/play/\"]"
+            },
+            "selectorSubjectFormatJsonPathIndexed": {
+              "linkTemplate": "/index.php/vod/detail/id/{value}.html",
+              "preferShorterName": true,
+              "selectLinks": "$.list[*]['id']",
+              "selectNames": "$.list[*]['name']"
+            },
+            "subjectFormatId": "json-path-indexed"
+          },
+          "tier": 1,
+          "channelTiers": {}
+        },
+        "clientVersions": ">=6.3.0"
+      },
+      {
+        "id": "aniyuan-dm84",
+        "factoryId": "web-selector",
+        "version": 2,
+        "arguments": {
+          "name": "DM84 (dmbus.cc)",
+          "description": "站点 dmbus.cc。（来源：Kazumi 规则 DM84 v1.4，自动转换）",
+          "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-dm84.png",
+          "searchConfig": {
             "searchUseOnlyFirstWord": true,
             "searchRemoveSpecial": true,
             "searchUseSubjectNamesCount": 1,
             "rawBaseUrl": "",
             "requestInterval": 3000,
-            "searchUrl": "https://www.sbdl.cc/index.php/ajax/suggest?mid=1&wd={keyword}",
-            "subjectFormatId": "json-path-indexed",
-            "selectorSubjectFormatJsonPathIndexed": {
-              "selectLinks": "$.list[*]['id']",
-              "selectNames": "$.list[*]['name']",
-              "linkTemplate": "/index.php/vod/detail/id/{value}.html",
+            "searchUrl": "https://dmbus.cc/s----------.html?wd={keyword}",
+            "subjectFormatId": "a",
+            "selectorSubjectFormatA": {
+              "selectLists": "div > div:nth-of-type(3) > ul > li div > a:nth-of-type(2)",
               "preferShorterName": true
             },
-            "channelFormatId": "index-grouped",
+            "channelFormatId": "no-channel",
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "div[id^=\"playlist\"][class*=\"lists-box\"] a[href*=\"/index.php/vod/play/\"]",
+              "selectEpisodes": "div > div:nth-of-type(4) > div > ul li > a",
               "selectEpisodeLinks": "",
               "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
             },
@@ -1993,7 +1904,7 @@
             "filterBySubjectName": true,
             "selectMedia": {
               "distinguishSubjectName": true,
-              "distinguishChannelName": true
+              "distinguishChannelName": false
             },
             "matchVideo": {
               "enableNestedUrl": false,
@@ -2002,70 +1913,6 @@
               "cookies": "quality=1080",
               "addHeadersToVideo": {
                 "referer": ""
-              },
-              "scanDomMediaUrls": true
-            },
-            "selectorChannelFormatFlattened": {
-              "matchChannelName": "^(?<ch>.+)$",
-              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
-              "selectChannelNames": ".swiper-slide",
-              "selectEpisodeLinksFromList": "",
-              "selectEpisodeLists": "div[id^=\"playlist\"][class*=\"lists-box\"]",
-              "selectEpisodesFromList": "a"
-            }
-          },
-          "tier": 1,
-          "channelTiers": {
-            "默认线路": 5,
-            "高速线路2": 5,
-            "超清专线": 5
-          }
-        },
-        "clientVersions": ">=6.3.0"
-      },
-      {
-        "id": "aniyuan-dm84",
-        "factoryId": "web-selector",
-        "version": 2,
-        "arguments": {
-          "name": "DM84 (dmbus.cc)",
-          "description": "DM84 动漫视频源。（来源：AniBaka 规则 dm84 rev 3，自动转换）",
-          "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-dm84.png",
-          "searchConfig": {
-            "searchUrl": "https://dmbus.cc/s----------.html?wd={keyword}",
-            "searchUseOnlyFirstWord": true,
-            "searchRemoveSpecial": true,
-            "searchUseSubjectNamesCount": 1,
-            "rawBaseUrl": "https://dmbus.cc",
-            "requestInterval": 3000,
-            "subjectFormatId": "a",
-            "selectorSubjectFormatA": {
-              "selectLists": "div.item a",
-              "preferShorterName": true
-            },
-            "channelFormatId": "index-grouped",
-            "selectorChannelFormatFlattened": {
-              "selectChannelNames": "ul.tab_control.play_from > li",
-              "selectEpisodeLists": "ul.play_list",
-              "selectEpisodesFromList": "a"
-            },
-            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "defaultResolution": "1080P",
-            "defaultSubtitleLanguage": "CHS",
-            "onlySupportsPlayers": [],
-            "filterByEpisodeSort": true,
-            "filterBySubjectName": true,
-            "selectMedia": {
-              "distinguishSubjectName": true,
-              "distinguishChannelName": true
-            },
-            "matchVideo": {
-              "enableNestedUrl": false,
-              "matchNestedUrl": "$^",
-              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-              "cookies": "quality=1080",
-              "addHeadersToVideo": {
-                "referer": "https://dmbus.cc/"
               },
               "scanDomMediaUrls": true
             }
@@ -2235,7 +2082,7 @@
               "selectEpisodesFromList": "a"
             }
           },
-          "tier": 1,
+          "tier": 2,
           "channelTiers": {}
         },
         "clientVersions": ">=6.3.0"
@@ -2245,82 +2092,26 @@
         "factoryId": "web-selector",
         "version": 2,
         "arguments": {
-          "name": "Mgnacg 橘子动漫",
-          "description": "Mgnacg 橘子动漫视频源。（来源：AniBaka 规则 mgnacg rev 2，自动转换）",
+          "name": "mgnacg",
+          "description": "站点 mgnacg.com。（来源：Kazumi 规则 mgnacg v1.2，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-mgnacg.png",
-          "searchConfig": {
-            "searchUrl": "https://www.mgnacg.com/index.php/ajax/suggest?mid=1&wd={keyword}&limit=20",
-            "searchUseOnlyFirstWord": true,
-            "searchRemoveSpecial": true,
-            "searchUseSubjectNamesCount": 1,
-            "rawBaseUrl": "https://www.mgnacg.com",
-            "requestInterval": 3000,
-            "subjectFormatId": "json-path-indexed",
-            "selectorSubjectFormatJsonPathIndexed": {
-              "selectLinks": "$.list[*]['id']",
-              "selectNames": "$.list[*]['name']",
-              "preferShorterName": true,
-              "linkTemplate": "/media/{value}/"
-            },
-            "channelFormatId": "index-grouped",
-            "selectorChannelFormatFlattened": {
-              "selectChannelNames": ".anthology-tab a.swiper-slide",
-              "selectEpisodeLists": "ul.anthology-list-play",
-              "selectEpisodesFromList": "a"
-            },
-            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "defaultResolution": "1080P",
-            "defaultSubtitleLanguage": "CHS",
-            "onlySupportsPlayers": [],
-            "filterByEpisodeSort": true,
-            "filterBySubjectName": true,
-            "selectMedia": {
-              "distinguishSubjectName": true,
-              "distinguishChannelName": true
-            },
-            "matchVideo": {
-              "enableNestedUrl": false,
-              "matchNestedUrl": "$^",
-              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-              "cookies": "quality=1080",
-              "addHeadersToVideo": {
-                "referer": "https://www.mgnacg.com/"
-              },
-              "scanDomMediaUrls": true
-            }
-          },
-          "tier": 1,
-          "channelTiers": {
-            "新番线路": 5
-          }
-        },
-        "clientVersions": ">=6.3.0"
-      },
-      {
-        "id": "aniyuan-moonci",
-        "factoryId": "web-selector",
-        "version": 2,
-        "arguments": {
-          "name": "moonci",
-          "description": "站点 moonci.com。（来源：Kazumi 规则 moonci v1.1，自动转换）",
-          "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-moonci.png",
           "searchConfig": {
             "searchUseOnlyFirstWord": true,
             "searchRemoveSpecial": true,
             "searchUseSubjectNamesCount": 1,
             "rawBaseUrl": "",
             "requestInterval": 3000,
-            "searchUrl": "https://www.moonci.com/index.php/ajax/suggest?mid=1&wd={keyword}",
+            "searchUrl": "https://www.mgnacg.com/index.php/ajax/suggest?mid=1&wd={keyword}",
             "subjectFormatId": "json-path-indexed",
             "selectorSubjectFormatJsonPathIndexed": {
               "selectLinks": "$.list[*]['id']",
               "selectNames": "$.list[*]['name']",
-              "linkTemplate": "/anime/{value}.html",
+              "linkTemplate": "/media/{value}.html",
               "preferShorterName": true
             },
             "channelFormatId": "index-grouped",
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "div[class*=\"hl-play-source\"] ul[class*=\"hl-plays-list\"] a[href*=\"/play/\"]",
+              "selectEpisodes": "ul[class=\"anthology-list-play size\"] li > a",
               "selectEpisodeLinks": "",
               "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
             },
@@ -2344,21 +2135,78 @@
               "scanDomMediaUrls": true
             },
             "selectorChannelFormatFlattened": {
+              "matchChannelName": "^(?<ch>.+?)\\s*\\d+$",
+              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+              "selectChannelNames": ".anthology-tab > .swiper-wrapper > a",
+              "selectEpisodeLinksFromList": "",
+              "selectEpisodeLists": ".anthology-list > .anthology-list-box",
+              "selectEpisodesFromList": "a"
+            }
+          },
+          "tier": 1,
+          "channelTiers": {
+            "新番线路": 5
+          }
+        },
+        "clientVersions": ">=6.3.0"
+      },
+      {
+        "id": "aniyuan-moonci",
+        "factoryId": "web-selector",
+        "version": 2,
+        "arguments": {
+          "name": "aafun (moonci.com)",
+          "description": "站点 moonci.com。（来源：Kazumi 规则 aafun v1.2，自动转换）",
+          "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-moonci.png",
+          "searchConfig": {
+            "channelFormatId": "index-grouped",
+            "defaultResolution": "1080P",
+            "defaultSubtitleLanguage": "CHS",
+            "filterByEpisodeSort": true,
+            "filterBySubjectName": true,
+            "matchVideo": {
+              "addHeadersToVideo": {
+                "referer": ""
+              },
+              "cookies": "quality=1080",
+              "enableNestedUrl": false,
+              "matchNestedUrl": "$^",
+              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
+              "scanDomMediaUrls": true
+            },
+            "onlySupportsPlayers": [],
+            "rawBaseUrl": "",
+            "requestInterval": 3000,
+            "searchRemoveSpecial": true,
+            "searchUrl": "https://www.moonci.com/search/-------------.html?wd={keyword}&submit=",
+            "searchUseOnlyFirstWord": true,
+            "searchUseSubjectNamesCount": 1,
+            "selectMedia": {
+              "distinguishChannelName": true,
+              "distinguishSubjectName": true
+            },
+            "selectorChannelFormatFlattened": {
               "matchChannelName": "^(?<ch>.+)$",
               "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
               "selectChannelNames": ".hl-plays-from .hl-tabs-btn",
               "selectEpisodeLinksFromList": "",
               "selectEpisodeLists": "#playlist .hl-tabs-box",
               "selectEpisodesFromList": "a"
-            }
+            },
+            "selectorChannelFormatNoChannel": {
+              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+              "selectEpisodeLinks": "",
+              "selectEpisodes": ".hl-plays-list a"
+            },
+            "selectorSubjectFormatA": {
+              "preferShorterName": true,
+              "selectLists": ".hl-item-title a[href*='/anime/']"
+            },
+            "subjectFormatId": "a"
           },
           "tier": 1,
-          "channelTiers": {
-            "X.2": 5,
-            "X.3": 5
-          }
-        },
-        "clientVersions": ">=6.3.0"
+          "channelTiers": {}
+        }
       },
       {
         "id": "aniyuan-xigua",
@@ -2369,11 +2217,11 @@
           "description": "西瓜卡通视频源，源网址www.xgcartoon.com。（来源：AniBaka 规则 xigua rev 9，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-xigua.png",
           "searchConfig": {
-            "searchUrl": "https://cn1.xgcartoon.com/search?q={keyword}",
+            "searchUrl": "https://www.xgcartoon.com/search?q={keyword}",
             "searchUseOnlyFirstWord": true,
             "searchRemoveSpecial": true,
             "searchUseSubjectNamesCount": 1,
-            "rawBaseUrl": "https://cn1.xgcartoon.com",
+            "rawBaseUrl": "https://www.xgcartoon.com",
             "requestInterval": 3000,
             "subjectFormatId": "a",
             "selectorSubjectFormatA": {
@@ -2400,12 +2248,12 @@
               "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
               "cookies": "quality=1080",
               "addHeadersToVideo": {
-                "referer": "https://cn1.xgcartoon.com/"
+                "referer": "https://www.xgcartoon.com/"
               },
               "scanDomMediaUrls": true
             }
           },
-          "tier": 1,
+          "tier": 2,
           "channelTiers": {}
         }
       },
@@ -2473,6 +2321,72 @@
         }
       },
       {
+        "id": "aniyuan-akianime",
+        "factoryId": "web-selector",
+        "version": 2,
+        "arguments": {
+          "name": "akianime",
+          "description": "[选择器已自动修复] 站点 akianime.cc。（来源：Kazumi 规则 akianime v1.4，自动转换）",
+          "iconUrl": "https://www.akianime.cc/favicon.ico",
+          "searchConfig": {
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "rawBaseUrl": "",
+            "requestInterval": 3000,
+            "searchUrl": "https://www.akianime.cc/bgmsearch/-------------.html?wd={keyword}",
+            "subjectFormatId": "a",
+            "selectorSubjectFormatIndexed": {
+              "selectNames": "div[class=\"vod-detail style-detail cor4 search-list\"] div > div:nth-of-type(2) > a > h3",
+              "selectLinks": "div[class=\"vod-detail style-detail cor4 search-list\"] div > div:nth-of-type(2) > div > div:nth-of-type(1) > a",
+              "preferShorterName": true
+            },
+            "channelFormatId": "index-grouped",
+            "selectorChannelFormatNoChannel": {
+              "selectEpisodes": ".anthology-list-box a",
+              "selectEpisodeLinks": "",
+              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
+            },
+            "defaultResolution": "1080P",
+            "defaultSubtitleLanguage": "CHS",
+            "onlySupportsPlayers": [],
+            "filterByEpisodeSort": true,
+            "filterBySubjectName": true,
+            "selectMedia": {
+              "distinguishSubjectName": true,
+              "distinguishChannelName": true
+            },
+            "matchVideo": {
+              "enableNestedUrl": false,
+              "matchNestedUrl": "$^",
+              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
+              "cookies": "quality=1080",
+              "addHeadersToVideo": {
+                "referer": ""
+              },
+              "scanDomMediaUrls": true
+            },
+            "selectorSubjectFormatA": {
+              "selectLists": ".vod-detail a[href]",
+              "preferShorterName": true
+            },
+            "selectorChannelFormatFlattened": {
+              "matchChannelName": "^(?<ch>.+?)\\s*\\d+$",
+              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+              "selectChannelNames": ".anthology-tab > .swiper-wrapper > a",
+              "selectEpisodeLinksFromList": "",
+              "selectEpisodeLists": ".anthology-list > .anthology-list-box",
+              "selectEpisodesFromList": "a"
+            }
+          },
+          "tier": 1,
+          "channelTiers": {
+            "超高画三线": 5,
+            "【高画2】B站片源-App专享": 5
+          }
+        }
+      },
+      {
         "id": "aniyuan-ant",
         "factoryId": "web-selector",
         "version": 2,
@@ -2529,7 +2443,7 @@
         "version": 2,
         "arguments": {
           "name": "baimao (bmddm.com)",
-          "description": "站点 bmddm.com。（来源：纯纯看番社区源 kazumi-baimao v1.0.1，自动转换）",
+          "description": "站点 bmddm.com。（来源：Kazumi 规则 baimao v1.0，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-baimao.png",
           "searchConfig": {
             "searchUseOnlyFirstWord": true,
@@ -2640,7 +2554,7 @@
         "version": 2,
         "arguments": {
           "name": "MXdm (dcc3.com)",
-          "description": "站点 dcc3.com。（来源：纯纯看番社区源 kazumi-mxdm v2.3.1，自动转换）",
+          "description": "站点 dcc3.com。（来源：Kazumi 规则 MXdm v2.4，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-mxdm.png",
           "searchConfig": {
             "searchUseOnlyFirstWord": true,
@@ -2651,12 +2565,12 @@
             "searchUrl": "https://www.dcc3.com/search/?wd={keyword}",
             "subjectFormatId": "a",
             "selectorSubjectFormatA": {
-              "selectLists": "div:nth-of-type(3) > ul > li h3 > a",
+              "selectLists": "div[class*=\"search\"] > ul > li h3 > a",
               "preferShorterName": true
             },
             "channelFormatId": "no-channel",
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "div:nth-of-type(4) > div > div > ul li > a",
+              "selectEpisodes": "div[class=\"playlist\"] > div[class=\"row\"] > ul li > a",
               "selectEpisodeLinks": "",
               "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
             },
