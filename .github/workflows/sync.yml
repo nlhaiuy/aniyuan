@@ -10,6 +10,7 @@ on:
       - "aniyuan/**"
       - "requirements.txt"
       - "config.json"
+      - "custom/**"
       - ".github/workflows/sync.yml"
       - ".github/actions/**"
 
@@ -82,7 +83,7 @@ jobs:
         # 有 xvfb 就在虚拟显示器里跑：选了 chrome 时它会用有头模式（更不像自动化）；其它浏览器不受影响
         run: |
           RUN="python"; command -v xvfb-run >/dev/null && RUN="xvfb-run -a python"
-          $RUN -m aniyuan --kazumi "$RUNNER_TEMP/KazumiRules" --anibaka "$RUNNER_TEMP/AniBakaRule" --easybangumi "$RUNNER_TEMP/EasyBangumi" --official "$RUNNER_TEMP/animeko-subs" --out dist.new --icons-dir icons --smoke --playcheck
+          $RUN -m aniyuan --kazumi "$RUNNER_TEMP/KazumiRules" --anibaka "$RUNNER_TEMP/AniBakaRule" --easybangumi "$RUNNER_TEMP/EasyBangumi" --official "$RUNNER_TEMP/animeko-subs" --custom custom --out dist.new --icons-dir icons --smoke --playcheck
 
       # 只打包要发布的几个文件（白名单），不带别的东西
       - name: 打包产物

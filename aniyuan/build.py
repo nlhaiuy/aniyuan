@@ -520,6 +520,35 @@ def collect_easybangumi(repo, config):
     return out
 
 
+def collect_custom(directory, config):
+    """custom/ 里的手工规则。某个文件写坏了只跳过它（报告里写原因），不影响构建。"""
+    from .convert.custom import convert_source, extract_sources
+    out = []
+    for fn in sorted(os.listdir(directory)) if os.path.isdir(directory) else []:
+        if not fn.lower().endswith(".json"):
+            continue
+        path = os.path.join(directory, fn)
+        try:
+            with open(path, encoding="utf-8-sig") as f:
+                items = extract_sources(json.load(f))
+            problem = "" if items else "文件里没有数据源"
+        except (OSError, ValueError) as e:
+            items, problem = [], "不是合法的 JSON：%s" % e
+        for i, raw in enumerate(items or [None]):
+            key = fn[:-5] if len(items) <= 1 else "%s#%d" % (fn[:-5], i + 1)
+            source, why = convert_source(raw, config) if raw is not None else (None, problem)
+            c = dict(origin="custom", key=key, version="", source=source, status="partial" if source else "unsupported",
+                     notes=[] if source else ["手工规则无法使用：" + why], info=[], guess=False,
+                     date=git_date(directory, fn) or int(os.path.getmtime(path)),
+                     raw_hash=hashlib.sha256(json.dumps(raw, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest())
+            if source:
+                c["live_hosts"] = [h for h in [site_host(source)] if h]
+            else:
+                print("手工规则 %s 无法使用：%s" % (fn, why), file=sys.stderr)
+            out.append(c)
+    return out
+
+
 # ---------------------------------------------------------------- 合并
 def attach_search_hints(cands, config):
     """给“搜索选择器是猜的”（loose_search）的候选配上同站其它来源的结果选择器，作为修复/校准的候选。
@@ -593,7 +622,7 @@ def merge(cands, config):
 
     chosen, decisions, scores = [], [], {}
     for host, members in sorted(groups.items()):
-        rank = {"kazumi": 3, "easybangumi": 2, "anibaka": 1}   # 时间相同：Kazumi > 纯纯看番 > AniBaka
+        rank = {"custom": 4, "kazumi": 3, "easybangumi": 2, "anibaka": 1}   # 时间相同：手工 > Kazumi > 纯纯看番 > AniBaka
         smoke_of = lambda c: (c.get("smoke") or {}).get("status")  # noqa: E731
         # 实测优先：检测通过 > 没测出结论（无法访问/验证码/跳过） > 明确失败；同档内再比修改时间
         def tier(c):
@@ -670,6 +699,7 @@ def main():
     ap.add_argument("--kazumi", help="KazumiRules 仓库目录")
     ap.add_argument("--anibaka", help="AniBakaRule 仓库目录")
     ap.add_argument("--easybangumi", help="CommunityJsExtensionEasyBangumi 仓库目录")
+    ap.add_argument("--custom", help="手工规则目录（anirule / Animeko 导出的 JSON）")
     ap.add_argument("--official", help="官方订阅 animeko-subs 仓库目录（json-api 源缺 play 时借鉴它的写法；"
                                        "并和你的源去重互补，见 config.official_dedupe）")
     ap.add_argument("--learned-cache", default=os.path.join(ROOT, "state", "learned.json"),
@@ -709,6 +739,8 @@ def main():
         cands += collect_anibaka(args.anibaka, config)
     if args.easybangumi:
         cands += collect_easybangumi(args.easybangumi, config)
+    if args.custom:
+        cands += collect_custom(args.custom, config)
 
     from . import official as official_mod
     # json-api 必须有 play：先借官方的；借不到的留着，联网检测后从播放页学；都不行才不输出
