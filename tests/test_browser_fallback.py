@@ -58,11 +58,26 @@ def run(browser):
 r = run("chromium")
 check("chromium：正常，用的是 chromium，没有退回提示", r.returncode == 0 and "播放检测用的浏览器：chromium" in r.stdout and "退回" not in r.stderr)
 
+def can_launch(name):
+    from playwright.sync_api import sync_playwright
+    try:
+        with sync_playwright() as pw:
+            getattr(pw, name).launch(headless=True).close()
+        return True
+    except Exception:
+        return False
+
+
+# 每周日 / 手动运行的构建会先装 firefox，所以装没装两种情况都要认
+has_firefox = can_launch("firefox")
 r = run("firefox")
 if r.returncode:
     print(r.stdout[-800:], r.stderr[-800:])
-check("firefox 没装 / 起不来：退回 chromium，流程照常结束", r.returncode == 0 and "播放检测用的浏览器：chromium" in r.stdout
-      and "浏览器 firefox 起不来" in r.stderr and "退回 chromium" in r.stderr)
+if has_firefox:
+    check("firefox 装了就直接用它，不退回", r.returncode == 0 and "播放检测用的浏览器：firefox" in r.stdout and "退回" not in r.stderr)
+else:
+    check("firefox 没装 / 起不来：退回 chromium，流程照常结束", r.returncode == 0 and "播放检测用的浏览器：chromium" in r.stdout
+          and "浏览器 firefox 起不来" in r.stderr and "退回 chromium" in r.stderr)
 
 r = run("edge")
 check("写了不认识的浏览器名：同样退回 chromium，不崩", r.returncode == 0 and "播放检测用的浏览器：chromium" in r.stdout and "退回 chromium" in r.stderr)
