@@ -734,6 +734,14 @@ def apply_auto_tier(chosen, config):
         c["notes"].append("优先级自动设为 %d（%s）" % (tier, why))
 
 
+def icon_enhancer(config):
+    """低清图标的 AI 放大器；config.icon_ai 为 false 时返回 None。"""
+    if not config.get("icon_ai", True):
+        return None
+    from . import upscale
+    return upscale.Upscaler(upscale.default_cache_dir())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kazumi", help="KazumiRules 仓库目录")
@@ -975,7 +983,7 @@ def main():
             icon_results = icons_mod.resolve_icons(
                 sources, args.icons_dir,
                 config.get("icon_base_url", "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons"),
-                get_html, get_image)
+                get_html, get_image, enhance=icon_enhancer(config), ai_skip=set(config.get("icon_ai_skip") or []))
         except BaseException:
             cleanup()
             raise

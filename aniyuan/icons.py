@@ -12,9 +12,13 @@
   3. 不是拿到第一张能用的就停：解码后比较真实像素，挑短边最大的那张（ICO 取里面最大的一帧；已经 >=128px 就不再往下试）；
   4. 装了 Pillow 时统一存成方形 PNG（非方形补透明边，大于 256px 缩到 256），存成 icons/<id>.png；
      没装 Pillow 就原样存；iconUrl 改成 <icon_base_url>/<文件名>；
+     短边不到 128px 的低清图标先用 AI 超分模型放大（见 upscale.py），原图没变就不重复处理；
+     有候选没下载成功、剩下的又比上次存的原图小时，沿用上次的（避免清晰版和模糊版来回换）；
   5. 全部候选都拿不到时：沿用上次存的图标，没有就保留原来的 iconUrl。
 发布前用 `python -m aniyuan.icons --verify icons` 检查目录里只有合规的图片。
+`python -m aniyuan.icons --enhance icons [跳过的id...]` 可以不联站点，直接把目录里已有的低清图标放大。
 """
+import hashlib
 import os
 import re
 import sys
@@ -100,26 +104,81 @@ def decode(data):
         return None
 
 
-def to_png(im, target=TARGET):
-    """转成方形 RGBA PNG：非方形补透明边，大于 target 的用 LANCZOS 缩小；超过 300KB 就再缩。"""
-    import io
+def square(im):
+    """转成方形 RGBA：非方形补透明边。"""
     from PIL import Image
     im = im.convert("RGBA")
     w, h = im.size
-    side = max(w, h)
     if w != h:
+        side = max(w, h)
         canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
         canvas.paste(im, ((side - w) // 2, (side - h) // 2))
         im = canvas
+    return im
+
+
+def to_png(im, target=TARGET, meta=None):
+    """转成方形 RGBA PNG：非方形补透明边，大于 target 的用 LANCZOS 缩小；超过 300KB 就再缩。"""
+    import io
+    from PIL import Image
+    from PIL import PngImagePlugin
+    im = square(im)
+    side = im.width
+    info = PngImagePlugin.PngInfo()
+    for k, v in (meta or {}).items():
+        info.add_text(k, str(v))
     if side > target:
         im = im.resize((target, target), Image.LANCZOS)
     for _ in range(4):
         buf = io.BytesIO()
-        im.save(buf, "PNG", optimize=True)
+        im.save(buf, "PNG", optimize=True, pnginfo=info)
         if buf.tell() <= MAX_BYTES:
             return buf.getvalue()
         im = im.resize((im.width * 3 // 4, im.width * 3 // 4), Image.LANCZOS)
     return None
+
+
+def png_meta(path):
+    """读已存图标：返回 (原图短边像素, AI 处理标记)。读不了返回 (0, None)。"""
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            text = getattr(im, "text", {})
+            return int(text.get("aniyuan-side") or min(im.size)), text.get("aniyuan-ai")
+    except Exception:
+        return 0, None
+
+
+def ai_png(im, enhance, previous=None):
+    """低清图标放大后的 PNG 字节；不需要处理或模型不可用时返回 None。
+    previous：上次存的文件。原图和模型版本都没变就直接用它（不重复计算，也不会因为浮点误差产生无意义的提交）。"""
+    from . import upscale
+    side = min(im.size)
+    if side > upscale.MAX_INPUT or max(im.size) > upscale.MAX_INPUT_LONG:
+        return None
+    sq = square(im)
+    key = "%s:%s" % (upscale.MODEL_TAG, hashlib.sha256(b"%d:" % sq.width + sq.tobytes()).hexdigest()[:24])
+    if previous and os.path.exists(previous) and png_meta(previous)[1] == key:
+        with open(previous, "rb") as f:
+            return f.read()
+    big = enhance(sq)
+    if big is None:
+        return None
+    return to_png(big, meta={"aniyuan-side": side, "aniyuan-ai": key})
+
+
+def enhance_file(path, enhance):
+    """原地放大一个已经存下来、还没处理过的低清 PNG。改了返回 True。"""
+    if not path.endswith(".png") or png_meta(path)[1]:
+        return False
+    with open(path, "rb") as f:
+        im = decode(f.read())
+    data = ai_png(im, enhance) if im else None
+    if not data:
+        return False
+    with open(path, "wb") as f:
+        f.write(data)
+    return True
 
 
 def _existing(icons_dir, sid):
@@ -143,9 +202,10 @@ def _save(icons_dir, sid, ext, data):
     return name
 
 
-def resolve_icons(sources, icons_dir, base_url, get_html, get_image, prune=True):
+def resolve_icons(sources, icons_dir, base_url, get_html, get_image, prune=True, enhance=None, ai_skip=()):
     """sources：要输出的数据源列表（会被原地改 iconUrl）。
     get_html(url) -> (text, final_url) 或 None；get_image(url, referer) -> bytes 或 None。
+    enhance(PIL图) -> PIL图|None：低清图标放大模型（None = 关闭）；ai_skip 里的 id 不做放大。
     返回 [(id, 状态, 说明)]，状态：new / same / cached / kept。"""
     os.makedirs(icons_dir, exist_ok=True)
     base_url = base_url.rstrip("/")
@@ -154,14 +214,16 @@ def resolve_icons(sources, icons_dir, base_url, get_html, get_image, prune=True)
         sid, a = source["id"], source["arguments"]
         origin = site_origin(source)
         name, why = None, "没有可用的站点地址"
+        model = None if sid in ai_skip else enhance
         if origin:
             home = get_html(origin + "/") or ("", origin + "/")
-            tried, best = 0, None   # best = (短边像素, 序号, 地址, 数据, 扩展名, 解码后的图)
+            tried, failed, best = 0, 0, None   # best = (短边像素, 序号, 地址, 数据, 扩展名, 解码后的图)
             for url in candidates(origin, home[0], home[1], a.get("iconUrl"))[:MAX_TRIES]:
                 tried += 1
                 data = get_image(url, origin + "/")
                 ext = sniff(data) if data and len(data) <= MAX_BYTES else None
                 if not ext:
+                    failed += 1
                     continue
                 im = decode(data)
                 side = min(im.size) if im else 0
@@ -169,20 +231,30 @@ def resolve_icons(sources, icons_dir, base_url, get_html, get_image, prune=True)
                     best = (side, tried, url, data, ext, im)
                 if side >= GOOD_ENOUGH:
                     break
-            if best:
+            old = _existing(icons_dir, sid)
+            if best and failed and old and best[0] < png_meta(os.path.join(icons_dir, old))[0]:
+                why = "这次只取到比上次小的图"
+            elif best:
                 side, _n, url, data, ext, im = best
-                png = to_png(im) if im else None
+                png = None
+                if im and model:
+                    png = ai_png(im, model, os.path.join(icons_dir, "%s.png" % sid))
+                enhanced = png is not None
+                if im and not png:
+                    png = to_png(im)
                 if png:
                     data, ext = png, "png"
                 before = _existing(icons_dir, sid)
                 name = _save(icons_dir, sid, ext, data)
                 results.append((sid, "new" if before != name or before is None else "same",
-                                "%s%s" % (url, "（%d×%d）" % im.size if im else "")))
+                                "%s%s%s" % (url, "（%d×%d）" % im.size if im else "", "，AI 放大" if enhanced else "")))
             else:
                 why = "试了 %d 个候选地址都不是可用的图片" % tried
         if name is None:
             cached = _existing(icons_dir, sid)
             if cached:
+                if model:
+                    enhance_file(os.path.join(icons_dir, cached), model)
                 name = cached
                 results.append((sid, "cached", "这次没取到，沿用上次存的图标（%s）" % why))
             else:
@@ -251,4 +323,11 @@ if __name__ == "__main__":
         for b in bad:
             print("图标检查未通过：" + b)
         sys.exit(1 if bad else 0)
-    sys.exit("用法：python -m aniyuan.icons --verify <icons 目录>")
+    if len(sys.argv) >= 3 and sys.argv[1] == "--enhance":
+        from .upscale import Upscaler, default_cache_dir
+        model = Upscaler(default_cache_dir())
+        for fn in sorted(os.listdir(sys.argv[2])):
+            if fn.rsplit(".", 1)[0] not in sys.argv[3:] and enhance_file(os.path.join(sys.argv[2], fn), model):
+                print("已放大：" + fn)
+        sys.exit(1 if model.error else 0)
+    sys.exit("用法：python -m aniyuan.icons --verify <icons 目录> | --enhance <icons 目录> [跳过的id...]")
