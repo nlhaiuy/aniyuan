@@ -47,7 +47,7 @@
   "_说明14": "browser：无头浏览器用哪个（播放检测 / 403 回退 / 学 play 都用它）。auto = 读 state/browser.json（每周日 sync 构建自动拿联网检测没通过的候选，用 chromium / chrome / firefox 各重测一遍对比后更新；没有明显优势就是 chromium，起不来会退回 chromium）；也可以固定写 chromium / chrome / firefox / webkit；留空 = 环境变量 ANIYUAN_BROWSER，再没有就是 chromium。chrome 要装了 Google Chrome，有 DISPLAY（如 xvfb-run）时用有头模式；firefox / webkit 要先 playwright install 对应内核，用它们自带的 UA。想手动比较：运行 sync 工作流（手动运行也会比），或本地设环境变量 ANIYUAN_BROWSER_COMPARE=1。",
   "icons": true,
   "icon_ai": true,
-  "icon_ai_skip": ["aniyuan-agekkkk"],
+  "icon_ai_skip": [],
   "_说明23": "icon_ai：短边不到 128px 的图标用 Real-ESRGAN 动漫超分模型放大 4 倍（在 Actions 的 CPU 上跑，不需要 API key）。模型会补画细节，很小的文字可能认错，这种图标把 id 写进 icon_ai_skip 就保持原样。",
   "icon_base_url": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons",
   "_说明6": "icons：联网检测时按浏览器的方式找站点图标，存进 icons/，订阅里的 iconUrl 改指向这个仓库（icon_base_url）；设为 false 关闭。",
