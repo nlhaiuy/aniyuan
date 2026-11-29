@@ -30,7 +30,8 @@ from .convert.easybangumi import convert_extension
 from .check.domains import host_of
 from .check import network, ua as ua_mod
 from .check.health import (DEFAULT_CARRY_DAYS, DEFAULT_PLAY_GRACE, abroad_ok, cand_key, DEFAULT_THRESHOLD, auto_tier, blind_spots, confirmed_fail, prunable,
-                           smoke_tier, update_health)
+                           smoke_tier, update_health, DEFAULT_HOLD_DAYS, DEFAULT_DEGRADED_MIN, DEFAULT_DEGRADED_RATIO,
+                           exit_degraded, recently_ok)
 from . import report as reporting
 from .normalize import normalize_source
 from .check.repair import (brittle, find_search_selector, mine_presets, repair_match_video, repair_source,
@@ -265,6 +266,45 @@ def probe(c, keyword, session, presets, config, line_cache=None, line_presets=((
     c["smoke"] = r
     if r["status"] == "ok":
         regroup(c, ctx, line_cache, line_presets, config)
+
+
+def apply_probe(c):
+    """把检测时发现的、必须写回订阅配置的修正（链接模板 / 请求体）应用到源上。"""
+    r = c["smoke"]
+    if r.get("template"):
+        c["source"]["arguments"]["searchConfig"]["selectorSubjectFormatJsonPathIndexed"]["linkTemplate"] = r["template"]
+    if r.get("subject_body"):   # json-api：章节请求体里的 id 不带引号才通过
+        c["source"]["arguments"]["searchConfig"]["subject"]["request"]["body"] = r["subject_body"]
+        c["notes"].append("章节接口的 id 参数改成不带引号的写法（带引号被接口拒绝）")
+
+
+def retry_unreachable(cands, history, config, run, now=None):
+    """近期通过过、这次却打不开的候选，等整轮测完后再补测一次：代理节点 / 站点的抖动往往持续几分钟，
+    当场重试躲不过去。只补测 unreachable（没拿到页面，源配置没被改过，可以安全重测）。
+    run(c)：重新检测并写入 c["smoke"]。返回 (补测个数, 恢复个数)。config.retry_unreachable=false 关闭。"""
+    if not config.get("retry_unreachable", True):
+        return 0, 0
+    now = time.time() if now is None else now
+    days = config.get("blind_carry_days", DEFAULT_CARRY_DAYS)
+    todo = [c for c in cands if c.get("source") is not None and (c.get("smoke") or {}).get("status") == "unreachable"
+            and recently_ok(history, cand_key(c), now, days)]
+    if not todo:
+        return 0, 0
+    time.sleep(config.get("retry_unreachable_wait", 60))
+    back = 0
+    for c in todo:
+        first = c["smoke"]
+        try:
+            run(c)
+        except Exception as e:   # 补测只是多给一次机会，出错就保留第一次的结果
+            print("补测出错，%s 保留原结果：%s" % (cand_key(c), e), file=sys.stderr)
+            c["smoke"] = first
+            continue
+        if c["smoke"]["status"] == "ok":
+            back += 1
+            c["notes"].append("第一次打不开，整轮测完后补测通过")
+        time.sleep(1)
+    return len(todo), back
 
 
 def direct_pass(cands, config, session=None, line_cache=None, line_presets=((), ())):
@@ -755,6 +795,7 @@ def main():
         f.write("\n")
 
     pc = None
+    exit_alert = None   # 国内出口这次整体异常：(只有海外通过的个数, 海外通过的总数)
     learned_made, learned_cache = [], {}
     from .check import channels as channels_mod
     line_presets = channels_mod.official_presets(official_sites)
@@ -807,24 +848,34 @@ def main():
                 except Exception as e:   # 学习只是补充，出任何问题都不能影响已有的订阅
                     print("自动学习出错，已跳过：%s" % e, file=sys.stderr)
             attach_search_hints(cands, config)
+
+            def run_probe(c):
+                probe(c, config.get("smoke_keyword", "葬送的芙莉莲"), session, presets, config, line_cache, line_presets)
+                apply_probe(c)
+
             for c in cands:
                 if c["source"] is None:
                     continue
-                probe(c, config.get("smoke_keyword", "葬送的芙莉莲"), session, presets, config, line_cache, line_presets)
-                r = c["smoke"]
-                if r.get("template"):
-                    c["source"]["arguments"]["searchConfig"]["selectorSubjectFormatJsonPathIndexed"]["linkTemplate"] = r["template"]
-                if r.get("subject_body"):   # json-api：章节请求体里的 id 不带引号才通过
-                    c["source"]["arguments"]["searchConfig"]["subject"]["request"]["body"] = r["subject_body"]
-                    c["notes"].append("章节接口的 id 参数改成不带引号的写法（带引号被接口拒绝）")
+                run_probe(c)
                 time.sleep(1)
+            history = load_json(args.health) if os.path.exists(args.health) else {}
+            n, back = retry_unreachable(cands, history, config, run_probe)
+            if n:
+                print("补测近期通过过、这次打不开的候选：%d 个，恢复 %d 个" % (n, back), flush=True)
             if proxy and config.get("smoke_both_exits", True):
                 print("海外直连对照检测（不经代理）……")
                 direct_pass(cands, config, line_cache=line_cache, line_presets=line_presets)
+            if proxy:
+                bad, abroad, total = exit_degraded(cands, config.get("exit_degraded_min", DEFAULT_DEGRADED_MIN),
+                                                   config.get("exit_degraded_ratio", DEFAULT_DEGRADED_RATIO))
+                if bad:
+                    exit_alert = (abroad, total)
+                    print("::warning::国内出口异常：海外直连能通过的 %d 个候选里有 %d 个经代理打不开 / 被拦，本次沿用近期成绩" % (total, abroad), flush=True)
             keep_lines(cands, line_cache, config)
             if pc:
                 run_playchecks(cands, config, pc)
-            run_browser_compare(cands, config, proxy, session, args.browser_state)
+            if not exit_alert:   # 出口异常时比出来的浏览器优劣不可信
+                run_browser_compare(cands, config, proxy, session, args.browser_state)
         except BaseException:
             cleanup()
             raise
@@ -866,7 +917,8 @@ def main():
         history = load_json(args.health) if os.path.exists(args.health) else {}
         new_health = update_health(cands, history, int(time.time()), config.get("fail_threshold", DEFAULT_THRESHOLD),
                                    config.get("blind_carry_days", DEFAULT_CARRY_DAYS),
-                                   config.get("play_none_grace", DEFAULT_PLAY_GRACE))
+                                   config.get("play_none_grace", DEFAULT_PLAY_GRACE),
+                                   config.get("blind_hold_days", DEFAULT_HOLD_DAYS), bool(exit_alert))
         os.makedirs(os.path.dirname(os.path.abspath(args.health)), exist_ok=True)
         with open(args.health, "w", encoding="utf-8") as f:
             json.dump(new_health, f, ensure_ascii=False, indent=1, sort_keys=True)
@@ -956,7 +1008,7 @@ def main():
     live_overlap = [dict(r, id=normalize_id(r["id"])) for r in official_rows
                     if normalize_id(r["id"]) in live_ids or r["action"] == "drop"]
     rep += reporting.overview(entries, pruned, live_overlap, ua_audit, args.smoke)
-    rep += reporting.attention(entries, args.smoke)
+    rep += reporting.attention(entries, args.smoke, exit_alert)
     if changed is not None:
         rep += changes.section(changed)
     rep += reporting.source_table(entries, live_overlap, args.smoke)

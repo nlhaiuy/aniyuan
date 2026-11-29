@@ -2,7 +2,7 @@
 
 entries 是写进订阅的 [(候选 c, 最终的 source)]，所有数字都以它为准（被移出 / 剔除的源不算在内）。
 """
-from .check.health import abroad_ok, confirmed_fail
+from .check.health import abroad_ok, confirmed_fail, held
 
 
 def cell(text):
@@ -22,7 +22,7 @@ def play_state(c):
             return "verified", "✅ 实测能播"
         why = {"none": "没抓到视频地址", "blocked": "播放页有验证码 / 被拦", "mismatch": "认不出视频地址"}.get(sm.get("play"), "播放没测成")
         return "unsure", "❓ 能搜到、能出剧集，%s" % why
-    if abroad_ok(c):
+    if abroad_ok(c) and not held(c):
         return "assumed", "国内出口没通过，海外直连通过"
     if confirmed_fail(c):
         return "failed", "❌ 检测失败"
@@ -78,10 +78,14 @@ def overview(entries, pruned, official_rows, ua_audit, smoked):
 ATTENTION = [("failed", "检测失败，还留在订阅里"), ("unsure", "能打开但播放没确认"), ("unknown", "这次看不到、也没有近期的通过记录")]
 
 
-def attention(entries, smoked):
+def attention(entries, smoked, exit_alert=None):
     if not smoked:
         return []
     out = []
+    if exit_alert:
+        out.append("- ⚠️ **国内出口节点这次异常**：海外直连能通过的 %d 个候选里有 %d 个经代理打不开 / 被拦。"
+                   "沿用期限内的源保持以前的档位，这次的“没抓到视频”不计数；如果连续几次都这样，请更换 Secret `CLASH_NODE` 里的节点。"
+                   % (exit_alert[1], exit_alert[0]))
     for kind, title in ATTENTION:
         names = [_name(s) for c, s in entries if play_state(c)[0] == kind]
         if names:

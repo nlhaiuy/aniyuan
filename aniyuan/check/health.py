@@ -12,6 +12,11 @@ blocked / unreachable / skipped / 没检测 都不算失败，也不会清零，
 这不代表站坏了。以前通过过、且 carry_days（默认 14）天内通过的，这次被拦就按上次通过的成绩排名分档，
 不让“偶然看不见”把它压到没结论那一档；超过期限还看不见，就回到没结论（站可能真的挂了）。
 
+出口异常（degraded）：国内出口节点能连上、但大批站点经它打不开时（海外直连反而通过），这次的“打不开”说明
+不了站点的问题。见 exit_degraded()。判定异常的那次构建：沿用期限内的旧成绩不被“只有海外通过”压低一级，
+播放宽限的计数也不增加。平时单个站点偶尔打不开也一样：hold_days 天内在国内出口实测能播过的，先沿用旧档位，
+超过这个天数仍然只有海外通过才降一级，避免档位每天来回跳。
+
 宽限期（grace）：这次 fail，但以前通过过，且连续失败次数还没到阈值（config.fail_threshold，默认 2）。
 宽限期内按“上次通过”的成绩排名、不加警告前缀、不被 drop_failed 剔除；到阈值才真正降级。
 一直没通过过的候选（没有 last_ok）第一次失败就算数。
@@ -26,13 +31,44 @@ PLAY_TIER = {"ok": 3, "error": 2, "none": 1.8, "blocked": 1.6, "mismatch": 1.5}
 KEEP = ("fails", "last_ok", "last_fail", "play", "last", "blind", "play_none", "lines")
 DEFAULT_PLAY_GRACE = 3   # 播放检测：以前能播、这次只是没抓到视频，连续这么多次才真的降档
 BLIND = ("blocked", "unreachable")
+DEFAULT_HOLD_DAYS = 2      # 国内出口刚打不开：这么多天内实测通过过的，先不按“只有海外通过”降级
+DEFAULT_DEGRADED_MIN = 6   # 出口异常：至少这么多个“只有海外通过”……
+DEFAULT_DEGRADED_RATIO = 0.45   # ……并且占海外也通过的那些的比例达到这个值
+
+
+def exit_degraded(cands, minimum=DEFAULT_DEGRADED_MIN, ratio=DEFAULT_DEGRADED_RATIO):
+    """国内出口这次是不是整体出了问题。只看两个出口都通过 / 只有海外通过的候选：
+    正常时“只有海外通过（国内打不开或被拦）”是少数。返回 (是否异常, 只有海外通过的个数, 海外通过且两边都测了的个数)。
+    minimum <= 0 = 关闭判定。"""
+    both = abroad = 0
+    for c in cands:
+        if c.get("source") is None or (c.get("smoke_direct") or {}).get("status") != "ok":
+            continue
+        st = (c.get("smoke") or {}).get("status")
+        if st == "ok":
+            both += 1
+        elif st in BLIND:
+            abroad += 1
+    total = both + abroad
+    return bool(minimum > 0 and abroad >= minimum and abroad >= ratio * total), abroad, total
+
+
+def recently_ok(history, key, now, days):
+    last = (history.get(key) or {}).get("last_ok")
+    return bool(last and (now - last) / DAY <= days)
+
+
+def held(c):
+    """这个源这次国内打不开，但旧成绩还新（或出口整体异常）、而且比“只有海外通过”好：按旧成绩算。"""
+    h = c.get("health") or {}
+    return bool(h.get("hold") and h.get("carry") and PLAY_TIER.get(h.get("play"), 2) > ABROAD_TIER)
 
 
 def cand_key(c):
     return "%s:%s" % (c["origin"], c["key"])
 
 
-def line_grace(c, past, play_grace):
+def line_grace(c, past, play_grace, frozen=False):
     """逐条线路的播放宽限，和整个源的 play_none 一个道理：能播过的线路偶尔没抓到视频，连续 play_grace 次才排到后面，
     免得 channelTiers 每次构建都在变。直接改 c["line_play"]；返回新的记录。这次没测到的线路记录原样保留。"""
     tested = c.get("line_play") or {}
@@ -43,7 +79,8 @@ def line_grace(c, past, play_grace):
         if st == "ok":
             rec[name] = 0
         elif st == "none" and name in rec and play_grace and play_grace > 0:
-            rec[name] += 1
+            if not frozen:   # 出口异常时的“没抓到”不计数
+                rec[name] += 1
             if rec[name] < play_grace:
                 tested[name] = "ok"
                 held.append("%s（%d/%d）" % (name, rec[name], play_grace))
@@ -57,7 +94,7 @@ def line_grace(c, past, play_grace):
 
 
 def update_health(cands, history, now, threshold=DEFAULT_THRESHOLD, carry_days=DEFAULT_CARRY_DAYS,
-                  play_grace=DEFAULT_PLAY_GRACE):
+                  play_grace=DEFAULT_PLAY_GRACE, hold_days=DEFAULT_HOLD_DAYS, degraded=False):
     """按这次的检测结果更新历史，并给每个候选写上 c["health"]。返回新的历史（只保留这次出现的候选）。"""
     new = {}
     for c in cands:
@@ -73,7 +110,7 @@ def update_health(cands, history, now, threshold=DEFAULT_THRESHOLD, carry_days=D
             if play == "none" and rec.get("play") == "ok" and play_grace and play_grace > 0:
                 # 播放宽限：以前能播，这次只是等满时间没抓到视频地址（广告、CDN 抖动都会这样），
                 # 连续 play_grace 次才算真的不能播；宽限期内按“能播”排名。blocked / mismatch / error 不在此列。
-                n = int(rec.get("play_none", 0)) + 1
+                n = int(rec.get("play_none", 0)) + (0 if degraded else 1)
                 if n < play_grace:
                     sm["play_raw"] = "none"
                     sm["play"], play = "ok", "ok"
@@ -86,7 +123,7 @@ def update_health(cands, history, now, threshold=DEFAULT_THRESHOLD, carry_days=D
             rec["fails"] = int(rec.get("fails", 0)) + 1
             rec["last_fail"] = now
         if c.get("line_play"):
-            lines = line_grace(c, rec.get("lines"), play_grace)
+            lines = line_grace(c, rec.get("lines"), play_grace, degraded)
             if lines:
                 rec["lines"] = lines
             else:
@@ -101,7 +138,8 @@ def update_health(cands, history, now, threshold=DEFAULT_THRESHOLD, carry_days=D
         age = (now - rec["last_ok"]) / DAY if rec.get("last_ok") else None
         # 上次通过之后已经连续明确失败到阈值的，旧成绩作废，不能因为这次打不开就又沿用
         carry = bool(st in BLIND and age is not None and age <= carry_days and int(rec.get("fails", 0)) < threshold)
-        c["health"] = dict(rec, grace=grace, carry=carry, carry_age=round(age, 1) if carry else None)
+        hold = bool(carry and (degraded or age <= hold_days))
+        c["health"] = dict(rec, grace=grace, carry=carry, carry_age=round(age, 1) if carry else None, hold=hold)
         if carry:
             c["notes"].append("%s检测%s（连续 %d 次），%.0f 天前通过过，暂按上次的成绩排名" % (
                 EXIT, "被拦" if st == "blocked" else "打不开", rec["blind"], age))
@@ -154,7 +192,7 @@ def auto_tier(c):
         return None, ""
     if st == "ok":
         play, basis = sm.get("play"), "检测通过"
-    elif abroad_ok(c):
+    elif abroad_ok(c) and not held(c):
         return 2, "国内出口%s，GitHub 海外直连通过，照样采用（排名低一级）" % st
     elif st == "fail":
         h = c.get("health") or {}
@@ -178,7 +216,7 @@ def smoke_tier(c):
     st = sm.get("status")
     if st == "ok":
         return PLAY_TIER.get(sm.get("play"), 2)
-    if abroad_ok(c):
+    if abroad_ok(c) and not held(c):
         return ABROAD_TIER
     if st == "fail":
         h = c.get("health") or {}
