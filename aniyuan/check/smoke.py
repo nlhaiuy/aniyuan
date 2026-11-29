@@ -33,20 +33,27 @@ def set_browser_fetcher(fn):
 def _slow_fallback(url, ua, error):
     """requests 连接出错 / 超时：同一个出口下浏览器常常还能打开（握手方式不同、也更能等）。
     拿到正常页面返回响应，否则返回 None。证书无效不回退：浏览器检测时忽略证书错误，而用户那边未必能打开。"""
-    if not FETCHER or "CERTIFICATE_VERIFY_FAILED" in str(error):
-        return None
-    if not isinstance(error, (requests.ConnectionError, requests.Timeout)):   # SSLError 是 ConnectionError 的子类
+    if not FETCHER or not isinstance(error, (requests.ConnectionError, requests.Timeout)):   # SSLError 是 ConnectionError 的子类
         return None
     host = urlparse(url).netloc
+
+    def give_up(why):   # 每种没走成的情况都打日志：只记成功的话，事后分不清是没试、打不开还是被拦
+        print("浏览器回退未成功（requests %s）：%s，%s" % (type(error).__name__, host, why), flush=True)
+
+    if "CERTIFICATE_VERIFY_FAILED" in str(error):
+        return give_up("证书校验失败，不回退")
     if _slow_fails.get(host, 0) >= SLOW_HOST_FAILS:
-        return None
+        return give_up("本轮已连续失败 %d 次，跳过" % SLOW_HOST_FAILS)
     try:
         got = FETCHER(url, ua=ua, timeout_ms=SLOW_TIMEOUT_MS)
-    except Exception:
+        why = None if got and got[0] == 200 and not _blocked(got[1]) else (
+            "浏览器没取到页面" if not got else "浏览器拿到 HTTP %d" % got[0] if got[0] != 200 else "浏览器拿到验证 / 拦截页")
+    except Exception as e:   # Playwright 的错误第一行带 net::ERR_… 或超时说明；去掉网址里的参数
         got = None
-    if not got or got[0] != 200 or _blocked(got[1]):
+        why = "浏览器出错：%s" % re.sub(r"\?\S*", "", (str(e).strip().splitlines() or [type(e).__name__])[0])[:160]
+    if why:
         _slow_fails[host] = _slow_fails.get(host, 0) + 1
-        return None
+        return give_up(why)
     _slow_fails.pop(host, None)
     print("浏览器回退成功（requests %s）：%s" % (type(error).__name__, host), flush=True)
     return _BrowserResp(got[0], got[1], got[2], _host(got[2]) != _host(url))

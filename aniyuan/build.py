@@ -152,6 +152,24 @@ def keep_lines(cands, line_cache, config):
             c["notes"].append("这次没拿到页面，沿用上次验证过的分线路写法")
 
 
+def keep_origins(cands, history, config):
+    """这次打不开 / 被拦的源，沿用上次检测通过时确认过的新域名；否则订阅会在新旧域名之间来回换。
+    只在源里仍是当时的旧域名时替换（上游规则自己换了域名就以上游为准）。检测明确失败的不沿用。"""
+    if not config.get("follow_redirects", True):
+        return
+    from urllib.parse import urlparse
+    for c in cands:
+        src = c.get("source")
+        moved = (history.get(cand_key(c)) or {}).get("moved")
+        if not src or not moved or (c.get("smoke") or {}).get("status") not in ("blocked", "unreachable"):
+            continue
+        old, new = moved
+        url = urlparse(src["arguments"]["searchConfig"].get("searchUrl", ""))
+        if "%s://%s" % (url.scheme, url.netloc) == old:
+            c["source"] = rewrite_origin(src, old, new)
+            c["notes"].append("这次没拿到页面，沿用上次确认过的新域名 %s" % new)
+
+
 def regroup(c, ctx, line_cache, line_presets, config):
     """检测通过的源：能分线路就升级成 index-grouped（见 check/channels.py），并记下每条线路的第一集供播放检测。"""
     from .check import channels
@@ -256,6 +274,7 @@ def probe(c, keyword, session, presets, config, line_cache=None, line_presets=((
                 ok, res = try_repair("both", require_not_fewer=r.get("episode_count", 0))
                 if ok:
                     r = res
+    c.pop("moved", None)
     fo = r.get("final_origin")
     if fo and r["status"] == "ok" and config.get("follow_redirects", True):
         from urllib.parse import urlparse
@@ -263,6 +282,8 @@ def probe(c, keyword, session, presets, config, line_cache=None, line_presets=((
         old = "%s://%s" % (urlparse(sc["searchUrl"]).scheme, urlparse(sc["searchUrl"]).netloc)
         c["source"] = rewrite_origin(c["source"], old, fo)
         c["notes"].append("域名已跳转，改用新域名 %s（原 %s）" % (fo, old))
+        if old != fo:
+            c["moved"] = [old, fo]
     c["smoke"] = r
     if r["status"] == "ok":
         regroup(c, ctx, line_cache, line_presets, config)
@@ -880,6 +901,7 @@ def main():
                     exit_alert = (abroad, total)
                     print("::warning::国内出口异常：海外直连能通过的 %d 个候选里有 %d 个经代理打不开 / 被拦，本次沿用近期成绩" % (total, abroad), flush=True)
             keep_lines(cands, line_cache, config)
+            keep_origins(cands, history, config)
             if pc:
                 run_playchecks(cands, config, pc)
             if not exit_alert:   # 出口异常时比出来的浏览器优劣不可信

@@ -28,7 +28,7 @@ EXIT = "海外"   # 检测出口的叫法，进备注里；走国内代理时 bu
 DAY = 86400
 # 检测通过后按播放检测结果排名：能播 > 没检测 > 没抓到 > 认不出（和 build.merge 里一致）
 PLAY_TIER = {"ok": 3, "error": 2, "none": 1.8, "blocked": 1.6, "mismatch": 1.5}
-KEEP = ("fails", "last_ok", "last_fail", "play", "last", "blind", "play_none", "lines")
+KEEP = ("fails", "last_ok", "last_fail", "play", "last", "blind", "play_none", "lines", "moved")
 DEFAULT_PLAY_GRACE = 3   # 播放检测：以前能播、这次只是没抓到视频，连续这么多次才真的降档
 BLIND = ("blocked", "unreachable")
 DEFAULT_HOLD_DAYS = 2      # 国内出口刚打不开：这么多天内实测通过过的，先不按“只有海外通过”降级
@@ -119,6 +119,10 @@ def update_health(cands, history, now, threshold=DEFAULT_THRESHOLD, carry_days=D
             else:
                 rec["play_none"] = 0
             rec.update(fails=0, last_ok=now, play=play)
+            if c.get("moved"):   # 记住确认过的新域名，打不开的轮次沿用（见 build.keep_origins）
+                rec["moved"] = c["moved"]
+            else:
+                rec.pop("moved", None)
         elif st == "fail":
             rec["fails"] = int(rec.get("fails", 0)) + 1
             rec["last_fail"] = now
