@@ -19,9 +19,37 @@ FETCHER = None   # 可选：requests 被 403/503 拦时，改用无头浏览器�
 FORCE_BROWSER = False   # 浏览器对比用：True 时每个页面都先用浏览器取（不先用 requests），这样才能比出各浏览器自己的表现
 
 
+SLOW_TIMEOUT_MS = 30000   # requests 连接出错 / 超时后改用浏览器时，每页最多等这么久（节点慢的站要多给点时间）
+SLOW_HOST_FAILS = 2       # 同一个主机浏览器也连续打不开这么多次，本轮就不再等
+_slow_fails = {}
+
+
 def set_browser_fetcher(fn):
     global FETCHER
     FETCHER = fn
+    _slow_fails.clear()
+
+
+def _slow_fallback(url, ua, error):
+    """requests 连接出错 / 超时：同一个出口下浏览器常常还能打开（握手方式不同、也更能等）。
+    拿到正常页面返回响应，否则返回 None。证书无效不回退：浏览器检测时忽略证书错误，而用户那边未必能打开。"""
+    if not FETCHER or "CERTIFICATE_VERIFY_FAILED" in str(error):
+        return None
+    if not isinstance(error, (requests.ConnectionError, requests.Timeout)):   # SSLError 是 ConnectionError 的子类
+        return None
+    host = urlparse(url).netloc
+    if _slow_fails.get(host, 0) >= SLOW_HOST_FAILS:
+        return None
+    try:
+        got = FETCHER(url, ua=ua, timeout_ms=SLOW_TIMEOUT_MS)
+    except Exception:
+        got = None
+    if not got or got[0] != 200 or _blocked(got[1]):
+        _slow_fails[host] = _slow_fails.get(host, 0) + 1
+        return None
+    _slow_fails.pop(host, None)
+    print("浏览器回退成功（requests %s）：%s" % (type(error).__name__, host), flush=True)
+    return _BrowserResp(got[0], got[1], got[2], _host(got[2]) != _host(url))
 
 
 def set_force_browser(on):
@@ -98,7 +126,13 @@ def _get(url, session, timeout, ua=None):
         if got:
             return _BrowserResp(got[0], got[1], got[2], _host(got[2]) != _host(url))
         return _BrowserResp(0, "", url, False)   # 浏览器没取到（超时 / 连不上）：和 requests 连接失败一样，算打不开
-    r = _with_retry(lambda: session.get(url, headers=ua_mod.request_headers(ua), timeout=timeout, allow_redirects=True))
+    try:
+        r = _with_retry(lambda: session.get(url, headers=ua_mod.request_headers(ua), timeout=timeout, allow_redirects=True))
+    except requests.RequestException as e:
+        got = _slow_fallback(url, ua, e)
+        if got is None:
+            raise
+        return got
     if r.status_code in (403, 503) and FETCHER:
         try:
             got = FETCHER(url, ua=ua)
