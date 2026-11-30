@@ -1,40 +1,39 @@
 {
  "anibaka:2kdm": {
-  "blind": 1,
-  "fails": 45,
-  "last": "unreachable",
-  "last_fail": 1795962780
+  "blind": 0,
+  "fails": 46,
+  "last": "fail",
+  "last_fail": 1796037274
  },
  "anibaka:5dm": {
-  "blind": 55,
+  "blind": 56,
   "last": "blocked"
  },
  "anibaka:7sefun": {
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
-   "七色A线": 2,
    "七色B线": 0
   },
   "play": "ok",
   "play_none": 0
  },
  "anibaka:age": {
-  "blind": 55,
+  "blind": 56,
   "last": "unreachable"
  },
  "anibaka:agekkkk": {
-  "blind": 33,
-  "last": "blocked"
+  "blind": 34,
+  "last": "unreachable"
  },
  "anibaka:akianime": {
   "blind": 0,
   "fails": 0,
   "last": "ok",
   "last_fail": 1795774367,
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
    "中画-不要相信视频里的广告": 0
   },
@@ -42,14 +41,14 @@
   "play_none": 0
  },
  "anibaka:ani_pekolove": {
-  "blind": 33,
-  "last": "unreachable"
+  "blind": 34,
+  "last": "blocked"
  },
  "anibaka:anime7": {
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "play": "ok",
   "play_none": 0
  },
@@ -57,10 +56,10 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
    "BiliBili国际": 0,
-   "其他": 1,
+   "其他": 0,
    "动画疯": 0,
    "字幕组": 0
   },
@@ -68,7 +67,7 @@
   "play_none": 0
  },
  "anibaka:cyfz": {
-  "blind": 35,
+  "blind": 36,
   "fails": 0,
   "last": "unreachable",
   "last_ok": 1795045566,
@@ -78,18 +77,18 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
-   "高速线路": 1
+   "高速线路": 0
   },
   "play": "ok",
-  "play_none": 1
+  "play_none": 0
  },
  "anibaka:didahd": {
   "blind": 0,
-  "fails": 42,
+  "fails": 43,
   "last": "fail",
-  "last_fail": 1795967361,
+  "last_fail": 1796037274,
   "last_ok": 1794642775,
   "play": "ok"
  },
@@ -97,30 +96,30 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
-  "play": "none",
+  "last_ok": 1796037274,
+  "play": "ok",
   "play_none": 0
  },
  "anibaka:ezdmw": {
   "blind": 0,
-  "fails": 2,
+  "fails": 3,
   "last": "fail",
-  "last_fail": 1795967361,
+  "last_fail": 1796037274,
   "last_ok": 1795939939,
   "play": "none",
   "play_none": 0
  },
  "anibaka:gugu": {
   "blind": 0,
-  "fails": 67,
+  "fails": 68,
   "last": "fail",
-  "last_fail": 1795967361
+  "last_fail": 1796037274
  },
  "anibaka:ios_mifun": {
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
    "快看云": 0,
    "柚子云": 0,
@@ -134,10 +133,10 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
    "dev云播": 0,
-   "聚合线路": 1
+   "聚合线路": 0
   },
   "play": "ok",
   "play_none": 0
@@ -146,7 +145,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
    "Mahoo": 0,
    "云端线路": 0,
@@ -159,22 +158,22 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "play": "ok",
   "play_none": 0
  },
  "anibaka:silisili": {
   "blind": 0,
-  "fails": 64,
+  "fails": 65,
   "last": "fail",
-  "last_fail": 1795967361
+  "last_fail": 1796037274
  },
  "anibaka:xigua": {
   "blind": 0,
   "fails": 0,
   "last": "ok",
   "last_fail": 1795335727,
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "moved": [
    "https://www.xgcartoon.com",
    "https://cn1.xgcartoon.com"
@@ -186,18 +185,18 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "play": "ok",
-  "play_none": 2
+  "play_none": 0
  },
  "easybangumi:kazumi-9ciyuan": {
   "blind": 0,
   "fails": 0,
   "last": "ok",
   "last_fail": 1795962780,
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
-   "囧动漫": 2,
+   "囧动漫": 0,
    "线路3": 0,
    "线路4": 0
   },
@@ -208,7 +207,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "play": "ok",
   "play_none": 0
  },
@@ -216,7 +215,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "play": "ok",
   "play_none": 0
  },
@@ -224,7 +223,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "moved": [
    "https://www.baimaodm.com",
    "https://www.bmddm.com"
@@ -236,18 +235,18 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "play": "ok",
   "play_none": 0
  },
  "easybangumi:kazumi-omofun03": {
   "blind": 0,
-  "fails": 1,
+  "fails": 2,
   "last": "fail",
-  "last_fail": 1795967361
+  "last_fail": 1796037274
  },
  "easybangumi:kazumi-ylsp": {
-  "blind": 39,
+  "blind": 40,
   "fails": 26,
   "last": "unreachable",
   "last_fail": 1794816953
@@ -256,16 +255,16 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
-   "七色A线": 2,
-   "七色B线": 1
+   "七色A线": 0,
+   "七色B线": 0
   },
   "play": "ok",
-  "play_none": 1
+  "play_none": 0
  },
  "kazumi:AGE": {
-  "blind": 55,
+  "blind": 56,
   "last": "unreachable"
  },
  "kazumi:DM84": {
@@ -273,7 +272,7 @@
   "fails": 0,
   "last": "ok",
   "last_fail": 1794630687,
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "play": "ok",
   "play_none": 0
  },
@@ -281,9 +280,9 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
-   "dev云播": 0,
+   "dev云播": 1,
    "聚合线路": 0
   },
   "play": "ok",
@@ -293,7 +292,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "play": "ok",
   "play_none": 0
  },
@@ -301,7 +300,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "play": "none",
   "play_none": 0
  },
@@ -309,7 +308,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
    "X.1": 1
   },
@@ -320,7 +319,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
    "中画-不要相信视频里的广告": 0
   },
@@ -331,7 +330,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "moved": [
    "https://www.baimaodm.com",
    "https://www.bmddm.com"
@@ -343,7 +342,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
    "高速线路": 0
   },
@@ -354,7 +353,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
    "Mahoo": 0,
    "云端线路": 0,
@@ -367,22 +366,23 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "lines": {
-   "X.1": 0
+   "X.1": 1,
+   "X.2": 0
   },
   "play": "ok",
   "play_none": 0
  },
  "kazumi:mutefun": {
-  "blind": 37,
+  "blind": 38,
   "last": "blocked"
  },
  "kazumi:xfdmneo": {
   "blind": 0,
-  "fails": 23,
+  "fails": 24,
   "last": "fail",
-  "last_fail": 1795967361,
+  "last_fail": 1796037274,
   "last_ok": 1795045566,
   "play": "ok"
  },
@@ -390,8 +390,8 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1795967361,
+  "last_ok": 1796037274,
   "play": "ok",
-  "play_none": 0
+  "play_none": 1
  }
 }

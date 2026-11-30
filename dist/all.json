@@ -2,6 +2,57 @@
   "schemaVersion": 2,
   "mediaSources": [
     {
+      "id": "aniyuan-2kdm",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "mutefun (mutedm.com)",
+        "description": "站点 mutedm.com。（来源：Kazumi 规则 mutefun v1.6，自动转换）",
+        "iconUrl": "https://www.mutedm.com/favicon.ico",
+        "searchConfig": {
+          "searchUseOnlyFirstWord": true,
+          "searchRemoveSpecial": true,
+          "searchUseSubjectNamesCount": 1,
+          "rawBaseUrl": "",
+          "requestInterval": 3000,
+          "searchUrl": "https://www.mutedm.com/search?q={keyword}",
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "section[class*=\"search-results-section\"] a[class*=\"video-card\"] span[class*=\"video-card-title\"]",
+            "selectLinks": "section[class*=\"search-results-section\"] a[class*=\"video-card\"]",
+            "preferShorterName": true
+          },
+          "channelFormatId": "no-channel",
+          "selectorChannelFormatNoChannel": {
+            "selectEpisodes": "div[class*=\"episode-panel\"] div[class*=\"episode-list\"] a",
+            "selectEpisodeLinks": "",
+            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "filterByEpisodeSort": true,
+          "filterBySubjectName": true,
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": false
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
+            "cookies": "quality=1080",
+            "addHeadersToVideo": {
+              "referer": ""
+            },
+            "scanDomMediaUrls": true
+          }
+        },
+        "tier": 4,
+        "channelTiers": {}
+      }
+    },
+    {
       "id": "aniyuan-5dm",
       "factoryId": "web-selector",
       "version": 2,
@@ -107,7 +158,9 @@
           }
         },
         "tier": 4,
-        "channelTiers": {}
+        "channelTiers": {
+          "七色A线": 5
+        }
       }
     },
     {
@@ -323,7 +376,7 @@
       "version": 2,
       "arguments": {
         "name": "Anime7 动画线上看",
-        "description": "[选择器已自动修复] Anime7 动画线上看，提供日韩动漫、剧场版、国产动漫等高清在线观看。含广告。（来源：AniBaka 规则 anime7 rev 6，自动转换）",
+        "description": "Anime7 动画线上看，提供日韩动漫、剧场版、国产动漫等高清在线观看。含广告。（来源：AniBaka 规则 anime7 rev 6，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-anime7.png",
         "searchConfig": {
           "searchUrl": "https://anime7.top/vod-search/wd/{keyword}/",
@@ -334,7 +387,7 @@
           "requestInterval": 3000,
           "subjectFormatId": "a",
           "selectorSubjectFormatA": {
-            "selectLists": ".hl-item-title a[href*='/vod-detail/']",
+            "selectLists": "li.hl-list-item a",
             "preferShorterName": true
           },
           "channelFormatId": "index-grouped",
@@ -471,7 +524,7 @@
             "scanDomMediaUrls": true
           }
         },
-        "tier": 2,
+        "tier": 1,
         "channelTiers": {}
       },
       "clientVersions": ">=6.3.0"
@@ -547,26 +600,27 @@
       "version": 2,
       "arguments": {
         "name": "DM84 (dmbus.cc)",
-        "description": "站点 dmbus.cc。（来源：Kazumi 规则 DM84 v1.4，自动转换）",
+        "description": "DM84 动漫视频源。（来源：AniBaka 规则 dm84 rev 3，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-dm84.png",
         "searchConfig": {
+          "searchUrl": "https://dmbus.cc/s----------.html?wd={keyword}",
           "searchUseOnlyFirstWord": true,
           "searchRemoveSpecial": true,
           "searchUseSubjectNamesCount": 1,
-          "rawBaseUrl": "",
+          "rawBaseUrl": "https://dmbus.cc",
           "requestInterval": 3000,
-          "searchUrl": "https://dmbus.cc/s----------.html?wd={keyword}",
           "subjectFormatId": "a",
           "selectorSubjectFormatA": {
-            "selectLists": "div > div:nth-of-type(3) > ul > li div > a:nth-of-type(2)",
+            "selectLists": "div.item a",
             "preferShorterName": true
           },
-          "channelFormatId": "no-channel",
-          "selectorChannelFormatNoChannel": {
-            "selectEpisodes": "div > div:nth-of-type(4) > div > ul li > a",
-            "selectEpisodeLinks": "",
-            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "ul.tab_control.play_from > li",
+            "selectEpisodeLists": "ul.play_list",
+            "selectEpisodesFromList": "a"
           },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
           "defaultResolution": "1080P",
           "defaultSubtitleLanguage": "CHS",
           "onlySupportsPlayers": [],
@@ -574,7 +628,7 @@
           "filterBySubjectName": true,
           "selectMedia": {
             "distinguishSubjectName": true,
-            "distinguishChannelName": false
+            "distinguishChannelName": true
           },
           "matchVideo": {
             "enableNestedUrl": false,
@@ -582,7 +636,7 @@
             "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
             "cookies": "quality=1080",
             "addHeadersToVideo": {
-              "referer": ""
+              "referer": "https://dmbus.cc/"
             },
             "scanDomMediaUrls": true
           }
@@ -1368,6 +1422,57 @@
   "exportedMediaSourceDataList": {
     "mediaSources": [
       {
+        "id": "aniyuan-2kdm",
+        "factoryId": "web-selector",
+        "version": 2,
+        "arguments": {
+          "name": "mutefun (mutedm.com)",
+          "description": "站点 mutedm.com。（来源：Kazumi 规则 mutefun v1.6，自动转换）",
+          "iconUrl": "https://www.mutedm.com/favicon.ico",
+          "searchConfig": {
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "rawBaseUrl": "",
+            "requestInterval": 3000,
+            "searchUrl": "https://www.mutedm.com/search?q={keyword}",
+            "subjectFormatId": "indexed",
+            "selectorSubjectFormatIndexed": {
+              "selectNames": "section[class*=\"search-results-section\"] a[class*=\"video-card\"] span[class*=\"video-card-title\"]",
+              "selectLinks": "section[class*=\"search-results-section\"] a[class*=\"video-card\"]",
+              "preferShorterName": true
+            },
+            "channelFormatId": "no-channel",
+            "selectorChannelFormatNoChannel": {
+              "selectEpisodes": "div[class*=\"episode-panel\"] div[class*=\"episode-list\"] a",
+              "selectEpisodeLinks": "",
+              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
+            },
+            "defaultResolution": "1080P",
+            "defaultSubtitleLanguage": "CHS",
+            "onlySupportsPlayers": [],
+            "filterByEpisodeSort": true,
+            "filterBySubjectName": true,
+            "selectMedia": {
+              "distinguishSubjectName": true,
+              "distinguishChannelName": false
+            },
+            "matchVideo": {
+              "enableNestedUrl": false,
+              "matchNestedUrl": "$^",
+              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
+              "cookies": "quality=1080",
+              "addHeadersToVideo": {
+                "referer": ""
+              },
+              "scanDomMediaUrls": true
+            }
+          },
+          "tier": 4,
+          "channelTiers": {}
+        }
+      },
+      {
         "id": "aniyuan-5dm",
         "factoryId": "web-selector",
         "version": 2,
@@ -1473,7 +1578,9 @@
             }
           },
           "tier": 4,
-          "channelTiers": {}
+          "channelTiers": {
+            "七色A线": 5
+          }
         }
       },
       {
@@ -1689,7 +1796,7 @@
         "version": 2,
         "arguments": {
           "name": "Anime7 动画线上看",
-          "description": "[选择器已自动修复] Anime7 动画线上看，提供日韩动漫、剧场版、国产动漫等高清在线观看。含广告。（来源：AniBaka 规则 anime7 rev 6，自动转换）",
+          "description": "Anime7 动画线上看，提供日韩动漫、剧场版、国产动漫等高清在线观看。含广告。（来源：AniBaka 规则 anime7 rev 6，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-anime7.png",
           "searchConfig": {
             "searchUrl": "https://anime7.top/vod-search/wd/{keyword}/",
@@ -1700,7 +1807,7 @@
             "requestInterval": 3000,
             "subjectFormatId": "a",
             "selectorSubjectFormatA": {
-              "selectLists": ".hl-item-title a[href*='/vod-detail/']",
+              "selectLists": "li.hl-list-item a",
               "preferShorterName": true
             },
             "channelFormatId": "index-grouped",
@@ -1837,7 +1944,7 @@
               "scanDomMediaUrls": true
             }
           },
-          "tier": 2,
+          "tier": 1,
           "channelTiers": {}
         },
         "clientVersions": ">=6.3.0"
@@ -1913,26 +2020,27 @@
         "version": 2,
         "arguments": {
           "name": "DM84 (dmbus.cc)",
-          "description": "站点 dmbus.cc。（来源：Kazumi 规则 DM84 v1.4，自动转换）",
+          "description": "DM84 动漫视频源。（来源：AniBaka 规则 dm84 rev 3，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-dm84.png",
           "searchConfig": {
+            "searchUrl": "https://dmbus.cc/s----------.html?wd={keyword}",
             "searchUseOnlyFirstWord": true,
             "searchRemoveSpecial": true,
             "searchUseSubjectNamesCount": 1,
-            "rawBaseUrl": "",
+            "rawBaseUrl": "https://dmbus.cc",
             "requestInterval": 3000,
-            "searchUrl": "https://dmbus.cc/s----------.html?wd={keyword}",
             "subjectFormatId": "a",
             "selectorSubjectFormatA": {
-              "selectLists": "div > div:nth-of-type(3) > ul > li div > a:nth-of-type(2)",
+              "selectLists": "div.item a",
               "preferShorterName": true
             },
-            "channelFormatId": "no-channel",
-            "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "div > div:nth-of-type(4) > div > ul li > a",
-              "selectEpisodeLinks": "",
-              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
+            "channelFormatId": "index-grouped",
+            "selectorChannelFormatFlattened": {
+              "selectChannelNames": "ul.tab_control.play_from > li",
+              "selectEpisodeLists": "ul.play_list",
+              "selectEpisodesFromList": "a"
             },
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
             "defaultResolution": "1080P",
             "defaultSubtitleLanguage": "CHS",
             "onlySupportsPlayers": [],
@@ -1940,7 +2048,7 @@
             "filterBySubjectName": true,
             "selectMedia": {
               "distinguishSubjectName": true,
-              "distinguishChannelName": false
+              "distinguishChannelName": true
             },
             "matchVideo": {
               "enableNestedUrl": false,
@@ -1948,7 +2056,7 @@
               "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
               "cookies": "quality=1080",
               "addHeadersToVideo": {
-                "referer": ""
+                "referer": "https://dmbus.cc/"
               },
               "scanDomMediaUrls": true
             }

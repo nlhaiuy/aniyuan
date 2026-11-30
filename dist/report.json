@@ -135,12 +135,12 @@
     },
     {
       "site": "dmbus.cc",
-      "winner": "kazumi:DM84",
+      "winner": "anibaka:dm84",
       "id": "aniyuan-dm84",
-      "reason": "最新的 anibaka:dm84 自动检测没有结论，改用检测结果更好的（ok）",
+      "reason": "更新（2026-11-01）",
       "members": [
-        "kazumi:DM84(2026-02-02)",
-        "anibaka:dm84(2026-11-01)"
+        "anibaka:dm84(2026-11-01)",
+        "kazumi:DM84(2026-02-02)"
       ]
     },
     {
@@ -229,12 +229,12 @@
     },
     {
       "site": "mutedm.com",
-      "winner": "anibaka:2kdm",
+      "winner": "kazumi:mutefun",
       "id": "aniyuan-2kdm",
-      "reason": "更新（2026-11-01）",
+      "reason": "最新的 anibaka:2kdm 自动检测未通过，改用检测结果更好的（blocked）",
       "members": [
-        "anibaka:2kdm(2026-11-01)",
-        "kazumi:mutefun(2026-10-31)"
+        "kazumi:mutefun(2026-10-31)",
+        "anibaka:2kdm(2026-11-01)"
       ]
     },
     {
@@ -340,6 +340,15 @@
       "note": "官方同站源检测通过"
     },
     {
+      "id": "anibaka-2kdm",
+      "name": "mutefun",
+      "official": "2k动漫",
+      "official_tier": 1,
+      "official_status": "ok",
+      "action": "demote",
+      "note": "官方同站源检测通过"
+    },
+    {
       "id": "kazumi-xfdmnext",
       "name": "xfdmnext",
       "official": "稀饭动漫 Next",
@@ -358,9 +367,7 @@
       "notes": [
         "末尾 text() 已改为取元素全部文本",
         "自动分线路（2 条：七色A线、七色B线）",
-        "逐线路播放检测：七色A线=none、七色B线=none",
-        "这次没抓到视频、但以前能播的线路暂不降级：七色A线（2/3）、七色B线（1/3）",
-        "播放检测这次没抓到视频地址（连续 1/3 次），以前能播，暂按能播排名"
+        "逐线路播放检测：七色A线=ok、七色B线=ok"
       ],
       "info": [
         "Kazumi 规则没有线路名，所有线路合并为一条"
@@ -381,8 +388,8 @@
         "episode_count": 20,
         "episode_url": "https://www.7sefun.top/vodplay/26976-2-1.html",
         "play": "ok",
-        "play_reason": "等了 36 秒没有出现视频地址",
-        "play_raw": "none"
+        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
+        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=572806a6b9606883816a4ff22d28543a&dis_t=1796034487"
       },
       "smoke_direct": {
         "status": "ok",
@@ -397,13 +404,13 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
-          "七色A线": 2,
-          "七色B线": 1
+          "七色A线": 0,
+          "七色B线": 0
         },
         "play": "ok",
-        "play_none": 1,
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -436,19 +443,18 @@
         "episode_count": 10,
         "episode_url": "https://www.moonci.com/anime/272/play/1-1.html",
         "play": "ok",
-        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://apn.moedot.net/d/wo/2601/%E8%8A%99%E8%8E%89%E8%8E%B201z.mp4?sign=F-Mb0ng2TsgZpT9YFWK932hgr5v1QUEiBSWOnpXfxac%3D%3A1795978800"
+        "play_reason": "scanDomMediaUrls 能从 <video> 取到地址",
+        "media": "https://apn.moedot.net/d/wo/2601/%E8%8A%99%E8%8E%89%E8%8E%B201z.mp4?sign=E3cW1P3DvFCp0sAhpFWfce2FZ4SzSzmH135kcKUadJg%3D%3A1796040000"
       },
       "smoke_direct": {
-        "status": "ok",
-        "reason": "搜到 4 个条目，详情页选出 10 个剧集链接",
-        "episode_count": 10
+        "status": "blocked",
+        "reason": "HTTP 403"
       },
       "health": {
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
           "X.1": 1
         },
@@ -489,7 +495,7 @@
         "reason": "HTTP 403"
       },
       "health": {
-        "blind": 55,
+        "blind": 56,
         "last": "unreachable",
         "grace": false,
         "carry": false,
@@ -544,7 +550,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
           "中画-不要相信视频里的广告": 0
         },
@@ -564,8 +570,7 @@
       "version": "1.0",
       "status": "ok",
       "notes": [
-        "域名已跳转，改用新域名 https://www.bmddm.com（原 https://www.baimaodm.com）",
-        "第一次打不开，整轮测完后补测通过"
+        "域名已跳转，改用新域名 https://www.bmddm.com（原 https://www.baimaodm.com）"
       ],
       "info": [
         "Kazumi 规则没有线路名，所有线路合并为一条"
@@ -580,6 +585,10 @@
       "date_basis": "内容未变",
       "origin_digest": "441791c62e286f9a",
       "orig_site": "baimaodm.com",
+      "moved": [
+        "https://www.baimaodm.com",
+        "https://www.bmddm.com"
+      ],
       "smoke": {
         "status": "ok",
         "reason": "搜到 3 个条目，详情页选出 168 个剧集链接",
@@ -590,10 +599,6 @@
         "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
         "media": "https://www.bmddm.com/hdst/player/artplayer/index.html?url=https://v.cdnlz14.com/20230930/29887_2e6cf8c7/index.m3u8"
       },
-      "moved": [
-        "https://www.baimaodm.com",
-        "https://www.bmddm.com"
-      ],
       "smoke_direct": {
         "status": "ok",
         "reason": "搜到 3 个条目，详情页选出 168 个剧集链接",
@@ -603,13 +608,13 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
-        "play": "ok",
-        "play_none": 0,
+        "last_ok": 1796037274,
         "moved": [
           "https://www.baimaodm.com",
           "https://www.bmddm.com"
         ],
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -661,7 +666,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
           "高速线路": 0
         },
@@ -680,9 +685,7 @@
       "key": "DM84",
       "version": "1.4",
       "status": "ok",
-      "notes": [
-        "优先级自动设为 1（检测通过，播放检测：ok）"
-      ],
+      "notes": [],
       "info": [
         "Kazumi 规则没有线路名，所有线路合并为一条"
       ],
@@ -715,7 +718,7 @@
         "fails": 0,
         "last": "ok",
         "last_fail": 1794630687,
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "play": "ok",
         "play_none": 0,
         "grace": false,
@@ -723,8 +726,7 @@
         "carry_age": null,
         "hold": false
       },
-      "site": "dmbus.cc",
-      "chosen": true
+      "site": "dmbus.cc"
     },
     {
       "origin": "kazumi",
@@ -770,7 +772,8 @@
       "status": "ok",
       "notes": [
         "自动分线路（2 条：dev云播、聚合线路）",
-        "逐线路播放检测：dev云播=ok、聚合线路=ok",
+        "逐线路播放检测：dev云播=none、聚合线路=ok",
+        "这次没抓到视频、但以前能播的线路暂不降级：dev云播（1/3）",
         "优先级自动设为 1（检测通过，播放检测：ok）",
         "官方订阅里已有同一个站的源「路漫漫」，优先级降到 4（官方同站源检测通过）"
       ],
@@ -792,8 +795,7 @@
         "episode_count": 20,
         "episode_url": "https://www.lmm22.com/play/7817_1_1.html",
         "play": "ok",
-        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=78cf1cdb69a6b5da880b026ba3e66533&dis_t=1795965969"
+        "play_reason": "线路「聚合线路」能播"
       },
       "smoke_direct": {
         "status": "ok",
@@ -808,9 +810,9 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
-          "dev云播": 0,
+          "dev云播": 1,
           "聚合线路": 0
         },
         "play": "ok",
@@ -853,7 +855,7 @@
         "template": "/media/{value}.html",
         "play": "ok",
         "play_reason": "scanDomMediaUrls 能从 <video> 取到地址",
-        "media": "https://play.mknacg.top:9009/d/LTP/2026/1/Sousou_no_Frieren_S2/1.mknvideo?sign=MX86N72cyXii6mfMKQSIrrzSEY-UaY7XrW4quJKVowI=:1795969586"
+        "media": "https://play.mknacg.top:9009/d/LTP/2026/1/Sousou_no_Frieren_S2/1.mknvideo?sign=soeQBhwHcRfLpmmQ4kSn46kheaON8pv0nXT6BKw3aH4=:1796039938"
       },
       "smoke_direct": {
         "status": "ok",
@@ -870,7 +872,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
           "Mahoo": 0,
           "云端线路": 0,
@@ -892,7 +894,8 @@
       "status": "ok",
       "notes": [
         "自动分线路（3 条：X.1、X.2、X.3）",
-        "逐线路播放检测：X.1=ok、X.2=none、X.3=none"
+        "逐线路播放检测：X.1=none、X.2=ok、X.3=none",
+        "这次没抓到视频、但以前能播的线路暂不降级：X.1（1/3）"
       ],
       "info": [
         "Kazumi 规则没有线路名，所有线路合并为一条"
@@ -912,8 +915,7 @@
         "episode_count": 30,
         "episode_url": "https://www.moonci.com/anime/272/play/1-1.html",
         "play": "ok",
-        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://apn.moedot.net/d/wo/2601/%E8%8A%99%E8%8E%89%E8%8E%B201z.mp4?sign=F-Mb0ng2TsgZpT9YFWK932hgr5v1QUEiBSWOnpXfxac%3D%3A1795978800"
+        "play_reason": "线路「X.2」能播"
       },
       "smoke_direct": {
         "status": "ok",
@@ -922,19 +924,20 @@
       },
       "line_play": {
         "X.1": "ok",
-        "X.2": "none",
+        "X.2": "ok",
         "X.3": "none"
       },
       "health": {
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
+        "lines": {
+          "X.1": 1,
+          "X.2": 0
+        },
         "play": "ok",
         "play_none": 0,
-        "lines": {
-          "X.1": 0
-        },
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -947,7 +950,10 @@
       "key": "mutefun",
       "version": "1.6",
       "status": "ok",
-      "notes": [],
+      "notes": [
+        "优先级自动设为 3（检测没有结论（blocked））",
+        "官方订阅里已有同一个站的源「2k动漫」，优先级降到 4（官方同站源检测通过）"
+      ],
       "info": [
         "searchResult 是 \".\"：链接取列表项本身",
         "Kazumi 规则没有线路名，所有线路合并为一条"
@@ -971,14 +977,15 @@
         "reason": "HTTP 403"
       },
       "health": {
-        "blind": 37,
+        "blind": 38,
         "last": "blocked",
         "grace": false,
         "carry": false,
         "carry_age": null,
         "hold": false
       },
-      "site": "mutedm.com"
+      "site": "mutedm.com",
+      "chosen": true
     },
     {
       "origin": "kazumi",
@@ -1017,7 +1024,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "play": "ok",
         "play_none": 0,
         "grace": false,
@@ -1033,8 +1040,8 @@
       "version": "1.0",
       "status": "unsupported",
       "notes": [
-        "从播放页学习 play 失败：播放页没有发出带视频地址的 JSON 接口请求（共抓到 0 个 XHR/fetch；视频地址可能在页面 HTML / iframe 里，或需要登录 / 点击）",
-        "json-api 数据源必须有 play（取视频地址的请求）：Kazumi 规则里没有，官方订阅里没有同一接口的源，也没能从播放页学出来，没法自动补"
+        "从播放页学习 play 失败：播放接口要求登录（GET https://api.sorani.cc/sorani-cms/api/video/episode/9604/play?lineCode=anime_jp_m3u8 返回「请先登录」）：json-api 没法匿名取到视频地址，这个源放弃",
+        "json-api 数据源必须有 play（取视频地址的请求）：这个站的播放接口要求登录，匿名取不到视频地址，没法转换"
       ],
       "info": [
         "接口没有线路名，所有剧集合并为一条"
@@ -1102,22 +1109,22 @@
       "orig_site": "tvtfun.net",
       "smoke": {
         "status": "ok",
-        "reason": "搜到 3 个条目，详情页选出 10 个剧集链接",
-        "episode_count": 10,
-        "episode_url": "https://www.tvtfun.net/watch/515759/1?line=cmv50nu3r000crfl05aadnnll",
+        "reason": "搜到 3 个条目，详情页选出 28 个剧集链接",
+        "episode_count": 28,
+        "episode_url": "https://www.tvtfun.net/watch/400602/1?line=cmv50nu3r000crfl05aadnnll",
         "play": "none",
         "play_reason": "等了 36 秒没有出现视频地址"
       },
       "smoke_direct": {
         "status": "ok",
-        "reason": "搜到 3 个条目，详情页选出 10 个剧集链接",
-        "episode_count": 10
+        "reason": "搜到 3 个条目，详情页选出 28 个剧集链接",
+        "episode_count": 28
       },
       "health": {
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "play": "none",
         "play_none": 0,
         "grace": false,
@@ -1158,9 +1165,9 @@
       },
       "health": {
         "blind": 0,
-        "fails": 23,
+        "fails": 24,
         "last": "fail",
-        "last_fail": 1795967361,
+        "last_fail": 1796037274,
         "last_ok": 1795045566,
         "play": "ok",
         "grace": false,
@@ -1183,6 +1190,7 @@
         "搜索请求体改用官方写法",
         "详情请求体改用官方写法",
         "剧集序号 / 类型字段借鉴官方",
+        "播放检测这次没抓到视频地址（连续 1/3 次），以前能播，暂按能播排名",
         "优先级自动设为 1（检测通过，播放检测：ok）",
         "官方订阅里已有同一个站的源「稀饭动漫 Next」，优先级降到 4（官方同站源检测通过）"
       ],
@@ -1228,7 +1236,8 @@
           ]
         },
         "play": "ok",
-        "play_reason": "重放 play 取到视频地址：https://play.xfvod.pro:8088/Z/Z-%E8%91%AC%E9%80%81%E7%9A%84%E8%8A%99%E8%8E%89%E8%8E%B2/S1/03.mp4?sign=0580075ab61e91eda6"
+        "play_reason": "重放 play：HTTP 429",
+        "play_raw": "none"
       },
       "smoke_direct": {
         "status": "ok",
@@ -1239,9 +1248,9 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "play": "ok",
-        "play_none": 0,
+        "play_none": 1,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -1258,7 +1267,6 @@
       "notes": [
         "自动分线路（2 条：七色A线、七色B线）",
         "逐线路播放检测：七色A线=none、七色B线=ok",
-        "这次没抓到视频、但以前能播的线路暂不降级：七色A线（2/3）",
         "优先级自动设为 1（检测通过，播放检测：ok）",
         "官方订阅里已有同一个站的源「七色番」，优先级降到 4（官方同站源检测通过）"
       ],
@@ -1288,16 +1296,15 @@
         "episode_count": 20
       },
       "line_play": {
-        "七色A线": "ok",
+        "七色A线": "none",
         "七色B线": "ok"
       },
       "health": {
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
-          "七色A线": 2,
           "七色B线": 0
         },
         "play": "ok",
@@ -1316,9 +1323,8 @@
       "version": "rev 9",
       "status": "ok",
       "notes": [
-        "国内出口检测unreachable，但 GitHub 海外直连通过，照样采用（排名低一级）",
-        "国内出口检测打不开（连续 35 次），11 天前通过过，暂按上次的成绩排名",
-        "优先级自动设为 2（国内出口unreachable，GitHub 海外直连通过，照样采用（排名低一级））"
+        "国内出口检测打不开（连续 36 次），11 天前通过过，暂按上次的成绩排名",
+        "优先级自动设为 1（国内出口检测打不开，沿用 11.5 天前通过时的成绩，播放检测：ok）"
       ],
       "info": [],
       "guess": false,
@@ -1337,19 +1343,18 @@
         "reason": "请求失败：SSLError"
       },
       "smoke_direct": {
-        "status": "ok",
-        "reason": "搜到 2 个条目，详情页选出 24 个剧集链接",
-        "episode_count": 24
+        "status": "blocked",
+        "reason": "HTTP 403"
       },
       "health": {
-        "blind": 35,
+        "blind": 36,
         "fails": 0,
         "last": "unreachable",
         "last_ok": 1795045566,
         "play": "ok",
         "grace": false,
         "carry": true,
-        "carry_age": 10.7,
+        "carry_age": 11.5,
         "hold": false
       },
       "site": "cyfz.top",
@@ -1384,7 +1389,7 @@
         "reason": "HTTP 403"
       },
       "health": {
-        "blind": 55,
+        "blind": 56,
         "last": "blocked",
         "grace": false,
         "carry": false,
@@ -1404,7 +1409,7 @@
         "XPath 里按文字过滤的条件（contains(text(), ..)）转不了，已去掉，可能多选到非剧集链接",
         "AniBaka 规则没有线路名，所有线路合并为一条",
         "AniBaka 播放步骤不是嗅探（fetch/query/regex/replace/select/setMediaHeaders/setVar），已改成 WebView 嗅探，请在 Animeko 里试播确认",
-        "优先级自动设为 3（检测没有结论（unreachable））"
+        "优先级自动设为 3（检测没有结论（blocked））"
       ],
       "info": [],
       "guess": false,
@@ -1419,16 +1424,16 @@
       "origin_digest": "d26ecf2408221308",
       "orig_site": "ani.pekolove.net",
       "smoke": {
-        "status": "unreachable",
-        "reason": "请求失败：SSLError"
+        "status": "blocked",
+        "reason": "搜索页出现验证码/环境检查（验证码 / 环境检查，Animeko 会弹验证浏览器让用户通过）"
       },
       "smoke_direct": {
         "status": "blocked",
         "reason": "搜索页出现验证码/环境检查（验证码 / 环境检查，Animeko 会弹验证浏览器让用户通过）"
       },
       "health": {
-        "blind": 33,
-        "last": "unreachable",
+        "blind": 34,
+        "last": "blocked",
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -1445,8 +1450,7 @@
       "notes": [
         "AniBaka 播放步骤用了 crypto 取直链；Animeko 只能靠 WebView 嗅探，可能拿不到视频",
         "自动分线路（2 条：dev云播、聚合线路）",
-        "逐线路播放检测：dev云播=ok、聚合线路=none",
-        "这次没抓到视频、但以前能播的线路暂不降级：聚合线路（1/3）",
+        "逐线路播放检测：dev云播=ok、聚合线路=ok",
         "优先级自动设为 1（检测通过，播放检测：ok）"
       ],
       "info": [],
@@ -1468,7 +1472,7 @@
         "episode_url": "https://m.lm6.net/play/7817_1_1.html",
         "play": "ok",
         "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=78cf1cdb69a6b5da880b026ba3e66533&dis_t=1795965969"
+        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=c8394a0fb02e4b229a326940af1c0542&dis_t=1796036421"
       },
       "smoke_direct": {
         "status": "ok",
@@ -1483,10 +1487,10 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
           "dev云播": 0,
-          "聚合线路": 1
+          "聚合线路": 0
         },
         "play": "ok",
         "play_none": 0,
@@ -1564,7 +1568,7 @@
         "fails": 0,
         "last": "ok",
         "last_fail": 1795774367,
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
           "中画-不要相信视频里的广告": 0
         },
@@ -1585,8 +1589,7 @@
       "status": "partial",
       "notes": [
         "AniBaka 播放步骤不是嗅探（playerAaaa/regex），已改成 WebView 嗅探，请在 Animeko 里试播确认",
-        "逐线路播放检测：字幕组=ok、动画疯=ok、BiliBili国际=ok、其他=none",
-        "这次没抓到视频、但以前能播的线路暂不降级：其他（1/3）",
+        "逐线路播放检测：字幕组=ok、动画疯=ok、BiliBili国际=ok、其他=ok",
         "优先级自动设为 1（检测通过，播放检测：ok）"
       ],
       "info": [],
@@ -1624,10 +1627,10 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
           "BiliBili国际": 0,
-          "其他": 1,
+          "其他": 0,
           "动画疯": 0,
           "字幕组": 0
         },
@@ -1707,7 +1710,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
           "快看云": 0,
           "柚子云": 0,
@@ -1732,7 +1735,7 @@
       "notes": [
         "搜索用到 maccmsVerify（MacCMS 图片验证码），Animeko 有自动 solver，通常能自动通过，通不过时会弹验证浏览器",
         "searchList 没有 detailPattern，条目里的所有链接都会被当作结果（已启用 preferShorterName）",
-        "优先级自动设为 3（检测没有结论（blocked））"
+        "优先级自动设为 3（检测没有结论（unreachable））"
       ],
       "info": [],
       "guess": false,
@@ -1747,16 +1750,16 @@
       "origin_digest": "8525df918548f084",
       "orig_site": "cn.agekkkk.com",
       "smoke": {
-        "status": "blocked",
-        "reason": "搜索页出现验证码/环境检查（网站防火墙的点击/滑块验证，Animeko 会弹验证浏览器让用户通过）"
+        "status": "unreachable",
+        "reason": "请求失败：SSLError"
       },
       "smoke_direct": {
         "status": "blocked",
         "reason": "搜索页出现验证码/环境检查（网站防火墙的点击/滑块验证，Animeko 会弹验证浏览器让用户通过）"
       },
       "health": {
-        "blind": 33,
-        "last": "blocked",
+        "blind": 34,
+        "last": "unreachable",
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -1796,9 +1799,9 @@
       },
       "health": {
         "blind": 0,
-        "fails": 42,
+        "fails": 43,
         "last": "fail",
-        "last_fail": 1795967361,
+        "last_fail": 1796037274,
         "last_ok": 1794642775,
         "play": "ok",
         "grace": false,
@@ -1818,7 +1821,6 @@
       "status": "partial",
       "notes": [
         "searchList 没有 detailPattern，条目里的所有链接都会被当作结果（已启用 preferShorterName）",
-        "已自动修复选择器：搜索选择器改为 .hl-item-title a[href*='/vod-detail/']（命中 3/3）；原分线路写法仍然可用，保留（10 集）",
         "优先级自动设为 1（检测通过，播放检测：ok）",
         "官方订阅里已有同一个站的源「Anime7」，优先级降到 4（官方同站源检测通过）"
       ],
@@ -1836,24 +1838,23 @@
       "orig_site": "anime7.top",
       "smoke": {
         "status": "ok",
-        "reason": "搜到 3 个条目，详情页选出 10 个剧集链接",
+        "reason": "搜到 9 个条目，详情页选出 10 个剧集链接",
         "episode_count": 10,
         "episode_url": "https://anime7.top/vod-play/9467-1-1/",
-        "repaired": "搜索选择器改为 .hl-item-title a[href*='/vod-detail/']（命中 3/3）；原分线路写法仍然可用，保留（10 集）",
         "play": "ok",
         "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
         "media": "https://vip.dyttzyplay.com/?url=https://vip.dytt-cinema.com/20260116/45690_89409c42/index.m3u8"
       },
       "smoke_direct": {
         "status": "ok",
-        "reason": "搜到 3 个条目，详情页选出 10 个剧集链接",
+        "reason": "搜到 9 个条目，详情页选出 10 个剧集链接",
         "episode_count": 10
       },
       "health": {
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "play": "ok",
         "play_none": 0,
         "grace": false,
@@ -1982,7 +1983,7 @@
         "reason": "HTTP 403"
       },
       "health": {
-        "blind": 55,
+        "blind": 56,
         "last": "unreachable",
         "grace": false,
         "carry": false,
@@ -2001,6 +2002,7 @@
         "searchList 没有 detailPattern，条目里的所有链接都会被当作结果（已启用 preferShorterName）",
         "AniBaka 播放步骤不是嗅探（json/regex/template），已改成 WebView 嗅探，请在 Animeko 里试播确认",
         "域名已跳转，改用新域名 https://cn1.xgcartoon.com（原 https://www.xgcartoon.com）",
+        "第一次打不开，整轮测完后补测通过",
         "优先级自动设为 1（检测通过，播放检测：ok）"
       ],
       "info": [],
@@ -2015,10 +2017,6 @@
       "date_basis": "内容未变",
       "origin_digest": "06bc1cdfd9361a90",
       "orig_site": "xgcartoon.com",
-      "moved": [
-        "https://www.xgcartoon.com",
-        "https://cn1.xgcartoon.com"
-      ],
       "smoke": {
         "status": "ok",
         "reason": "搜到 100 个条目，详情页选出 38 个剧集链接",
@@ -2029,6 +2027,10 @@
         "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
         "media": "https://xgct-video.bzcdn.net/6046b725-0ef3-4702-ad22-8e1ad1308cd6/playlist.m3u8"
       },
+      "moved": [
+        "https://www.xgcartoon.com",
+        "https://cn1.xgcartoon.com"
+      ],
       "smoke_direct": {
         "status": "ok",
         "reason": "搜到 100 个条目，详情页选出 38 个剧集链接",
@@ -2039,13 +2041,13 @@
         "fails": 0,
         "last": "ok",
         "last_fail": 1795335727,
-        "last_ok": 1795967361,
-        "play": "ok",
-        "play_none": 0,
+        "last_ok": 1796037274,
         "moved": [
           "https://www.xgcartoon.com",
           "https://cn1.xgcartoon.com"
         ],
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -2059,9 +2061,7 @@
       "key": "2kdm",
       "version": "rev 6",
       "status": "ok",
-      "notes": [
-        "优先级自动设为 3（检测没有结论（unreachable））"
-      ],
+      "notes": [],
       "info": [],
       "guess": false,
       "date": 1793543658,
@@ -2075,27 +2075,24 @@
       "origin_digest": "a11d4e4ff1c750c2",
       "orig_site": "2kdm.com",
       "smoke": {
-        "status": "unreachable",
-        "reason": "请求失败：SSLError"
+        "status": "fail",
+        "reason": "HTTP 404"
       },
       "smoke_direct": {
         "status": "fail",
         "reason": "HTTP 404"
       },
       "health": {
-        "blind": 1,
-        "fails": 45,
-        "last": "unreachable",
-        "last_fail": 1795962780,
+        "blind": 0,
+        "fails": 46,
+        "last": "fail",
+        "last_fail": 1796037274,
         "grace": false,
         "carry": false,
         "carry_age": null,
         "hold": false
       },
-      "site": "mutedm.com",
-      "chosen": true,
-      "dropped": true,
-      "pruned": true
+      "site": "mutedm.com"
     },
     {
       "origin": "anibaka",
@@ -2125,9 +2122,9 @@
       },
       "health": {
         "blind": 0,
-        "fails": 67,
+        "fails": 68,
         "last": "fail",
-        "last_fail": 1795967361,
+        "last_fail": 1796037274,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -2209,7 +2206,8 @@
       "notes": [
         "searchList 没有 detailPattern，条目里的所有链接都会被当作结果（已启用 preferShorterName）",
         "AniBaka 播放步骤不是嗅探（fetch/json/regex/replace/select/setVar/template），已改成 WebView 嗅探，请在 Animeko 里试播确认",
-        "同站其它来源提供了 1 个结果选择器，检测时一并比较"
+        "同站其它来源提供了 1 个结果选择器，检测时一并比较",
+        "优先级自动设为 1（检测通过，播放检测：ok）"
       ],
       "info": [],
       "guess": false,
@@ -2231,8 +2229,9 @@
         "reason": "搜到 4 个条目，详情页选出 30 个剧集链接",
         "episode_count": 30,
         "episode_url": "https://dmbus.cc/p/5963-2-1.html",
-        "play": "none",
-        "play_reason": "等了 36 秒没有出现视频地址"
+        "play": "ok",
+        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
+        "media": "https://hhjx.hhplayer.com/playlist/8298df34c8e87d6dc0af170f24ea0812cda7f688524f9df3.m3u8?expires=1796037350&sign=df0d4a2e3924d6570dcdd5de28cd935f9c85cbb6c10e0208e510dff707197c54"
       },
       "smoke_direct": {
         "status": "ok",
@@ -2243,15 +2242,16 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
-        "play": "none",
+        "last_ok": 1796037274,
+        "play": "ok",
         "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
         "hold": false
       },
-      "site": "dmbus.cc"
+      "site": "dmbus.cc",
+      "chosen": true
     },
     {
       "origin": "anibaka",
@@ -2303,7 +2303,7 @@
         "episode_url": "https://www.mgnacg.com/bangumi/1545-2-1/",
         "play": "ok",
         "play_reason": "scanDomMediaUrls 能从 <video> 取到地址",
-        "media": "https://play.mknacg.top:9009/d/LTP/2026/1/Sousou_no_Frieren_S2/1.mknvideo?sign=zptOLwZlKGGkBE-ZP93rQunby5cs8WmPsiHX30liQ-E=:1795969921"
+        "media": "https://play.mknacg.top:9009/d/LTP/2026/1/Sousou_no_Frieren_S2/1.mknvideo?sign=Aan25EmvFY5ISUgDG5NNIYedDubOvdPduXRnG-oztqU=:1796040173"
       },
       "smoke_direct": {
         "status": "ok",
@@ -2320,7 +2320,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
           "Mahoo": 0,
           "云端线路": 0,
@@ -2369,7 +2369,7 @@
         "episode_url": "https://www.moonci.com/anime/272/play/1-1.html",
         "play": "ok",
         "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://apn.moedot.net/d/wo/2601/%E8%8A%99%E8%8E%89%E8%8E%B201z.mp4?sign=F-Mb0ng2TsgZpT9YFWK932hgr5v1QUEiBSWOnpXfxac%3D%3A1795978800"
+        "media": "https://apn.moedot.net/d/wo/2601/%E8%8A%99%E8%8E%89%E8%8E%B201z.mp4?sign=E3cW1P3DvFCp0sAhpFWfce2FZ4SzSzmH135kcKUadJg%3D%3A1796040000"
       },
       "smoke_direct": {
         "status": "blocked",
@@ -2379,7 +2379,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "play": "ok",
         "play_none": 0,
         "grace": false,
@@ -2422,9 +2422,9 @@
       },
       "health": {
         "blind": 0,
-        "fails": 64,
+        "fails": 65,
         "last": "fail",
-        "last_fail": 1795967361,
+        "last_fail": 1796037274,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -2468,9 +2468,9 @@
       },
       "health": {
         "blind": 0,
-        "fails": 2,
+        "fails": 3,
         "last": "fail",
-        "last_fail": 1795967361,
+        "last_fail": 1796037274,
         "last_ok": 1795939939,
         "play": "none",
         "play_none": 0,
@@ -2490,9 +2490,7 @@
       "notes": [
         "搜索用 MacCMS 的 suggest 接口（https://www.sbdl.cc/index.php/ajax/suggest?mid=1&wd={keyword}&limit=30，路径是按 MacCMS 默认值推的，AniBaka 里没写）",
         "AniBaka 播放步骤用了 crypto 取直链；Animeko 只能靠 WebView 嗅探，可能拿不到视频",
-        "逐线路播放检测：默认线路=none、高速线路=none、超清专线=none",
-        "这次没抓到视频、但以前能播的线路暂不降级：高速线路（1/3）",
-        "播放检测这次没抓到视频地址（连续 1/3 次），以前能播，暂按能播排名"
+        "逐线路播放检测：默认线路=none、高速线路=ok、超清专线=none"
       ],
       "info": [],
       "guess": true,
@@ -2512,8 +2510,7 @@
         "episode_count": 112,
         "episode_url": "https://www.sbdl.cc/index.php/vod/play/id/32361/sid/1/nid/1.html",
         "play": "ok",
-        "play_reason": "等了 36 秒没有出现视频地址",
-        "play_raw": "none"
+        "play_reason": "线路「高速线路」能播"
       },
       "smoke_direct": {
         "status": "blocked",
@@ -2528,12 +2525,12 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
-          "高速线路": 1
+          "高速线路": 0
         },
         "play": "ok",
-        "play_none": 1,
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -2659,8 +2656,7 @@
       "version": "1.2.1",
       "status": "partial",
       "notes": [
-        "末尾 text() 已改为取元素全部文本",
-        "播放检测这次没抓到视频地址（连续 2/3 次），以前能播，暂按能播排名"
+        "末尾 text() 已改为取元素全部文本"
       ],
       "info": [
         "纯纯看番 release 通道",
@@ -2680,8 +2676,8 @@
         "episode_count": 10,
         "episode_url": "https://www.7sefun.top/vodplay/26976-2-1.html",
         "play": "ok",
-        "play_reason": "等了 36 秒没有出现视频地址",
-        "play_raw": "none"
+        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
+        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=572806a6b9606883816a4ff22d28543a&dis_t=1796034487"
       },
       "smoke_direct": {
         "status": "ok",
@@ -2692,9 +2688,9 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "play": "ok",
-        "play_none": 2,
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -2711,8 +2707,7 @@
       "notes": [
         "已自动修复选择器：搜索选择器改为 .module-card-item-title a[href*='/vod/']（命中 3/3）；剧集选择器改为 #panel1 a（30 集）",
         "自动分线路（3 条：囧动漫、线路4、线路3）",
-        "逐线路播放检测：囧动漫=none、线路4=ok、线路3=ok",
-        "这次没抓到视频、但以前能播的线路暂不降级：囧动漫（2/3）",
+        "逐线路播放检测：囧动漫=ok、线路4=ok、线路3=ok",
         "优先级自动设为 1（检测通过，播放检测：ok）"
       ],
       "info": [
@@ -2734,7 +2729,8 @@
         "episode_url": "https://www.jcydm1.com/index.php/vod/play/id/21491/sid/1/nid/1.html",
         "repaired": "搜索选择器改为 .module-card-item-title a[href*='/vod/']（命中 3/3）；剧集选择器改为 #panel1 a（30 集）",
         "play": "ok",
-        "play_reason": "线路「线路4」能播"
+        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
+        "media": "https://www.jcydm1.com/static/js/player.html?url=https://vip.dytt-cinema.com/20260116/45690_89409c42/index.m3u8&next=//www.jcydm1.com/index.php/vod/play/id/21491/sid/1/nid/2.html"
       },
       "smoke_direct": {
         "status": "blocked",
@@ -2750,9 +2746,9 @@
         "fails": 0,
         "last": "ok",
         "last_fail": 1795962780,
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "lines": {
-          "囧动漫": 2,
+          "囧动漫": 0,
           "线路3": 0,
           "线路4": 0
         },
@@ -2803,7 +2799,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "play": "ok",
         "play_none": 0,
         "grace": false,
@@ -2841,7 +2837,7 @@
         "episode_url": "https://www.mayi520.org/vodplay/251622-1-1.html",
         "play": "ok",
         "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://v16-app.lemon8cdn.com/488242768ef4906819ed398698b4ceb5/6b0c59e9/video/tos/alisg/tos-alisg-v-90231e-sg/oYfKdNAYYEW9tfsSIy0AIVIqfupRqCDgHDmr1F/"
+        "media": "https://v16m-default.akamaized.net/d10a22884649a0c536eb95ffefc76e56/6b0d60e8/video/tos/alisg/tos-alisg-v-90231e-sg/oYfKdNAYYEW9tfsSIy0AIVIqfupRqCDgHDmr1F/"
       },
       "smoke_direct": {
         "status": "unreachable",
@@ -2851,7 +2847,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "play": "ok",
         "play_none": 0,
         "grace": false,
@@ -2907,13 +2903,13 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
-        "play": "ok",
-        "play_none": 0,
+        "last_ok": 1796037274,
         "moved": [
           "https://www.baimaodm.com",
           "https://www.bmddm.com"
         ],
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -3019,7 +3015,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1795967361,
+        "last_ok": 1796037274,
         "play": "ok",
         "play_none": 0,
         "grace": false,
@@ -3060,9 +3056,9 @@
       },
       "health": {
         "blind": 0,
+        "fails": 2,
         "last": "fail",
-        "fails": 1,
-        "last_fail": 1795967361,
+        "last_fail": 1796037274,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -3141,7 +3137,7 @@
         "reason": "HTTP 523"
       },
       "health": {
-        "blind": 39,
+        "blind": 40,
         "fails": 26,
         "last": "unreachable",
         "last_fail": 1794816953,
