@@ -927,11 +927,11 @@
         "description": "西瓜卡通视频源，源网址www.xgcartoon.com。（来源：AniBaka 规则 xigua rev 9，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-xigua.png",
         "searchConfig": {
-          "searchUrl": "https://cn1.xgcartoon.com/search?q={keyword}",
+          "searchUrl": "https://cn.xgcartoon.com/search?q={keyword}",
           "searchUseOnlyFirstWord": true,
           "searchRemoveSpecial": true,
           "searchUseSubjectNamesCount": 1,
-          "rawBaseUrl": "https://cn1.xgcartoon.com",
+          "rawBaseUrl": "https://cn.xgcartoon.com",
           "requestInterval": 3000,
           "subjectFormatId": "a",
           "selectorSubjectFormatA": {
@@ -958,7 +958,7 @@
             "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
             "cookies": "quality=1080",
             "addHeadersToVideo": {
-              "referer": "https://cn1.xgcartoon.com/"
+              "referer": "https://cn.xgcartoon.com/"
             },
             "scanDomMediaUrls": true
           }
@@ -973,7 +973,7 @@
       "version": 2,
       "arguments": {
         "name": "9ciyuan (jcydm1.com)",
-        "description": "[选择器已自动修复] 站点 jcydm1.com。（来源：纯纯看番社区源 kazumi-9ciyuan v1.3.1，自动转换）",
+        "description": "站点 jcydm1.com。（来源：纯纯看番社区源 kazumi-9ciyuan v1.3.1，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-9ciyuan.png",
         "searchConfig": {
           "searchUseOnlyFirstWord": true,
@@ -982,15 +982,15 @@
           "rawBaseUrl": "",
           "requestInterval": 3000,
           "searchUrl": "https://www.jcydm1.com/index.php/vod/search.html?wd={keyword}",
-          "subjectFormatId": "a",
+          "subjectFormatId": "indexed",
           "selectorSubjectFormatIndexed": {
             "selectNames": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(1) div div:nth-of-type(2) > div:nth-of-type(1) > a > strong",
             "selectLinks": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(1) div div:nth-of-type(3) > a:nth-of-type(2)",
             "preferShorterName": true
           },
-          "channelFormatId": "index-grouped",
+          "channelFormatId": "no-channel",
           "selectorChannelFormatNoChannel": {
-            "selectEpisodes": "#panel1 a",
+            "selectEpisodes": "div > div:nth-of-type(2) > div > div:nth-of-type(2) > div[id=\"panel1\"] div > div > a",
             "selectEpisodeLinks": "",
             "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
           },
@@ -1001,7 +1001,7 @@
           "filterBySubjectName": true,
           "selectMedia": {
             "distinguishSubjectName": true,
-            "distinguishChannelName": true
+            "distinguishChannelName": false
           },
           "matchVideo": {
             "enableNestedUrl": false,
@@ -1012,18 +1012,6 @@
               "referer": ""
             },
             "scanDomMediaUrls": true
-          },
-          "selectorSubjectFormatA": {
-            "selectLists": ".module-card-item-title a[href*='/vod/']",
-            "preferShorterName": true
-          },
-          "selectorChannelFormatFlattened": {
-            "matchChannelName": "^(?<ch>.+)$",
-            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
-            "selectChannelNames": ".module-tab-item.tab-item span",
-            "selectEpisodeLinksFromList": "",
-            "selectEpisodeLists": ".module-play-list-content",
-            "selectEpisodesFromList": "a"
           }
         },
         "tier": 1,
@@ -1153,7 +1141,7 @@
             "linkTemplate": "/index.php/vod/detail/id/{value}.html",
             "preferShorterName": true
           },
-          "channelFormatId": "index-grouped",
+          "channelFormatId": "no-channel",
           "selectorChannelFormatNoChannel": {
             "selectEpisodes": "div[class*=\"module-player-list\"] a[href*=\"/play/\"]",
             "selectEpisodeLinks": "",
@@ -1166,7 +1154,7 @@
           "filterBySubjectName": true,
           "selectMedia": {
             "distinguishSubjectName": true,
-            "distinguishChannelName": true
+            "distinguishChannelName": false
           },
           "matchVideo": {
             "enableNestedUrl": false,
@@ -1177,14 +1165,6 @@
               "referer": ""
             },
             "scanDomMediaUrls": true
-          },
-          "selectorChannelFormatFlattened": {
-            "matchChannelName": "^(?<ch>.+)$",
-            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
-            "selectChannelNames": ".module-tab-item.tab-item span",
-            "selectEpisodeLinksFromList": "",
-            "selectEpisodeLists": ".module-player-list",
-            "selectEpisodesFromList": "a"
           }
         },
         "tier": 4,
@@ -1197,8 +1177,8 @@
       "factoryId": "web-selector",
       "version": 2,
       "arguments": {
-        "name": "MXdm (dcc3.com)",
-        "description": "站点 dcc3.com。（来源：纯纯看番社区源 kazumi-mxdm v2.3.1，自动转换）",
+        "name": "MXdm (880nnn.com)",
+        "description": "站点 880nnn.com。（来源：纯纯看番社区源 kazumi-mxdm v2.3.1，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-mxdm.png",
         "searchConfig": {
           "searchUseOnlyFirstWord": true,
@@ -1206,7 +1186,7 @@
           "searchUseSubjectNamesCount": 1,
           "rawBaseUrl": "",
           "requestInterval": 3000,
-          "searchUrl": "https://www.dcc3.com/search/?wd={keyword}",
+          "searchUrl": "https://www.880nnn.com/search/?wd={keyword}",
           "subjectFormatId": "a",
           "selectorSubjectFormatA": {
             "selectLists": "div:nth-of-type(3) > ul > li h3 > a",
@@ -2347,11 +2327,11 @@
           "description": "西瓜卡通视频源，源网址www.xgcartoon.com。（来源：AniBaka 规则 xigua rev 9，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-xigua.png",
           "searchConfig": {
-            "searchUrl": "https://cn1.xgcartoon.com/search?q={keyword}",
+            "searchUrl": "https://cn.xgcartoon.com/search?q={keyword}",
             "searchUseOnlyFirstWord": true,
             "searchRemoveSpecial": true,
             "searchUseSubjectNamesCount": 1,
-            "rawBaseUrl": "https://cn1.xgcartoon.com",
+            "rawBaseUrl": "https://cn.xgcartoon.com",
             "requestInterval": 3000,
             "subjectFormatId": "a",
             "selectorSubjectFormatA": {
@@ -2378,7 +2358,7 @@
               "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
               "cookies": "quality=1080",
               "addHeadersToVideo": {
-                "referer": "https://cn1.xgcartoon.com/"
+                "referer": "https://cn.xgcartoon.com/"
               },
               "scanDomMediaUrls": true
             }
@@ -2393,7 +2373,7 @@
         "version": 2,
         "arguments": {
           "name": "9ciyuan (jcydm1.com)",
-          "description": "[选择器已自动修复] 站点 jcydm1.com。（来源：纯纯看番社区源 kazumi-9ciyuan v1.3.1，自动转换）",
+          "description": "站点 jcydm1.com。（来源：纯纯看番社区源 kazumi-9ciyuan v1.3.1，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-9ciyuan.png",
           "searchConfig": {
             "searchUseOnlyFirstWord": true,
@@ -2402,15 +2382,15 @@
             "rawBaseUrl": "",
             "requestInterval": 3000,
             "searchUrl": "https://www.jcydm1.com/index.php/vod/search.html?wd={keyword}",
-            "subjectFormatId": "a",
+            "subjectFormatId": "indexed",
             "selectorSubjectFormatIndexed": {
               "selectNames": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(1) div div:nth-of-type(2) > div:nth-of-type(1) > a > strong",
               "selectLinks": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(1) div div:nth-of-type(3) > a:nth-of-type(2)",
               "preferShorterName": true
             },
-            "channelFormatId": "index-grouped",
+            "channelFormatId": "no-channel",
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "#panel1 a",
+              "selectEpisodes": "div > div:nth-of-type(2) > div > div:nth-of-type(2) > div[id=\"panel1\"] div > div > a",
               "selectEpisodeLinks": "",
               "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
             },
@@ -2421,7 +2401,7 @@
             "filterBySubjectName": true,
             "selectMedia": {
               "distinguishSubjectName": true,
-              "distinguishChannelName": true
+              "distinguishChannelName": false
             },
             "matchVideo": {
               "enableNestedUrl": false,
@@ -2432,18 +2412,6 @@
                 "referer": ""
               },
               "scanDomMediaUrls": true
-            },
-            "selectorSubjectFormatA": {
-              "selectLists": ".module-card-item-title a[href*='/vod/']",
-              "preferShorterName": true
-            },
-            "selectorChannelFormatFlattened": {
-              "matchChannelName": "^(?<ch>.+)$",
-              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
-              "selectChannelNames": ".module-tab-item.tab-item span",
-              "selectEpisodeLinksFromList": "",
-              "selectEpisodeLists": ".module-play-list-content",
-              "selectEpisodesFromList": "a"
             }
           },
           "tier": 1,
@@ -2573,7 +2541,7 @@
               "linkTemplate": "/index.php/vod/detail/id/{value}.html",
               "preferShorterName": true
             },
-            "channelFormatId": "index-grouped",
+            "channelFormatId": "no-channel",
             "selectorChannelFormatNoChannel": {
               "selectEpisodes": "div[class*=\"module-player-list\"] a[href*=\"/play/\"]",
               "selectEpisodeLinks": "",
@@ -2586,7 +2554,7 @@
             "filterBySubjectName": true,
             "selectMedia": {
               "distinguishSubjectName": true,
-              "distinguishChannelName": true
+              "distinguishChannelName": false
             },
             "matchVideo": {
               "enableNestedUrl": false,
@@ -2597,14 +2565,6 @@
                 "referer": ""
               },
               "scanDomMediaUrls": true
-            },
-            "selectorChannelFormatFlattened": {
-              "matchChannelName": "^(?<ch>.+)$",
-              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
-              "selectChannelNames": ".module-tab-item.tab-item span",
-              "selectEpisodeLinksFromList": "",
-              "selectEpisodeLists": ".module-player-list",
-              "selectEpisodesFromList": "a"
             }
           },
           "tier": 4,
@@ -2617,8 +2577,8 @@
         "factoryId": "web-selector",
         "version": 2,
         "arguments": {
-          "name": "MXdm (dcc3.com)",
-          "description": "站点 dcc3.com。（来源：纯纯看番社区源 kazumi-mxdm v2.3.1，自动转换）",
+          "name": "MXdm (880nnn.com)",
+          "description": "站点 880nnn.com。（来源：纯纯看番社区源 kazumi-mxdm v2.3.1，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-mxdm.png",
           "searchConfig": {
             "searchUseOnlyFirstWord": true,
@@ -2626,7 +2586,7 @@
             "searchUseSubjectNamesCount": 1,
             "rawBaseUrl": "",
             "requestInterval": 3000,
-            "searchUrl": "https://www.dcc3.com/search/?wd={keyword}",
+            "searchUrl": "https://www.880nnn.com/search/?wd={keyword}",
             "subjectFormatId": "a",
             "selectorSubjectFormatA": {
               "selectLists": "div:nth-of-type(3) > ul > li h3 > a",
