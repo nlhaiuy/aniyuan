@@ -248,8 +248,8 @@
    "selectEpisodeLists": ".module-player-list",
    "selectEpisodesFromList": "a"
   },
-  "for": "v2|lmm22.com|div[class*=\"module-player-list\"] a[href*=\"/play/\"]",
-  "origin": "2d61872436928c84",
+  "for": "v2|lmm21.com|div[class*=\"module-player-list\"] a[href*=\"/play/\"]",
+  "origin": "0f0bb97f51e8fe4e",
   "search_config": {
    "channelFormatId": "index-grouped",
    "defaultResolution": "1080P",
@@ -270,7 +270,7 @@
    "rawBaseUrl": "",
    "requestInterval": 3000,
    "searchRemoveSpecial": true,
-   "searchUrl": "https://www.lmm22.com/index.php/ajax/suggest?mid=1&wd={keyword}",
+   "searchUrl": "https://www.lmm21.com/index.php/ajax/suggest?mid=1&wd={keyword}",
    "searchUseOnlyFirstWord": true,
    "searchUseSubjectNamesCount": 1,
    "selectMedia": {
