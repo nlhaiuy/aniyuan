@@ -1,39 +1,158 @@
 {
  "anibaka:2kdm": {
-  "blind": 0,
+  "blind": 1,
   "fails": 48,
-  "last": "fail",
+  "last": "unreachable",
   "last_fail": 1796253191
  },
  "anibaka:5dm": {
-  "blind": 58,
+  "blind": 59,
   "last": "blocked"
  },
  "anibaka:7sefun": {
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "lines": {
-   "七色B线": 0
+   "七色B线": 1
   },
   "play": "ok",
-  "play_none": 0
+  "play_none": 1
  },
  "anibaka:age": {
-  "blind": 58,
-  "last": "unreachable"
+  "blind": 0,
+  "fails": 1,
+  "last": "fail",
+  "last_fail": 1796292290
  },
  "anibaka:agekkkk": {
-  "blind": 36,
+  "blind": 37,
   "last": "blocked"
  },
  "anibaka:akianime": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "1",
+     "播放"
+    ],
+    [
+     "1",
+     "葬送的芙莉莲第二季"
+    ],
+    [
+     "2023",
+     "2023"
+    ],
+    [
+     "2026",
+     "2026"
+    ],
+    [
+     "29",
+     "高瀬丸(高瀬亜貴子)"
+    ],
+    [
+     "6",
+     "冈本信彦"
+    ],
+    [
+     "6",
+     "动漫"
+    ],
+    [
+     "6",
+     "日本动漫"
+    ],
+    [
+     "6",
+     "日韩动漫"
+    ],
+    [
+     "6",
+     "番动漫"
+    ],
+    [
+     "8",
+     "上田耀司"
+    ],
+    [
+     "8",
+     "斋藤圭一郎"
+    ],
+    [
+     "8",
+     "种崎敦美"
+    ],
+    [
+     "8",
+     "藤中友里"
+    ],
+    [
+     "85",
+     "情"
+    ],
+    [
+     "88",
+     "2023年10月"
+    ],
+    [
+     "88",
+     "治愈"
+    ],
+    [
+     "89",
+     "北川朋哉"
+    ],
+    [
+     "89",
+     "番(B站)"
+    ],
+    [
+     "9",
+     "冒险"
+    ],
+    [
+     "9",
+     "奇幻"
+    ],
+    [
+     "9",
+     "日本"
+    ],
+    [
+     "9",
+     "漫画改"
+    ],
+    [
+     "90",
+     "小嶋慶祐"
+    ],
+    [
+     "91",
+     "东地宏树"
+    ],
+    [
+     "94",
+     "动画"
+    ],
+    [
+     "95",
+     "bilibili番"
+    ],
+    [
+     "95",
+     "日漫番"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
   "last_fail": 1795774367,
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "lines": {
    "中画-不要相信视频里的广告": 0
   },
@@ -41,13 +160,13 @@
   "play_none": 0
  },
  "anibaka:ani_pekolove": {
-  "blind": 36,
+  "blind": 37,
   "last": "blocked"
  },
  "anibaka:anime7": {
-  "blind": 2,
+  "blind": 3,
   "fails": 0,
-  "last": "unreachable",
+  "last": "blocked",
   "last_ok": 1796037274,
   "play": "ok",
   "play_none": 0
@@ -56,7 +175,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "lines": {
    "BiliBili国际": 0,
    "其他": 0,
@@ -67,7 +186,7 @@
   "play_none": 0
  },
  "anibaka:cyfz": {
-  "blind": 38,
+  "blind": 39,
   "fails": 0,
   "last": "unreachable",
   "last_ok": 1795045566,
@@ -76,8 +195,21 @@
  "anibaka:dalvdm": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "32361",
+     "葬送的芙莉莲"
+    ],
+    [
+     "54556",
+     "葬送的芙莉莲第二季"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "lines": {
    "高速线路": 0
   },
@@ -86,40 +218,66 @@
  },
  "anibaka:didahd": {
   "blind": 0,
-  "fails": 45,
+  "fails": 46,
   "last": "fail",
-  "last_fail": 1796253191,
+  "last_fail": 1796292290,
   "last_ok": 1794642775,
   "play": "ok"
  },
  "anibaka:dm84": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "4356",
+     "葬送的芙莉莲"
+    ],
+    [
+     "5963",
+     "葬送的芙莉莲第二季"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "play": "ok",
   "play_none": 0
  },
  "anibaka:ezdmw": {
   "blind": 0,
-  "fails": 5,
+  "fails": 6,
   "last": "fail",
-  "last_fail": 1796253191,
+  "last_fail": 1796292290,
   "last_ok": 1795939939,
   "play": "none",
   "play_none": 0
  },
  "anibaka:gugu": {
   "blind": 0,
-  "fails": 70,
+  "fails": 71,
   "last": "fail",
-  "last_fail": 1796253191
+  "last_fail": 1796292290
  },
  "anibaka:ios_mifun": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "17612",
+     "葬送的芙莉莲"
+    ],
+    [
+     "19634",
+     "葬送的芙莉莲第二季"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "lines": {
    "快看云": 0,
    "柚子云": 0,
@@ -132,11 +290,24 @@
  "anibaka:lm6": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "6067",
+     "葬送的芙莉莲"
+    ],
+    [
+     "7817",
+     "葬送的芙莉莲第二季"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "lines": {
-   "dev云播": 1,
-   "聚合线路": 0
+   "dev云播": 0,
+   "聚合线路": 1
   },
   "play": "ok",
   "play_none": 0
@@ -144,11 +315,24 @@
  "anibaka:mgnacg": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "1545",
+     "葬送的芙莉莲第二季"
+    ],
+    [
+     "982",
+     "葬送的芙莉莲"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "lines": {
-   "Mahoo": 1,
-   "云端线路": 0,
+   "Mahoo": 0,
+   "云端线路": 1,
    "存储线路": 0
   },
   "play": "ok",
@@ -157,43 +341,154 @@
  "anibaka:moonci": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "228",
+     "葬送的芙莉莲"
+    ],
+    [
+     "272",
+     "葬送的芙莉莲第二季"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "play": "ok",
   "play_none": 0
  },
  "anibaka:silisili": {
   "blind": 0,
-  "fails": 67,
+  "fails": 68,
   "last": "fail",
-  "last_fail": 1796253191
+  "last_fail": 1796292290
  },
  "anibaka:xigua": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "1",
+     "剧情短篇喜剧富岡聡[国漫]闪电宅急送【第1季】"
+    ],
+    [
+     "1",
+     "古装剧情恋爱白羽摘雕弓[国漫]黑莲花攻略手册第1季动态漫画"
+    ],
+    [
+     "1",
+     "少儿奇幻冒险腾讯视频[regions.us]班班和莉莉的小王国第1季【国语】"
+    ],
+    [
+     "1",
+     "战争剧情励志XEBEC[日本]苍穹之法芙娜(苍穹之战神)第1季【国语】"
+    ],
+    [
+     "1",
+     "搞笑冒险玄幻圣骑士的传说[国漫]修真聊天群动态漫画第1季"
+    ],
+    [
+     "1",
+     "热血战斗冒险大今良时[日本]致不灭的你(给不灭的你)第1季【日语】"
+    ],
+    [
+     "1",
+     "热血科幻动作莲井隆弘[日本]灵能百分百(路人超能100)第1-3季【日语】"
+    ],
+    [
+     "16",
+     "剧情都市日常若木民喜、みつみ美里、甘露树[日本]16bit的感动ANOTHERLAYER(16位的辉煌)【日语】"
+    ],
+    [
+     "2",
+     "剧情战斗冒险大今良时[日本]致不灭的你(给不灭的你)第2季【日语】"
+    ],
+    [
+     "2",
+     "剧情日常恋爱押切莲介[日本]高分少女(HighScoreGirl)第1-2季【日语】"
+    ],
+    [
+     "2",
+     "热血动作剧情发飙的蜗牛[国漫]星武神诀第1-2季【国语】"
+    ],
+    [
+     "2",
+     "短篇剧情喜剧富冈聪[日本]闪电宅急送【第2季】"
+    ],
+    [
+     "3",
+     "战争剧情成长XEBEC[日本]苍穹之法芙娜(苍穹之战神)第1-3季【日语】"
+    ],
+    [
+     "4",
+     "剧情奇幻魔法广山弘,TYPE-MOON[日本]魔法少女伊莉雅(魔法少女☆伊莉雅)第1-4季【日语】"
+    ],
+    [
+     "4",
+     "热血动作玄幻雪中的骆驼[国漫]修罗剑尊动态漫画(4K)"
+    ],
+    [
+     "4",
+     "穿越热血战斗迷失的柴犬[国漫]最强神王在地球动态漫画(4K)"
+    ],
+    [
+     "4",
+     "都市励志恋爱会说话的香烟[国漫]最豪赘婿:龙王殿动态漫画(4K)"
+    ],
+    [
+     "4",
+     "都市奇幻搞笑吹不起的泡泡[国漫]我送快递有神豪奖励动态漫画(4K)"
+    ],
+    [
+     "5",
+     "热血奇幻晚睡的大树[国漫]神武天尊【国语】"
+    ],
+    [
+     "8",
+     "热血武侠小说改愤怒的香蕉[国漫]赘婿第1、2季【国语】"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
   "last_fail": 1795335727,
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "moved": [
    "https://www.xgcartoon.com",
    "https://cn.xgcartoon.com"
   ],
   "play": "ok",
-  "play_none": 0
+  "play_none": 1
  },
  "easybangumi:kazumi-7sefun": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "26976",
+     "葬送的芙莉莲第二季"
+    ],
+    [
+     "32644",
+     "葬送的芙莉莲"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "play": "ok",
-  "play_none": 0
+  "play_none": 1
  },
  "easybangumi:kazumi-9ciyuan": {
   "blind": 0,
-  "fails": 2,
+  "fails": 3,
   "last": "fail",
-  "last_fail": 1796253191,
+  "last_fail": 1796292290,
   "last_ok": 1796037274,
   "lines": {
    "囧动漫": 0,
@@ -204,9 +499,9 @@
   "play_none": 0
  },
  "easybangumi:kazumi-anime7": {
-  "blind": 2,
+  "blind": 3,
   "fails": 0,
-  "last": "unreachable",
+  "last": "blocked",
   "last_ok": 1796037274,
   "play": "ok",
   "play_none": 0
@@ -214,28 +509,71 @@
  "easybangumi:kazumi-ant": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "210673",
+     "葬送的芙莉莲"
+    ],
+    [
+     "251622",
+     "葬送的芙莉莲第二季"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "play": "ok",
-  "play_none": 1
+  "play_none": 0
  },
  "easybangumi:kazumi-baimao": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "400602",
+     "葬送的芙莉莲"
+    ],
+    [
+     "515759",
+     "葬送的芙莉莲第二季"
+    ],
+    [
+     "638133",
+     "葬送的芙莉莲第三季黄金乡篇"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "moved": [
    "https://www.baimaodm.com",
    "https://www.bmddm.com"
   ],
   "play": "ok",
-  "play_none": 1
+  "play_none": 0
  },
  "easybangumi:kazumi-mxdm": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "18338",
+     "葬送的芙莉莲第二季"
+    ],
+    [
+     "2742",
+     "葬送的芙莉莲"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "moved": [
    "https://www.dcc3.com",
    "https://www.880nnn.com"
@@ -245,12 +583,12 @@
  },
  "easybangumi:kazumi-omofun03": {
   "blind": 0,
-  "fails": 4,
+  "fails": 5,
   "last": "fail",
-  "last_fail": 1796253191
+  "last_fail": 1796292290
  },
  "easybangumi:kazumi-ylsp": {
-  "blind": 42,
+  "blind": 43,
   "fails": 26,
   "last": "unreachable",
   "last_fail": 1794816953
@@ -258,37 +596,76 @@
  "kazumi:7sefun": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "26976",
+     "葬送的芙莉莲第二季"
+    ],
+    [
+     "32644",
+     "葬送的芙莉莲"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "lines": {
-   "七色A线": 0,
-   "七色B线": 1
+   "七色A线": 1,
+   "七色B线": 0
   },
   "play": "ok",
   "play_none": 0
  },
  "kazumi:AGE": {
-  "blind": 58,
+  "blind": 59,
   "last": "unreachable"
  },
  "kazumi:DM84": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "4356",
+     "葬送的芙莉莲"
+    ],
+    [
+     "5963",
+     "葬送的芙莉莲第二季"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
   "last_fail": 1794630687,
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "play": "ok",
   "play_none": 0
  },
  "kazumi:LMM": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "6067",
+     "葬送的芙莉莲"
+    ],
+    [
+     "7817",
+     "葬送的芙莉莲第二季"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
   "last_fail": 1796148156,
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "lines": {
-   "dev云播": 0,
-   "聚合线路": 1
+   "dev云播": 1,
+   "聚合线路": 0
   },
   "play": "ok",
   "play_none": 0
@@ -296,8 +673,21 @@
  "kazumi:dalvdm": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "32361",
+     "葬送的芙莉莲"
+    ],
+    [
+     "54556",
+     "葬送的芙莉莲第二季"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "lines": {
    "高速线路": 0
   },
@@ -307,8 +697,21 @@
  "kazumi:mgnacg": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "1545",
+     "葬送的芙莉莲第二季"
+    ],
+    [
+     "982",
+     "葬送的芙莉莲"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "lines": {
    "Mahoo": 0,
    "云端线路": 0,
@@ -320,24 +723,37 @@
  "kazumi:moonci": {
   "blind": 0,
   "fails": 0,
+  "fp": {
+   "items": [
+    [
+     "228",
+     "葬送的芙莉莲"
+    ],
+    [
+     "272",
+     "葬送的芙莉莲第二季"
+    ]
+   ],
+   "kw": "葬送的芙莉莲"
+  },
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "lines": {
-   "X.1": 1,
-   "X.2": 0
+   "X.1": 0,
+   "X.2": 1
   },
   "play": "ok",
   "play_none": 0
  },
  "kazumi:mutefun": {
-  "blind": 40,
+  "blind": 41,
   "last": "blocked"
  },
  "kazumi:xfdmneo": {
   "blind": 0,
-  "fails": 26,
+  "fails": 27,
   "last": "fail",
-  "last_fail": 1796253191,
+  "last_fail": 1796292290,
   "last_ok": 1795045566,
   "play": "ok"
  },
@@ -345,7 +761,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1796253191,
+  "last_ok": 1796292290,
   "play": "ok",
   "play_none": 0
  }
