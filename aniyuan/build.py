@@ -708,6 +708,8 @@ def merge(cands, config):
         smoke_of = lambda c: (c.get("smoke") or {}).get("status")  # noqa: E731
         # 实测优先：检测通过 > 没测出结论（无法访问/验证码/跳过） > 明确失败；同档内再比修改时间
         def tier(c):
+            if prunable(c, config.get("prune_failed_after", 0)):   # 长期失效的不能代表整个站：选了它，同站其它来源会跟着一起被移出
+                return -1
             if not by_smoke:
                 return 0.5 if c.get("guess") else 1
             t = smoke_tier(c)   # 通过 / 明确失败 / 宽限期内按上次成绩；其余没有结论

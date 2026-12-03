@@ -81,5 +81,16 @@ def main():
     print("OK")
 
 
+def pruned_never_wins():
+    """长期失效的来源这次变成打不开、且更新时间较新，也不能胜出（否则整个站被移出订阅）。"""
+    dead = cand("anibaka", "2kdm", "2kdm.com", date=9)
+    dead["smoke"], dead["health"] = {"status": "unreachable"}, {"fails": 48}
+    alive = cand("kazumi", "mutefun", "2kdm.com", date=1)
+    alive["smoke"], alive["health"] = {"status": "blocked"}, {}
+    chosen, _ = merge([dead, alive], {"prune_failed_after": 7})
+    assert [c["key"] for c in chosen] == ["mutefun"], chosen
+
+
 if __name__ == "__main__":
     main()
+    pruned_never_wins()
