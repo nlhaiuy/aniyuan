@@ -217,12 +217,12 @@
     },
     {
       "site": "mutedm.com",
-      "winner": "anibaka:2kdm",
+      "winner": "kazumi:mutefun",
       "id": "aniyuan-2kdm",
-      "reason": "更新（2026-11-01）",
+      "reason": "最新的 anibaka:2kdm 自动检测未通过，改用检测结果更好的（blocked）",
       "members": [
-        "anibaka:2kdm(2026-11-01)",
-        "kazumi:mutefun(2026-10-31)"
+        "kazumi:mutefun(2026-10-31)",
+        "anibaka:2kdm(2026-11-01)"
       ]
     },
     {
@@ -319,6 +319,15 @@
       "note": "官方同站源检测没通过（选择器失效），自有源通过，留着补位"
     },
     {
+      "id": "anibaka-2kdm",
+      "name": "mutefun",
+      "official": "2k动漫",
+      "official_tier": 1,
+      "official_status": "ok",
+      "action": "demote",
+      "note": "官方同站源检测通过"
+    },
+    {
       "id": "kazumi-xfdmnext",
       "name": "xfdmnext",
       "official": "稀饭动漫 Next",
@@ -337,8 +346,7 @@
       "notes": [
         "末尾 text() 已改为取元素全部文本",
         "自动分线路（2 条：七色A线、七色B线）",
-        "逐线路播放检测：七色A线=none、七色B线=ok",
-        "这次没抓到视频、但以前能播的线路暂不降级：七色A线（1/3）"
+        "逐线路播放检测：七色A线=ok、七色B线=ok"
       ],
       "info": [
         "Kazumi 规则没有线路名，所有线路合并为一条"
@@ -372,7 +380,8 @@
           ]
         },
         "play": "ok",
-        "play_reason": "线路「七色B线」能播"
+        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
+        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=2531e80de467c8d969296d0a249a86f9&dis_t=1796293651"
       },
       "smoke_direct": {
         "status": "ok",
@@ -399,14 +408,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "lines": {
-          "七色A线": 1,
-          "七色B线": 0
-        },
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -420,6 +421,14 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_ok": 1796297991,
+        "lines": {
+          "七色A线": 0,
+          "七色B线": 0
+        },
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -432,9 +441,7 @@
       "key": "AGE",
       "version": "1.6",
       "status": "ok",
-      "notes": [
-        "国内出口检测unreachable，但 GitHub 海外直连通过，照样采用（排名低一级）"
-      ],
+      "notes": [],
       "info": [
         "Kazumi 规则没有线路名，所有线路合并为一条"
       ],
@@ -453,25 +460,11 @@
         "reason": "请求失败：SSLError"
       },
       "smoke_direct": {
-        "status": "ok",
-        "reason": "搜到 2 个条目，详情页选出 70 个剧集链接",
-        "episode_count": 70,
-        "fp": {
-          "kw": "葬送的芙莉莲",
-          "items": [
-            [
-              "20230207",
-              "葬送的芙莉莲"
-            ],
-            [
-              "20260029",
-              "葬送的芙莉莲第二季"
-            ]
-          ]
-        }
+        "status": "blocked",
+        "reason": "HTTP 403"
       },
       "health": {
-        "blind": 59,
+        "blind": 60,
         "last": "unreachable",
         "grace": false,
         "carry": false,
@@ -536,13 +529,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "lines": {
-          "高速线路": 0
-        },
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -556,6 +542,13 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_ok": 1796297991,
+        "lines": {
+          "高速线路": 0
+        },
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -626,11 +619,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_fail": 1794630687,
-        "last_ok": 1796292290,
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -644,6 +632,11 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_fail": 1794630687,
+        "last_ok": 1796297991,
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -676,8 +669,7 @@
       "status": "ok",
       "notes": [
         "自动分线路（2 条：dev云播、聚合线路）",
-        "逐线路播放检测：dev云播=none、聚合线路=ok",
-        "这次没抓到视频、但以前能播的线路暂不降级：dev云播（1/3）",
+        "逐线路播放检测：dev云播=ok、聚合线路=ok",
         "优先级自动设为 1（检测通过，播放检测：ok）"
       ],
       "info": [
@@ -711,7 +703,8 @@
           ]
         },
         "play": "ok",
-        "play_reason": "线路「聚合线路」能播"
+        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
+        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=6914cbfc7b7f9776913e8c46f750d046&dis_t=1796297058"
       },
       "smoke_direct": {
         "status": "ok",
@@ -738,15 +731,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_fail": 1796148156,
-        "last_ok": 1796292290,
-        "lines": {
-          "dev云播": 1,
-          "聚合线路": 0
-        },
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -760,6 +744,15 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_fail": 1796148156,
+        "last_ok": 1796297991,
+        "lines": {
+          "dev云播": 0,
+          "聚合线路": 0
+        },
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -775,7 +768,8 @@
       "status": "ok",
       "notes": [
         "自动分线路（5 条：云端线路、新番线路、Mahoo、存储线路、本地线路（已下线））",
-        "逐线路播放检测：云端线路=ok、新番线路=none、Mahoo=ok、存储线路=ok"
+        "逐线路播放检测：云端线路=ok、新番线路=none、Mahoo=ok、存储线路=none",
+        "这次没抓到视频、但以前能播的线路暂不降级：存储线路（1/3）"
       ],
       "info": [
         "规则没有 sourceTemplate，条目链接按 /media/{value}.html 猜测，冒烟测试会尝试其他写法",
@@ -811,7 +805,7 @@
         },
         "play": "ok",
         "play_reason": "scanDomMediaUrls 能从 <video> 取到地址",
-        "media": "https://play.mknacg.top:9009/d/LTP/2026/1/Sousou_no_Frieren_S2/1.mknvideo?sign=D_fadKZlXy9qvtLx5sMNStnpeDaS81xO_QAwksb6jxE=:1796294888"
+        "media": "https://play.mknacg.top:9009/d/LTP/2026/1/Sousou_no_Frieren_S2/1.mknvideo?sign=kcqvPptmG0EA1v3zAB0rQMG_wc9QzwCK5UXdVWPuTWA=:1796300666"
       },
       "smoke_direct": {
         "status": "ok",
@@ -840,15 +834,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "lines": {
-          "Mahoo": 0,
-          "云端线路": 0,
-          "存储线路": 0
-        },
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -862,6 +847,15 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_ok": 1796297991,
+        "lines": {
+          "Mahoo": 0,
+          "云端线路": 0,
+          "存储线路": 1
+        },
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -876,8 +870,9 @@
       "status": "ok",
       "notes": [
         "自动分线路（3 条：X.1、X.2、X.3）",
-        "逐线路播放检测：X.1=ok、X.2=none、X.3=none",
-        "这次没抓到视频、但以前能播的线路暂不降级：X.2（1/3）"
+        "逐线路播放检测：X.1=none、X.2=none、X.3=none",
+        "这次没抓到视频、但以前能播的线路暂不降级：X.1（1/3）、X.2（2/3）",
+        "播放检测这次没抓到视频地址（连续 1/3 次），以前能播，暂按能播排名"
       ],
       "info": [
         "Kazumi 规则没有线路名，所有线路合并为一条"
@@ -910,8 +905,8 @@
           ]
         },
         "play": "ok",
-        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://apn.moedot.net/d/wo/2601/%E8%8A%99%E8%8E%89%E8%8E%B201z.mp4?sign=XtKdXNPdI3UVPql8tlW3NQ3oh4cyrxx8W3rxshgrO9k%3D%3A1796299200"
+        "play_reason": "等了 36 秒没有出现视频地址",
+        "play_raw": "none"
       },
       "smoke_direct": {
         "status": "ok",
@@ -939,14 +934,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "lines": {
-          "X.1": 0,
-          "X.2": 1
-        },
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -960,6 +947,14 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_ok": 1796297991,
+        "lines": {
+          "X.1": 1,
+          "X.2": 2
+        },
+        "play": "ok",
+        "play_none": 1,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -972,7 +967,10 @@
       "key": "mutefun",
       "version": "1.6",
       "status": "ok",
-      "notes": [],
+      "notes": [
+        "优先级自动设为 3（检测没有结论（blocked））",
+        "官方订阅里已有同一个站的源「2k动漫」，优先级降到 4（官方同站源检测通过）"
+      ],
       "info": [
         "searchResult 是 \".\"：链接取列表项本身",
         "Kazumi 规则没有线路名，所有线路合并为一条"
@@ -996,14 +994,15 @@
         "reason": "HTTP 403"
       },
       "health": {
-        "blind": 41,
+        "blind": 42,
         "last": "blocked",
         "grace": false,
         "carry": false,
         "carry_age": null,
         "hold": false
       },
-      "site": "mutedm.com"
+      "site": "mutedm.com",
+      "chosen": true
     },
     {
       "origin": "kazumi",
@@ -1035,9 +1034,9 @@
       },
       "health": {
         "blind": 0,
-        "fails": 27,
+        "fails": 28,
         "last": "fail",
-        "last_fail": 1796292290,
+        "last_fail": 1796297991,
         "last_ok": 1795045566,
         "play": "ok",
         "grace": false,
@@ -1105,7 +1104,7 @@
           ]
         },
         "play": "ok",
-        "play_reason": "重放 play 取到视频地址：https://play.xfvod.pro:8088/Z/Z-%E8%91%AC%E9%80%81%E7%9A%84%E8%8A%99%E8%8E%89%E8%8E%B2/S1/03.mp4?sign=c75802a074a5a8c3c5"
+        "play_reason": "重放 play 取到视频地址：https://play.xfvod.pro:8088/Z/Z-%E8%91%AC%E9%80%81%E7%9A%84%E8%8A%99%E8%8E%89%E8%8E%B2/S1/03.mp4?sign=2e28e44baaabecb99f"
       },
       "smoke_direct": {
         "status": "ok",
@@ -1116,7 +1115,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1796292290,
+        "last_ok": 1796297991,
         "play": "ok",
         "play_none": 0,
         "grace": false,
@@ -1134,9 +1133,7 @@
       "status": "ok",
       "notes": [
         "自动分线路（2 条：七色A线、七色B线）",
-        "逐线路播放检测：七色A线=none、七色B线=none",
-        "这次没抓到视频、但以前能播的线路暂不降级：七色B线（1/3）",
-        "播放检测这次没抓到视频地址（连续 1/3 次），以前能播，暂按能播排名",
+        "逐线路播放检测：七色A线=ok、七色B线=ok",
         "优先级自动设为 1（检测通过，播放检测：ok）",
         "官方订阅里已有同一个站的源「七色番」，优先级降到 4（官方同站源检测通过）"
       ],
@@ -1158,8 +1155,8 @@
         "episode_count": 20,
         "episode_url": "https://www.7sefun.top/vodplay/26976-2-1.html",
         "play": "ok",
-        "play_reason": "等了 36 秒没有出现视频地址",
-        "play_raw": "none"
+        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
+        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=2531e80de467c8d969296d0a249a86f9&dis_t=1796293651"
       },
       "smoke_direct": {
         "status": "ok",
@@ -1167,19 +1164,20 @@
         "episode_count": 20
       },
       "line_play": {
-        "七色A线": "none",
+        "七色A线": "ok",
         "七色B线": "ok"
       },
       "health": {
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1796292290,
+        "last_ok": 1796297991,
         "lines": {
-          "七色B线": 1
+          "七色B线": 0,
+          "七色A线": 0
         },
         "play": "ok",
-        "play_none": 1,
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -1217,7 +1215,7 @@
         "reason": "HTTP 403"
       },
       "health": {
-        "blind": 39,
+        "blind": 40,
         "fails": 0,
         "last": "unreachable",
         "last_ok": 1795045566,
@@ -1259,7 +1257,7 @@
         "reason": "HTTP 403"
       },
       "health": {
-        "blind": 59,
+        "blind": 60,
         "last": "blocked",
         "grace": false,
         "carry": false,
@@ -1302,7 +1300,7 @@
         "reason": "搜索页出现验证码/环境检查（验证码 / 环境检查，Animeko 会弹验证浏览器让用户通过）"
       },
       "health": {
-        "blind": 37,
+        "blind": 38,
         "last": "blocked",
         "grace": false,
         "carry": false,
@@ -1320,8 +1318,8 @@
       "notes": [
         "AniBaka 播放步骤用了 crypto 取直链；Animeko 只能靠 WebView 嗅探，可能拿不到视频",
         "自动分线路（2 条：dev云播、聚合线路）",
-        "逐线路播放检测：dev云播=ok、聚合线路=none",
-        "这次没抓到视频、但以前能播的线路暂不降级：聚合线路（1/3）",
+        "逐线路播放检测：dev云播=none、聚合线路=ok",
+        "这次没抓到视频、但以前能播的线路暂不降级：dev云播（1/3）",
         "和 kazumi:LMM 是镜像站（搜索结果的条目 id 和名称一致），合并为一个"
       ],
       "info": [],
@@ -1355,8 +1353,7 @@
           ]
         },
         "play": "ok",
-        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=ae5d0c50200bd23a8784ee12a5aed7e8&dis_t=1796290214"
+        "play_reason": "线路「聚合线路」能播"
       },
       "smoke_direct": {
         "status": "ok",
@@ -1383,14 +1380,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "lines": {
-          "dev云播": 0,
-          "聚合线路": 1
-        },
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -1404,6 +1393,14 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_ok": 1796297991,
+        "lines": {
+          "dev云播": 1,
+          "聚合线路": 0
+        },
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -1709,14 +1706,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_fail": 1795774367,
-        "last_ok": 1796292290,
-        "lines": {
-          "中画-不要相信视频里的广告": 0
-        },
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -1834,6 +1823,14 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_fail": 1795774367,
+        "last_ok": 1796297991,
+        "lines": {
+          "中画-不要相信视频里的广告": 0
+        },
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -1874,9 +1871,8 @@
         "media": "https://animoe.org/m3u8/video/54d6ad84e436e5ddca9752ea4b41f772.m3u8"
       },
       "smoke_direct": {
-        "status": "ok",
-        "reason": "搜到 1 个条目，详情页选出 100 个剧集链接",
-        "episode_count": 100
+        "status": "blocked",
+        "reason": "HTTP 403"
       },
       "line_play": {
         "字幕组": "ok",
@@ -1888,7 +1884,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1796292290,
+        "last_ok": 1796297991,
         "lines": {
           "BiliBili国际": 0,
           "其他": 0,
@@ -1996,16 +1992,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "lines": {
-          "快看云": 0,
-          "柚子云": 0,
-          "特快云": 0,
-          "非凡云": 0
-        },
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -2019,6 +2005,16 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_ok": 1796297991,
+        "lines": {
+          "快看云": 0,
+          "柚子云": 0,
+          "特快云": 0,
+          "非凡云": 0
+        },
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -2058,7 +2054,7 @@
         "reason": "搜索页出现验证码/环境检查（网站防火墙的点击/滑块验证，Animeko 会弹验证浏览器让用户通过）"
       },
       "health": {
-        "blind": 37,
+        "blind": 38,
         "last": "blocked",
         "grace": false,
         "carry": false,
@@ -2099,9 +2095,9 @@
       },
       "health": {
         "blind": 0,
-        "fails": 46,
+        "fails": 47,
         "last": "fail",
-        "last_fail": 1796292290,
+        "last_fail": 1796297991,
         "last_ok": 1794642775,
         "play": "ok",
         "grace": false,
@@ -2121,7 +2117,7 @@
       "status": "partial",
       "notes": [
         "searchList 没有 detailPattern，条目里的所有链接都会被当作结果（已启用 preferShorterName）",
-        "国内出口检测被拦（连续 3 次），3 天前通过过，暂按上次的成绩排名",
+        "国内出口检测被拦（连续 4 次），3 天前通过过，暂按上次的成绩排名",
         "优先级自动设为 1（国内出口检测被拦，沿用 3.0 天前通过时的成绩，播放检测：ok）",
         "官方订阅里已有同一个站的源「Anime7」，优先级降到 4（官方同站源检测没有结论（blocked））"
       ],
@@ -2146,7 +2142,7 @@
         "reason": "HTTP 503"
       },
       "health": {
-        "blind": 3,
+        "blind": 4,
         "fails": 0,
         "last": "blocked",
         "last_ok": 1796037274,
@@ -2252,8 +2248,7 @@
       "notes": [
         "searchList 没有 detailPattern，条目里的所有链接都会被当作结果（已启用 preferShorterName）",
         "同站其它来源提供了 1 个结果选择器，检测时一并比较",
-        "国内出口检测fail，但 GitHub 海外直连通过，照样采用（排名低一级）",
-        "优先级自动设为 2（国内出口fail，GitHub 海外直连通过，照样采用（排名低一级））"
+        "优先级自动设为 3（检测没有结论（unreachable））"
       ],
       "info": [],
       "guess": false,
@@ -2271,44 +2266,17 @@
       "origin_digest": "d78e30d199b59b80",
       "orig_site": "agedm.io",
       "smoke": {
-        "status": "fail",
-        "reason": "搜索页能打开，但选择器没有选中任何结果（自动修复也失败：在真实搜索页上没找到合适的结果链接选择器）",
-        "stage": "search"
+        "status": "unreachable",
+        "reason": "请求失败：SSLError"
       },
       "smoke_direct": {
-        "status": "ok",
-        "reason": "搜到 8 个条目，详情页选出 70 个剧集链接",
-        "episode_count": 70,
-        "fp": {
-          "kw": "葬送的芙莉莲",
-          "items": [
-            [
-              "1",
-              "在线播放"
-            ],
-            [
-              "20230207",
-              "葬送的芙莉莲"
-            ],
-            [
-              "20230207",
-              "资源详情"
-            ],
-            [
-              "20260029",
-              "葬送的芙莉莲第二季"
-            ],
-            [
-              "20260029",
-              "资源详情"
-            ]
-          ]
-        }
+        "status": "blocked",
+        "reason": "HTTP 403"
       },
       "health": {
-        "blind": 0,
-        "last": "fail",
+        "blind": 1,
         "fails": 1,
+        "last": "unreachable",
         "last_fail": 1796292290,
         "grace": false,
         "carry": false,
@@ -2327,7 +2295,7 @@
         "searchList 没有 detailPattern，条目里的所有链接都会被当作结果（已启用 preferShorterName）",
         "AniBaka 播放步骤不是嗅探（json/regex/template），已改成 WebView 嗅探，请在 Animeko 里试播确认",
         "域名已跳转，改用新域名 https://cn.xgcartoon.com（原 https://www.xgcartoon.com）",
-        "播放检测这次没抓到视频地址（连续 1/3 次），以前能播，暂按能播排名",
+        "播放检测这次没抓到视频地址（连续 2/3 次），以前能播，暂按能播排名",
         "优先级自动设为 1（检测通过，播放检测：ok）"
       ],
       "info": [],
@@ -2404,6 +2372,10 @@
             ],
             [
               "3",
+              "成长人性冒险大今良时[日本]致不灭的你(给不灭的你)第3季【日语】"
+            ],
+            [
+              "3",
               "战争剧情成长XEBEC[日本]苍穹之法芙娜(苍穹之战神)第1-3季【日语】"
             ],
             [
@@ -2438,25 +2410,13 @@
         },
         "final_origin": "https://cn.xgcartoon.com",
         "play": "ok",
-        "play_reason": "等了 21 秒没有出现视频地址",
+        "play_reason": "等了 36 秒没有出现视频地址",
         "play_raw": "none"
       },
       "smoke_direct": {
-        "status": "unreachable",
-        "reason": "HTTP 502"
-      },
-      "health": {
-        "blind": 0,
-        "fails": 0,
-        "last": "ok",
-        "last_fail": 1795335727,
-        "last_ok": 1796292290,
-        "moved": [
-          "https://www.xgcartoon.com",
-          "https://cn.xgcartoon.com"
-        ],
-        "play": "ok",
-        "play_none": 1,
+        "status": "ok",
+        "reason": "搜到 100 个条目，详情页选出 38 个剧集链接",
+        "episode_count": 38,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -2541,7 +2501,109 @@
               "热血武侠小说改愤怒的香蕉[国漫]赘婿第1、2季【国语】"
             ]
           ]
+        }
+      },
+      "health": {
+        "blind": 0,
+        "fails": 0,
+        "fp": {
+          "kw": "葬送的芙莉莲",
+          "items": [
+            [
+              "1",
+              "剧情短篇喜剧富岡聡[国漫]闪电宅急送【第1季】"
+            ],
+            [
+              "1",
+              "古装剧情恋爱白羽摘雕弓[国漫]黑莲花攻略手册第1季动态漫画"
+            ],
+            [
+              "1",
+              "少儿奇幻冒险腾讯视频[regions.us]班班和莉莉的小王国第1季【国语】"
+            ],
+            [
+              "1",
+              "战争剧情励志XEBEC[日本]苍穹之法芙娜(苍穹之战神)第1季【国语】"
+            ],
+            [
+              "1",
+              "搞笑冒险玄幻圣骑士的传说[国漫]修真聊天群动态漫画第1季"
+            ],
+            [
+              "1",
+              "热血战斗冒险大今良时[日本]致不灭的你(给不灭的你)第1季【日语】"
+            ],
+            [
+              "1",
+              "热血科幻动作莲井隆弘[日本]灵能百分百(路人超能100)第1-3季【日语】"
+            ],
+            [
+              "16",
+              "剧情都市日常若木民喜、みつみ美里、甘露树[日本]16bit的感动ANOTHERLAYER(16位的辉煌)【日语】"
+            ],
+            [
+              "2",
+              "剧情战斗冒险大今良时[日本]致不灭的你(给不灭的你)第2季【日语】"
+            ],
+            [
+              "2",
+              "剧情日常恋爱押切莲介[日本]高分少女(HighScoreGirl)第1-2季【日语】"
+            ],
+            [
+              "2",
+              "热血动作剧情发飙的蜗牛[国漫]星武神诀第1-2季【国语】"
+            ],
+            [
+              "2",
+              "短篇剧情喜剧富冈聪[日本]闪电宅急送【第2季】"
+            ],
+            [
+              "3",
+              "成长人性冒险大今良时[日本]致不灭的你(给不灭的你)第3季【日语】"
+            ],
+            [
+              "3",
+              "战争剧情成长XEBEC[日本]苍穹之法芙娜(苍穹之战神)第1-3季【日语】"
+            ],
+            [
+              "4",
+              "剧情奇幻魔法广山弘,TYPE-MOON[日本]魔法少女伊莉雅(魔法少女☆伊莉雅)第1-4季【日语】"
+            ],
+            [
+              "4",
+              "热血动作玄幻雪中的骆驼[国漫]修罗剑尊动态漫画(4K)"
+            ],
+            [
+              "4",
+              "穿越热血战斗迷失的柴犬[国漫]最强神王在地球动态漫画(4K)"
+            ],
+            [
+              "4",
+              "都市励志恋爱会说话的香烟[国漫]最豪赘婿:龙王殿动态漫画(4K)"
+            ],
+            [
+              "4",
+              "都市奇幻搞笑吹不起的泡泡[国漫]我送快递有神豪奖励动态漫画(4K)"
+            ],
+            [
+              "5",
+              "热血奇幻晚睡的大树[国漫]神武天尊【国语】"
+            ],
+            [
+              "8",
+              "热血武侠小说改愤怒的香蕉[国漫]赘婿第1、2季【国语】"
+            ]
+          ]
         },
+        "last": "ok",
+        "last_fail": 1795335727,
+        "last_ok": 1796297991,
+        "moved": [
+          "https://www.xgcartoon.com",
+          "https://cn.xgcartoon.com"
+        ],
+        "play": "ok",
+        "play_none": 2,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -2555,9 +2617,7 @@
       "key": "2kdm",
       "version": "rev 6",
       "status": "ok",
-      "notes": [
-        "优先级自动设为 3（检测没有结论（unreachable））"
-      ],
+      "notes": [],
       "info": [],
       "guess": false,
       "date": 1793543658,
@@ -2571,27 +2631,24 @@
       "origin_digest": "a11d4e4ff1c750c2",
       "orig_site": "2kdm.com",
       "smoke": {
-        "status": "unreachable",
-        "reason": "请求失败：SSLError"
+        "status": "fail",
+        "reason": "HTTP 404"
       },
       "smoke_direct": {
         "status": "fail",
         "reason": "HTTP 404"
       },
       "health": {
-        "blind": 1,
-        "fails": 48,
-        "last": "unreachable",
-        "last_fail": 1796253191,
+        "blind": 0,
+        "fails": 49,
+        "last": "fail",
+        "last_fail": 1796297991,
         "grace": false,
         "carry": false,
         "carry_age": null,
         "hold": false
       },
-      "site": "mutedm.com",
-      "chosen": true,
-      "dropped": true,
-      "pruned": true
+      "site": "mutedm.com"
     },
     {
       "origin": "anibaka",
@@ -2621,9 +2678,9 @@
       },
       "health": {
         "blind": 0,
-        "fails": 71,
+        "fails": 72,
         "last": "fail",
-        "last_fail": 1796292290,
+        "last_fail": 1796297991,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -2766,10 +2823,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -2783,6 +2836,10 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_ok": 1796297991,
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -2819,8 +2876,7 @@
       "status": "partial",
       "notes": [
         "AniBaka 播放步骤用了 playerDecrypt 取直链；Animeko 只能靠 WebView 嗅探，可能拿不到视频",
-        "逐线路播放检测：云端线路=none、新番线路=none、Mahoo=ok、存储线路=ok",
-        "这次没抓到视频、但以前能播的线路暂不降级：云端线路（1/3）",
+        "逐线路播放检测：云端线路=ok、新番线路=none、Mahoo=ok、存储线路=ok",
         "优先级自动设为 1（检测通过，播放检测：ok）"
       ],
       "info": [],
@@ -2854,7 +2910,8 @@
           ]
         },
         "play": "ok",
-        "play_reason": "线路「Mahoo」能播"
+        "play_reason": "scanDomMediaUrls 能从 <video> 取到地址",
+        "media": "https://play.mknacg.top:9009/d/LTP/2026/1/Sousou_no_Frieren_S2/1.mknvideo?sign=TjQOEigXAP2Kubn5tMHUWbPzzOq8jw-39qsITjP_W8c=:1796300901"
       },
       "smoke_direct": {
         "status": "ok",
@@ -2883,15 +2940,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "lines": {
-          "Mahoo": 0,
-          "云端线路": 1,
-          "存储线路": 0
-        },
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -2905,6 +2953,15 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_ok": 1796297991,
+        "lines": {
+          "Mahoo": 0,
+          "云端线路": 0,
+          "存储线路": 0
+        },
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -2921,9 +2978,9 @@
       "notes": [
         "searchList 没有 detailPattern，条目里的所有链接都会被当作结果（已启用 preferShorterName）",
         "AniBaka 播放步骤用了 crypto 取直链；Animeko 只能靠 WebView 嗅探，可能拿不到视频",
-        "已自动修复选择器：搜索选择器改为 .hl-item-title a[href*='/anime/']（命中 2/2）；原分线路写法仍然可用，保留（30 集）",
-        "第一次打不开，整轮测完后补测通过",
-        "优先级自动设为 1（检测通过，播放检测：ok）"
+        "国内出口检测unreachable，但 GitHub 海外直连通过，照样采用（排名低一级）",
+        "国内出口检测打不开（连续 1 次），0 天前通过过，暂按上次的成绩排名",
+        "优先级自动设为 1（国内出口检测打不开，沿用 0.1 天前通过时的成绩，播放检测：ok）"
       ],
       "info": [],
       "guess": false,
@@ -2938,38 +2995,35 @@
       "origin_digest": "5a954b63c82387ef",
       "orig_site": "moonci.com",
       "smoke": {
+        "status": "unreachable",
+        "reason": "请求失败：SSLError"
+      },
+      "smoke_direct": {
         "status": "ok",
-        "reason": "搜到 2 个条目，详情页选出 30 个剧集链接",
+        "reason": "搜到 6 个条目，详情页选出 30 个剧集链接",
         "episode_count": 30,
-        "episode_url": "https://www.moonci.com/anime/272/play/1-1.html",
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
+            [
+              "228",
+              "全28集"
+            ],
+            [
+              "228",
+              "查看详情"
+            ],
             [
               "228",
               "葬送的芙莉莲"
             ],
             [
               "272",
-              "葬送的芙莉莲第二季"
-            ]
-          ]
-        },
-        "repaired": "搜索选择器改为 .hl-item-title a[href*='/anime/']（命中 2/2）；原分线路写法仍然可用，保留（30 集）",
-        "play": "ok",
-        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://apn.moedot.net/d/wo/2601/%E8%8A%99%E8%8E%89%E8%8E%B201z.mp4?sign=XtKdXNPdI3UVPql8tlW3NQ3oh4cyrxx8W3rxshgrO9k%3D%3A1796299200"
-      },
-      "smoke_direct": {
-        "status": "ok",
-        "reason": "搜到 2 个条目，详情页选出 30 个剧集链接",
-        "episode_count": 30,
-        "fp": {
-          "kw": "葬送的芙莉莲",
-          "items": [
+              "已完结"
+            ],
             [
-              "228",
-              "葬送的芙莉莲"
+              "272",
+              "查看详情"
             ],
             [
               "272",
@@ -2979,14 +3033,9 @@
         }
       },
       "health": {
-        "blind": 0,
+        "blind": 1,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "play": "ok",
-        "play_none": 0,
         "fp": {
-          "kw": "葬送的芙莉莲",
           "items": [
             [
               "228",
@@ -2996,12 +3045,17 @@
               "272",
               "葬送的芙莉莲第二季"
             ]
-          ]
+          ],
+          "kw": "葬送的芙莉莲"
         },
+        "last": "unreachable",
+        "last_ok": 1796292290,
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
-        "carry": false,
-        "carry_age": null,
-        "hold": false
+        "carry": true,
+        "carry_age": 0.1,
+        "hold": true
       },
       "site": "moonci.com",
       "chosen": true
@@ -3038,9 +3092,9 @@
       },
       "health": {
         "blind": 0,
-        "fails": 68,
+        "fails": 69,
         "last": "fail",
-        "last_fail": 1796292290,
+        "last_fail": 1796297991,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -3084,9 +3138,9 @@
       },
       "health": {
         "blind": 0,
-        "fails": 6,
+        "fails": 7,
         "last": "fail",
-        "last_fail": 1796292290,
+        "last_fail": 1796297991,
         "last_ok": 1795939939,
         "play": "none",
         "play_none": 0,
@@ -3096,7 +3150,9 @@
         "hold": false
       },
       "site": "ezdmw.org",
-      "chosen": true
+      "chosen": true,
+      "dropped": true,
+      "pruned": true
     },
     {
       "origin": "anibaka",
@@ -3153,13 +3209,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "lines": {
-          "高速线路": 0
-        },
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -3173,6 +3222,13 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_ok": 1796297991,
+        "lines": {
+          "高速线路": 0
+        },
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -3298,8 +3354,7 @@
       "version": "1.2.1",
       "status": "partial",
       "notes": [
-        "末尾 text() 已改为取元素全部文本",
-        "播放检测这次没抓到视频地址（连续 1/3 次），以前能播，暂按能播排名"
+        "末尾 text() 已改为取元素全部文本"
       ],
       "info": [
         "纯纯看番 release 通道",
@@ -3332,8 +3387,8 @@
           ]
         },
         "play": "ok",
-        "play_reason": "等了 36 秒没有出现视频地址",
-        "play_raw": "none"
+        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
+        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=2531e80de467c8d969296d0a249a86f9&dis_t=1796293651"
       },
       "smoke_direct": {
         "status": "ok",
@@ -3356,10 +3411,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "play": "ok",
-        "play_none": 1,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -3373,6 +3424,10 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_ok": 1796297991,
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -3410,9 +3465,9 @@
       },
       "health": {
         "blind": 0,
-        "fails": 3,
+        "fails": 4,
         "last": "fail",
-        "last_fail": 1796292290,
+        "last_fail": 1796297991,
         "last_ok": 1796037274,
         "lines": {
           "囧动漫": 0,
@@ -3436,7 +3491,7 @@
       "version": "1.0.1",
       "status": "ok",
       "notes": [
-        "国内出口检测被拦（连续 3 次），3 天前通过过，暂按上次的成绩排名"
+        "国内出口检测被拦（连续 4 次），3 天前通过过，暂按上次的成绩排名"
       ],
       "info": [
         "纯纯看番 release 通道",
@@ -3459,7 +3514,7 @@
         "reason": "HTTP 503"
       },
       "health": {
-        "blind": 3,
+        "blind": 4,
         "fails": 0,
         "last": "blocked",
         "last_ok": 1796037274,
@@ -3479,6 +3534,7 @@
       "version": "0.0.3",
       "status": "ok",
       "notes": [
+        "播放检测这次没抓到视频地址（连续 1/3 次），以前能播，暂按能播排名",
         "优先级自动设为 1（检测通过，播放检测：ok）"
       ],
       "info": [
@@ -3512,8 +3568,8 @@
           ]
         },
         "play": "ok",
-        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://v16s.hypstarcdn.com/934a66a5fa682e5e6ce029eab53ff8f9/6b114bfe/video/tos/alisg/tos-alisg-v-90231e-sg/oYfKdNAYYEW9tfsSIy0AIVIqfupRqCDgHDmr1F/"
+        "play_reason": "等了 21 秒没有出现视频地址",
+        "play_raw": "none"
       },
       "smoke_direct": {
         "status": "unreachable",
@@ -3522,10 +3578,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -3539,6 +3591,10 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_ok": 1796297991,
+        "play": "ok",
+        "play_none": 1,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -3554,8 +3610,10 @@
       "version": "1.0.1",
       "status": "ok",
       "notes": [
-        "域名已跳转，改用新域名 https://www.bmddm.com（原 https://www.baimaodm.com）",
-        "优先级自动设为 1（检测通过，播放检测：ok）"
+        "国内出口检测unreachable，但 GitHub 海外直连通过，照样采用（排名低一级）",
+        "这次没拿到页面，沿用上次确认过的新域名 https://www.bmddm.com",
+        "国内出口检测打不开（连续 1 次），0 天前通过过，暂按上次的成绩排名",
+        "优先级自动设为 1（国内出口检测打不开，沿用 0.1 天前通过时的成绩，播放检测：ok）"
       ],
       "info": [
         "纯纯看番 release 通道",
@@ -3569,36 +3627,9 @@
       "date_basis": "内容未变",
       "origin_digest": "441791c62e286f9a",
       "orig_site": "baimaodm.com",
-      "moved": [
-        "https://www.baimaodm.com",
-        "https://www.bmddm.com"
-      ],
       "smoke": {
-        "status": "ok",
-        "reason": "搜到 3 个条目，详情页选出 168 个剧集链接",
-        "episode_count": 168,
-        "episode_url": "https://www.bmddm.com/play/400602-0-0.html",
-        "fp": {
-          "kw": "葬送的芙莉莲",
-          "items": [
-            [
-              "400602",
-              "葬送的芙莉莲"
-            ],
-            [
-              "515759",
-              "葬送的芙莉莲第二季"
-            ],
-            [
-              "638133",
-              "葬送的芙莉莲第三季黄金乡篇"
-            ]
-          ]
-        },
-        "final_origin": "https://www.bmddm.com",
-        "play": "ok",
-        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://www.bmddm.com/hdst/player/artplayer/index.html?url=https://v.cdnlz14.com/20230930/29887_2e6cf8c7/index.m3u8"
+        "status": "unreachable",
+        "reason": "请求失败：ReadTimeout"
       },
       "smoke_direct": {
         "status": "ok",
@@ -3623,18 +3654,9 @@
         }
       },
       "health": {
-        "blind": 0,
+        "blind": 1,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "moved": [
-          "https://www.baimaodm.com",
-          "https://www.bmddm.com"
-        ],
-        "play": "ok",
-        "play_none": 0,
         "fp": {
-          "kw": "葬送的芙莉莲",
           "items": [
             [
               "400602",
@@ -3648,12 +3670,21 @@
               "638133",
               "葬送的芙莉莲第三季黄金乡篇"
             ]
-          ]
+          ],
+          "kw": "葬送的芙莉莲"
         },
+        "last": "unreachable",
+        "last_ok": 1796292290,
+        "moved": [
+          "https://www.baimaodm.com",
+          "https://www.bmddm.com"
+        ],
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
-        "carry": false,
-        "carry_age": null,
-        "hold": false
+        "carry": true,
+        "carry_age": 0.1,
+        "hold": true
       },
       "site": "bmddm.com",
       "chosen": true
@@ -3786,14 +3817,6 @@
       "health": {
         "blind": 0,
         "fails": 0,
-        "last": "ok",
-        "last_ok": 1796292290,
-        "moved": [
-          "https://www.dcc3.com",
-          "https://www.880nnn.com"
-        ],
-        "play": "ok",
-        "play_none": 0,
         "fp": {
           "kw": "葬送的芙莉莲",
           "items": [
@@ -3807,6 +3830,14 @@
             ]
           ]
         },
+        "last": "ok",
+        "last_ok": 1796297991,
+        "moved": [
+          "https://www.dcc3.com",
+          "https://www.880nnn.com"
+        ],
+        "play": "ok",
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -3821,7 +3852,9 @@
       "key": "kazumi-omofun03",
       "version": "1.1",
       "status": "ok",
-      "notes": [],
+      "notes": [
+        "优先级自动设为 3（检测没有结论（unreachable））"
+      ],
       "info": [
         "纯纯看番 release 通道",
         "Kazumi 规则没有线路名，所有线路合并为一条"
@@ -3835,18 +3868,17 @@
       "origin_digest": "72a6aea4026a320c",
       "orig_site": "omofun03.top",
       "smoke": {
-        "status": "fail",
-        "reason": "搜索页能打开，但选择器没有选中任何结果（自动修复也失败：在真实搜索页上没找到合适的结果链接选择器）",
-        "stage": "search"
+        "status": "unreachable",
+        "reason": "请求失败：SSLError"
       },
       "smoke_direct": {
         "status": "unreachable",
         "reason": "请求失败：SSLError"
       },
       "health": {
-        "blind": 0,
+        "blind": 1,
         "fails": 5,
-        "last": "fail",
+        "last": "unreachable",
         "last_fail": 1796292290,
         "grace": false,
         "carry": false,
@@ -3919,14 +3951,14 @@
       "orig_site": "ylys.cc",
       "smoke": {
         "status": "unreachable",
-        "reason": "请求失败：ReadTimeout"
+        "reason": "HTTP 523"
       },
       "smoke_direct": {
         "status": "unreachable",
-        "reason": "请求失败：ReadTimeout"
+        "reason": "HTTP 523"
       },
       "health": {
-        "blind": 43,
+        "blind": 44,
         "fails": 26,
         "last": "unreachable",
         "last_fail": 1794816953,
