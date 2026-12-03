@@ -50,7 +50,9 @@ def run(browser):
     env["NO_PROXY"] = "127.0.0.1,localhost"
     r = subprocess.run([sys.executable, "-m", "aniyuan", "--kazumi", rules,
                         "--state", os.path.join(tmp, "s_%s.json" % browser), "--health", os.path.join(tmp, "h_%s.json" % browser),
-                        "--out", out, "--config", cfg, "--smoke", "--playcheck"],
+                        "--out", out, "--config", cfg, "--smoke", "--playcheck",
+                        "--channel-cache", os.path.join(tmp, "c_%s.json" % browser), "--browser-state", os.path.join(tmp, "b_%s.json" % browser),
+                        "--learned-cache", os.path.join(tmp, "l_%s.json" % browser), "--play-cache", os.path.join(tmp, "p_%s.json" % browser)],
                        capture_output=True, text=True, cwd=ROOT, env=env, timeout=240)
     return r
 

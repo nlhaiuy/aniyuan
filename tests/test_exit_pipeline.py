@@ -70,7 +70,9 @@ def run(extra_cfg, proxy):
     if proxy:
         env["ANIYUAN_PROXY"] = "http://127.0.0.1:%d" % prox.server_address[1]
     r = subprocess.run([sys.executable, "-m", "aniyuan", "--kazumi", rules, "--state", os.path.join(tmp, "s_%s.json" % os.path.basename(out)),
-                        "--health", os.path.join(tmp, "h_%s.json" % os.path.basename(out)), "--out", out, "--config", cfg, "--smoke"],
+                        "--health", os.path.join(tmp, "h_%s.json" % os.path.basename(out)), "--out", out, "--config", cfg, "--smoke",
+                        "--channel-cache", os.path.join(tmp, "channels.json"), "--browser-state", os.path.join(tmp, "browser.json"),
+                        "--learned-cache", os.path.join(tmp, "learned.json"), "--play-cache", os.path.join(tmp, "play.json")],
                        capture_output=True, text=True, cwd=ROOT, env=env)
     if r.returncode:
         print(r.stdout[-1500:], r.stderr[-1500:])

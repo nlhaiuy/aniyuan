@@ -46,6 +46,15 @@ def load_json(path):
         return json.load(f)
 
 
+def save_state(path, data):
+    """写 state 文件：先写临时文件再改名，中途被打断或别人同时在读，都不会看到半截 / 空文件。"""
+    tmp = "%s.%d.tmp" % (path, os.getpid())
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
 def strip_private(source):
     s = json.loads(json.dumps(source))
     for k in [k for k in s if k.startswith("_")]:
@@ -832,9 +841,7 @@ def main():
     state = load_json(args.state) if os.path.exists(args.state) else {}
     new_state = apply_state(cands, state, int(time.time()))
     os.makedirs(os.path.dirname(os.path.abspath(args.state)), exist_ok=True)
-    with open(args.state, "w", encoding="utf-8") as f:
-        json.dump(new_state, f, ensure_ascii=False, indent=1, sort_keys=True)
-        f.write("\n")
+    save_state(args.state, new_state)
 
     pc = None
     exit_alert = None   # 国内出口这次整体异常：(只有海外通过的个数, 海外通过的总数)
@@ -928,15 +935,11 @@ def main():
         autolearn.finalize_cache(learned_made, learned_cache, int(time.time()))
     if args.smoke and learned_cache:
         os.makedirs(os.path.dirname(os.path.abspath(args.learned_cache)), exist_ok=True)
-        with open(args.learned_cache, "w", encoding="utf-8") as f:
-            json.dump(learned_cache, f, ensure_ascii=False, indent=1, sort_keys=True)
-            f.write("\n")
+        save_state(args.learned_cache, learned_cache)
 
     if args.smoke and line_cache:
         os.makedirs(os.path.dirname(os.path.abspath(args.channel_cache)), exist_ok=True)
-        with open(args.channel_cache, "w", encoding="utf-8") as f:
-            json.dump(line_cache, f, ensure_ascii=False, indent=1, sort_keys=True)
-            f.write("\n")
+        save_state(args.channel_cache, line_cache)
 
     if any(c.get("needs_play") for c in cands):   # 从播放页学 play（或沿用缓存），仍然没有的不输出
         from .check import playlearn
@@ -948,9 +951,7 @@ def main():
             cleanup()
             raise
         os.makedirs(os.path.dirname(os.path.abspath(args.play_cache)), exist_ok=True)
-        with open(args.play_cache, "w", encoding="utf-8") as f:
-            json.dump(play_cache, f, ensure_ascii=False, indent=1, sort_keys=True)
-            f.write("\n")
+        save_state(args.play_cache, play_cache)
     official_mod.finalize(cands)
     if args.smoke:   # json-api 源：重放 play 请求，看取不取得到视频地址
         from .check import playlearn
@@ -988,9 +989,7 @@ def main():
                 else:
                     rec.pop("mirror_of", None)
         os.makedirs(os.path.dirname(os.path.abspath(args.health)), exist_ok=True)
-        with open(args.health, "w", encoding="utf-8") as f:
-            json.dump(new_health, f, ensure_ascii=False, indent=1, sort_keys=True)
-            f.write("\n")
+        save_state(args.health, new_health)
 
     sources = []
     entries = []   # 写进订阅的 (候选, 最终 source)，报告里的数字都以它为准

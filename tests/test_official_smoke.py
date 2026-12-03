@@ -27,7 +27,8 @@ def build(tmp, tag, cfg, official=None):
     cmd = [sys.executable, "-m", "aniyuan", "--kazumi", os.path.join(tmp, "rules"),
            "--state", os.path.join(tmp, "state-%s.json" % tag), "--health", os.path.join(tmp, "health-%s.json" % tag), "--out", out,
            "--config", cpath, "--learned-cache", os.path.join(tmp, "l-%s.json" % tag),
-           "--play-cache", os.path.join(tmp, "p-%s.json" % tag), "--smoke"]
+           "--play-cache", os.path.join(tmp, "p-%s.json" % tag), "--smoke",
+           "--channel-cache", os.path.join(tmp, "c-%s.json" % tag), "--browser-state", os.path.join(tmp, "b-%s.json" % tag)]
     if official:
         cmd += ["--official", official]
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
