@@ -27,8 +27,8 @@ from datetime import datetime, timezone
 from .convert.anibaka import convert_anx, site_host, source_id
 from .convert.kazumi import convert_rule
 from .convert.easybangumi import convert_extension
-from .check.domains import host_of
-from .check import network, ua as ua_mod
+from .check.domains import host_of, sld
+from .check import mirrors, network, ua as ua_mod
 from .check.health import (DEFAULT_CARRY_DAYS, DEFAULT_PLAY_GRACE, abroad_ok, cand_key, DEFAULT_THRESHOLD, auto_tier, blind_spots, confirmed_fail, prunable,
                            smoke_tier, update_health, DEFAULT_HOLD_DAYS, DEFAULT_DEGRADED_MIN, DEFAULT_DEGRADED_RATIO,
                            exit_degraded, recently_ok)
@@ -356,7 +356,7 @@ def direct_pass(cands, config, session=None, line_cache=None, line_presets=((), 
                             break
             except Exception as e:   # 对照检测出任何问题都不能拖垮主流程
                 r = {"status": "skipped", "reason": "对照检测出错：%s" % type(e).__name__}
-            c["smoke_direct"] = {k: r[k] for k in ("status", "reason", "episode_count") if k in r}
+            c["smoke_direct"] = {k: r[k] for k in ("status", "reason", "episode_count", "fp") if k in r}
             if c.get("needs_play") and r.get("sample"):   # 等着学 play 的 json-api 源：主出口没检测到条目时，学习要用这份样本
                 c["smoke_direct"]["sample"] = r["sample"]
             if abroad_ok(c):
@@ -673,6 +673,18 @@ def merge(cands, config):
                 parent[find(id(c))] = find(seen_key[k])
             else:
                 seen_key[k] = id(c)
+        rk = mirrors.rotation_key(sld(host))   # 换号域名（lmm21 / lmm22）
+        if rk:
+            if rk in seen_key:
+                parent[find(id(c))] = find(seen_key[rk])
+            else:
+                seen_key[rk] = id(c)
+    if config.get("mirror_detect", True):   # 域名完全不同的镜像站：搜索结果的条目 id + 名称一致
+        for i, c in enumerate(live):
+            for other in live[:i]:
+                if find(id(c)) != find(id(other)) and mirrors.same(mirrors.of(c), mirrors.of(other)):
+                    parent[find(id(c))] = find(id(other))
+                    c["notes"].append("和 %s:%s 是镜像站（搜索结果的条目 id 和名称一致），合并为一个" % (other["origin"], other["key"]))
     comp = {}
     for c in live:
         comp.setdefault(find(id(c)), []).append(c)
@@ -711,6 +723,7 @@ def merge(cands, config):
         stable_id = source_id(ab[0]["key"]) if ab else (kz[0]["source"]["id"] if kz else winner["source"]["id"])
         winner["source"]["id"] = stable_id
         winner["chosen"] = True
+        winner["group"] = members
         scores[id(winner)] = (tier(winner), winner["date"] or 0, rank.get(winner["origin"], 0))
         chosen.append(winner)
         decisions.append(dict(site=host, winner="%s:%s" % (winner["origin"], winner["key"]), id=normalize_id(stable_id), reason=reason,
@@ -949,10 +962,6 @@ def main():
                                    config.get("blind_carry_days", DEFAULT_CARRY_DAYS),
                                    config.get("play_none_grace", DEFAULT_PLAY_GRACE),
                                    config.get("blind_hold_days", DEFAULT_HOLD_DAYS), bool(exit_alert))
-        os.makedirs(os.path.dirname(os.path.abspath(args.health)), exist_ok=True)
-        with open(args.health, "w", encoding="utf-8") as f:
-            json.dump(new_health, f, ensure_ascii=False, indent=1, sort_keys=True)
-            f.write("\n")
 
     chosen, decisions = merge(cands, config)
     apply_auto_tier(chosen, config)
@@ -968,6 +977,20 @@ def main():
         official_rows = official_mod.reconcile(chosen, official_sites, config, off_check)
         for r in official_rows:
             print("官方重叠 %s ↔ %s：%s（%s）" % (r["name"], r["official"], r["action"], r["note"]))
+    if args.smoke:
+        for c in chosen:   # 认出的官方镜像站记到同组每个候选上：换了胜出来源也还认得
+            for m in c.get("group") or [c]:
+                rec = new_health.get(cand_key(m))
+                if rec is None or not official_rows and not official_sites:
+                    continue   # 这次没和官方对过：记忆原样保留
+                if c.get("mirror_of"):
+                    rec["mirror_of"] = c["mirror_of"]
+                else:
+                    rec.pop("mirror_of", None)
+        os.makedirs(os.path.dirname(os.path.abspath(args.health)), exist_ok=True)
+        with open(args.health, "w", encoding="utf-8") as f:
+            json.dump(new_health, f, ensure_ascii=False, indent=1, sort_keys=True)
+            f.write("\n")
 
     sources = []
     entries = []   # 写进订阅的 (候选, 最终 source)，报告里的数字都以它为准
@@ -1111,7 +1134,7 @@ def main():
         f.write("\n".join(rep) + "\n")
     with open(os.path.join(args.out, "report.json"), "w", encoding="utf-8") as f:
         json.dump({"decisions": decisions, "official_overlap": official_rows,
-                   "candidates": [{k: v for k, v in c.items() if k not in ("source", "lines")} for c in cands]},
+                   "candidates": [{k: v for k, v in c.items() if k not in ("source", "lines", "group")} for c in cands]},
                   f, ensure_ascii=False, indent=2)
     print("\n".join(rep))
     skipped = [c["key"] for c in cands if c["source"] is None]

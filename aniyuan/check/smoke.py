@@ -11,6 +11,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from . import ua as ua_mod
+from . import mirrors
 
 BLOCK_WORDS = ["验证码", "安全验证", "检查环境", "请输入验证", "Just a moment", "cf-challenge", "人机验证"]
 
@@ -352,6 +353,9 @@ def check_source(source, keyword="葬送的芙莉莲", timeout=15, session=None,
                        "episode_count": len(eps), "episode_url": eps[0][1]}
                 if tpl:
                     res["template"] = tpl
+                fp = mirrors.fingerprint(keyword, subs)
+                if fp:
+                    res["fp"] = fp
                 if ctx.get("final_origin"):
                     res["final_origin"] = ctx["final_origin"]
                 return res

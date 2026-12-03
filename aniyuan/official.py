@@ -15,6 +15,7 @@ import glob
 import json
 import os
 
+from .check import mirrors
 from .check.domains import host_of, sld
 
 
@@ -173,8 +174,11 @@ def load_sites(repo):
 def find_matches(source, sites, aliases=None, extra=()):
     """官方订阅里和这个源是同一个站的条目（可能有多个，比如 girigiri 有两条），档位高的（数字小的）在前。"""
     aliases = aliases or {}
-    mine = {aliases.get(n, n) for n in site_names(source, extra)}
-    hit = [s for s in sites if mine & s["names"]]
+    def keys(names):
+        return set(names) | {k for k in map(mirrors.rotation_key, names) if k}
+
+    mine = keys({aliases.get(n, n) for n in site_names(source, extra)})
+    hit = [s for s in sites if mine & keys(s["names"])]
     return sorted(hit, key=lambda s: (99 if s["tier"] is None else s["tier"], s["name"]))
 
 
@@ -196,7 +200,8 @@ def reconcile(chosen, sites, config, check=None):
     chosen：入选候选列表（c["source"] 是订阅里的源）；check(official_source) -> {"status": ...}（可选，联网检测官方源用，
     同一个官方源只测一次）；返回报告用的行：[{id, name, official, official_tier, official_status, action, note}]。
     会改动候选：降档的改 source.arguments.tier，剔除的打 c["dropped"] = True。
-    config：official_dedupe（demote 默认 / exclude / off）、official_demote_tier（默认 4）、official_aliases。"""
+    config：official_dedupe（demote 默认 / exclude / off）、official_demote_tier（默认 4）、official_aliases、
+    mirror_detect（默认开：域名认不出时按搜索结果指纹找官方镜像站，认出的记在 c["mirror_of"]）。"""
     mode = config.get("official_dedupe", "demote")
     if mode not in MODES:
         raise ValueError("official_dedupe 只能是 %s，现在是 %r" % ("/".join(MODES), mode))
@@ -206,23 +211,40 @@ def reconcile(chosen, sites, config, check=None):
     lowest = int(config.get("official_demote_tier", 4))
     checked = {}
     rows = []
+    detect = config.get("mirror_detect", True)
+
+    def probe(h):
+        if h["path"] not in checked:
+            try:
+                checked[h["path"]] = check(h["source"]) or {}
+            except Exception as e:   # 官方源检测出任何问题都只当没结论，不影响订阅
+                checked[h["path"]] = {"status": "error:%s" % type(e).__name__}
+        return checked[h["path"]]
+
     for c in chosen:
         src = c["source"]
         a = src["arguments"]
         hits = find_matches(src, sites, aliases, [c.get("orig_site")] if c.get("orig_site") else [])
+        by_content = []
+        if detect:
+            known = set((c.get("health") or {}).get("mirror_of") or ())
+            fp = mirrors.of(c)
+            for s in sites:
+                if s in hits:
+                    continue
+                theirs = probe(s).get("fp") if fp and check is not None else None
+                # 两边这次都有指纹就以实测为准；缺一边才靠记忆
+                if mirrors.same(fp, theirs) if theirs else s["path"] in known:
+                    by_content.append(s)
+        if by_content:
+            c["mirror_of"] = [s["path"] for s in by_content]
+            hits = sorted(hits + by_content, key=lambda s: (99 if s["tier"] is None else s["tier"], s["name"]))
         if not hits:
             continue
         best = hits[0]
         if check is not None:
             # 同站有多条官方源时，只要有一条通过就算官方覆盖了
-            sts = []
-            for h in hits:
-                if h["path"] not in checked:
-                    try:
-                        checked[h["path"]] = (check(h["source"]) or {}).get("status")
-                    except Exception as e:   # 官方源检测出任何问题都只当没结论，不影响订阅
-                        checked[h["path"]] = "error:%s" % type(e).__name__
-                sts.append(checked[h["path"]])
+            sts = [probe(h).get("status") for h in hits]
             ost = "ok" if "ok" in sts else ("fail" if "fail" in sts else sts[0])
         else:
             ost = None
@@ -230,6 +252,8 @@ def reconcile(chosen, sites, config, check=None):
         action, why = _verdict(own, ost)
         row = {"id": src["id"], "name": a.get("name", src["id"]), "official": "、".join(h["name"] for h in hits),
                "official_tier": best["tier"], "official_status": ost or "-", "action": "keep", "note": why}
+        if by_content:
+            row["note"] += "；按搜索结果内容认出的镜像站"
         if action == "rescue":
             pass   # 保持原档位
         elif mode == "exclude" and action == "redundant":
