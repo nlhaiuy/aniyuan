@@ -1,15 +1,15 @@
 {
  "anibaka:2kdm": {
-  "date": 1793543658,
-  "hash": "a189590ff2bcf38511531c8434106d30a09ee2b93d75aaab2108e8734d1b5eba"
+  "date": 1796528673,
+  "hash": "76d97be8b0859c3d533eedbb60513a4ca539bed613e681ab0e60baa283397a4a"
  },
  "anibaka:5dm": {
   "date": 1791361738,
   "hash": "adc02908cb83a672b120e8607b32a2e2949bddabf38f3cd8737af07d25089b29"
  },
  "anibaka:7sefun": {
-  "date": 1793543658,
-  "hash": "2b9a79d9bfffa386e8804c3095433a577c8a43f92741964889be57a41f585330"
+  "date": 1796528673,
+  "hash": "c0ea9d78a06070e4a011d04ea467dd03fee580ed1e7a6c57488858f0bc473144"
  },
  "anibaka:age": {
   "date": 1793543658,
@@ -26,10 +26,6 @@
  "anibaka:ani_pekolove": {
   "date": 1794751078,
   "hash": "e61585236ffcd6cb4f52b5d8d285b944d6c7f885ac54e058a1f37a1305cb50f2"
- },
- "anibaka:anime1": {
-  "date": 1793543658,
-  "hash": "8e6eb879e7f574c3f34743e552d201d38453e48a175176da2bf5ccee5618f093"
  },
  "anibaka:anime7": {
   "date": 1794751078,
@@ -52,8 +48,8 @@
   "hash": "e884660097574948eba2a845dfae0837e9559b95a0fb86743eaf73c73e1b2a83"
  },
  "anibaka:didahd": {
-  "date": 1793543658,
-  "hash": "8950722d606d0c2e314bfe947771e25a477915f0f18acde615d498948b2a1ea1"
+  "date": 1796528673,
+  "hash": "e4a0fba0fb55ec0d2a2f49db3b9b9c41dd4e6bc99ec1aeb9d847459448f2221e"
  },
  "anibaka:dm84": {
   "date": 1793543658,
@@ -80,12 +76,16 @@
   "hash": "f2920531c39157c953cf94d9289651a01d216166d4ea24df3da98c0f86c0f70b"
  },
  "anibaka:gugu": {
-  "date": 1790775080,
-  "hash": "a05ca213f6a8d3ae8794f9875240e9356c51c6751c8c3441ff3d1fb53a744fd4"
+  "date": 1796528673,
+  "hash": "2b4aa841ecdca60d0a33f7d181f6775e20fb5803d98a1c3fdaae4ec2e345b4ab"
  },
  "anibaka:hanimeone": {
   "date": 1793543658,
   "hash": "88e80bc02ef71409a9787c56b9bd5d3d8fb3c3642c8921f8aea6c20152fe60dc"
+ },
+ "anibaka:huazidm": {
+  "date": 1796528673,
+  "hash": "1e536ff0f8ad014e4945b7aa8c196f9b0ecc388f15785ad424c09ec7afce9014"
  },
  "anibaka:ios_mifun": {
   "date": 1794751078,
@@ -120,12 +120,16 @@
   "hash": "5f01c4e0a6703910b542390d0850805b8ede1a258e12748eb29ff2b9b133d9e2"
  },
  "anibaka:xifanacg": {
-  "date": 1790775080,
-  "hash": "f76a60584be99c2e11d369a1155c5e7f02607e62d143e705bb3ee521f8a81964"
+  "date": 1796528673,
+  "hash": "e3c9febed2b0a738d60d618cae9404ff329ccb3fed46a1351919fb30d035f232"
  },
  "anibaka:xigua": {
   "date": 1794751078,
   "hash": "fe27c67015ad481700a26df955dc958da553fa21bc85cb406b25a0e515172123"
+ },
+ "anibaka:xzhacg": {
+  "date": 1796528673,
+  "hash": "16d5bb65fc0524e328bc0fa4891d196aab2f16c4769dfa8decb38fb9a3be0b73"
  },
  "easybangumi:Jellyfin_v1.8_lib7": {
   "date": 1760253322,
@@ -228,8 +232,8 @@
   "hash": "4fed81571de82cc91fe23ce0034da9641cc64e91e2e8c432ddb2444f3419813c"
  },
  "kazumi:LMM": {
-  "date": 1796215794,
-  "hash": "ae7fde9d529f01f74f5e78a253f547585030ac95ba914bcf3f745d170539b9d6"
+  "date": 1796532635,
+  "hash": "f16d115073e3aad1efc0cb3128646dfc0c5f38870d33741f3108768baf233343"
  },
  "kazumi:dalvdm": {
   "date": 1792049112,
@@ -238,6 +242,10 @@
  "kazumi:giriGiriLove": {
   "date": 1794578485,
   "hash": "453f35812fdd281c89c15fb980696b12566900716faf69349ff6d59aa6e6074b"
+ },
+ "kazumi:huazidm": {
+  "date": 1796476449,
+  "hash": "76bf46e515f32bb651e38d3989da48dbe11f5605d11bb461e3a74cd6c94e387e"
  },
  "kazumi:mgnacg": {
   "date": 1792059072,
@@ -250,13 +258,5 @@
  "kazumi:mutefun": {
   "date": 1793442148,
   "hash": "18117a625569169781ed9d0aa0c732f94a19248ed191ab840a5ab7b49f9bd7af"
- },
- "kazumi:xfdmneo": {
-  "date": 1772964002,
-  "hash": "fa84edbaba7024fb60abe70a754201e05faec9f69e6b8aef86fb5b47bc24e0c0"
- },
- "kazumi:xfdmnext": {
-  "date": 1790868808,
-  "hash": "44aedb07ba77c822835f2f3e09fe18eeda82ee46cb3c69624fe39cca0db5c176"
  }
 }
