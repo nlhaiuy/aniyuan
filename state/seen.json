@@ -235,6 +235,10 @@
   "date": 1796532635,
   "hash": "f16d115073e3aad1efc0cb3128646dfc0c5f38870d33741f3108768baf233343"
  },
+ "kazumi:bnl": {
+  "date": 1796649591,
+  "hash": "d88fe60e042d25ba430018a3c5cf30981a72838c04b43957d3fc30d6a69519a7"
+ },
  "kazumi:dalvdm": {
   "date": 1792049112,
   "hash": "e89dfff73e057302a2d7b510c7335f0eacab9f0d4e31a1ad51fe27035ba87ace"
@@ -258,5 +262,9 @@
  "kazumi:mutefun": {
   "date": 1793442148,
   "hash": "18117a625569169781ed9d0aa0c732f94a19248ed191ab840a5ab7b49f9bd7af"
+ },
+ "kazumi:xzh": {
+  "date": 1796649647,
+  "hash": "f7f048c44a3bdb2d9f34a1ba10501abc76a83236a35d74da73f2688b59f9a771"
  }
 }
