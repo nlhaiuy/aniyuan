@@ -597,7 +597,7 @@
       "version": 2,
       "arguments": {
         "name": "番薯动漫",
-        "description": "[自动检测未通过：搜索页能打开，但选择器没有选中任何结果（自动修复也失败：在真实搜索页上没找到合适的结果链接选择器）] 通过番薯动漫搜索建议 API 查询，分集和播放使用站方详情页和播放器。（来源：AniBaka 规则 fsdm02 rev 6，自动转换）",
+        "description": "通过番薯动漫搜索建议 API 查询，分集和播放使用站方详情页和播放器。（来源：AniBaka 规则 fsdm02 rev 6，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-fsdm02.png",
         "searchConfig": {
           "searchUrl": "https://www.fsdm02.com/index.php/ajax/suggest?mid=1&wd={keyword}&limit=20",
@@ -638,7 +638,7 @@
             "scanDomMediaUrls": true
           }
         },
-        "tier": 4,
+        "tier": 3,
         "channelTiers": {}
       }
     },
@@ -969,7 +969,7 @@
       "version": 2,
       "arguments": {
         "name": "ant (mayi520.org)",
-        "description": "[选择器已自动修复] 站点 mayi520.org。（来源：纯纯看番社区源 kazumi-ant v0.0.3，自动转换）",
+        "description": "站点 mayi520.org。（来源：纯纯看番社区源 kazumi-ant v0.0.3，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-ant.png",
         "searchConfig": {
           "searchUseOnlyFirstWord": true,
@@ -978,7 +978,7 @@
           "rawBaseUrl": "",
           "requestInterval": 3000,
           "searchUrl": "https://www.mayi520.org/vodsearch/-------------.html?wd={keyword}",
-          "subjectFormatId": "a",
+          "subjectFormatId": "indexed",
           "selectorSubjectFormatIndexed": {
             "selectNames": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul > li div:nth-of-type(2) > h3",
             "selectLinks": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul > li div:nth-of-type(2) > h3 > a",
@@ -986,7 +986,7 @@
           },
           "channelFormatId": "no-channel",
           "selectorChannelFormatNoChannel": {
-            "selectEpisodes": ".playlist a",
+            "selectEpisodes": "div:nth-of-type(3) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > ul li > a",
             "selectEpisodeLinks": "",
             "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
           },
@@ -1008,10 +1008,6 @@
               "referer": ""
             },
             "scanDomMediaUrls": true
-          },
-          "selectorSubjectFormatA": {
-            "selectLists": "h3 a[href*='/voddetail/']",
-            "preferShorterName": true
           }
         },
         "tier": 1,
@@ -1717,7 +1713,7 @@
         "version": 2,
         "arguments": {
           "name": "番薯动漫",
-          "description": "[自动检测未通过：搜索页能打开，但选择器没有选中任何结果（自动修复也失败：在真实搜索页上没找到合适的结果链接选择器）] 通过番薯动漫搜索建议 API 查询，分集和播放使用站方详情页和播放器。（来源：AniBaka 规则 fsdm02 rev 6，自动转换）",
+          "description": "通过番薯动漫搜索建议 API 查询，分集和播放使用站方详情页和播放器。（来源：AniBaka 规则 fsdm02 rev 6，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-fsdm02.png",
           "searchConfig": {
             "searchUrl": "https://www.fsdm02.com/index.php/ajax/suggest?mid=1&wd={keyword}&limit=20",
@@ -1758,7 +1754,7 @@
               "scanDomMediaUrls": true
             }
           },
-          "tier": 4,
+          "tier": 3,
           "channelTiers": {}
         }
       },
@@ -2089,7 +2085,7 @@
         "version": 2,
         "arguments": {
           "name": "ant (mayi520.org)",
-          "description": "[选择器已自动修复] 站点 mayi520.org。（来源：纯纯看番社区源 kazumi-ant v0.0.3，自动转换）",
+          "description": "站点 mayi520.org。（来源：纯纯看番社区源 kazumi-ant v0.0.3，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-ant.png",
           "searchConfig": {
             "searchUseOnlyFirstWord": true,
@@ -2098,7 +2094,7 @@
             "rawBaseUrl": "",
             "requestInterval": 3000,
             "searchUrl": "https://www.mayi520.org/vodsearch/-------------.html?wd={keyword}",
-            "subjectFormatId": "a",
+            "subjectFormatId": "indexed",
             "selectorSubjectFormatIndexed": {
               "selectNames": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul > li div:nth-of-type(2) > h3",
               "selectLinks": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul > li div:nth-of-type(2) > h3 > a",
@@ -2106,7 +2102,7 @@
             },
             "channelFormatId": "no-channel",
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": ".playlist a",
+              "selectEpisodes": "div:nth-of-type(3) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > ul li > a",
               "selectEpisodeLinks": "",
               "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
             },
@@ -2128,10 +2124,6 @@
                 "referer": ""
               },
               "scanDomMediaUrls": true
-            },
-            "selectorSubjectFormatA": {
-              "selectLists": "h3 a[href*='/voddetail/']",
-              "preferShorterName": true
             }
           },
           "tier": 1,
