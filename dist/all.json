@@ -471,7 +471,9 @@
           }
         },
         "tier": 1,
-        "channelTiers": {}
+        "channelTiers": {
+          "次元番C": 5
+        }
       },
       "clientVersions": ">=6.3.0"
     },
@@ -752,7 +754,7 @@
           "subjectFormatId": "json-path-indexed",
           "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
         },
-        "tier": 1,
+        "tier": 4,
         "channelTiers": {}
       },
       "clientVersions": ">=6.3.0"
@@ -808,7 +810,8 @@
         },
         "tier": 1,
         "channelTiers": {
-          "新番线路": 5
+          "新番线路": 5,
+          "Mahoo": 5
         }
       },
       "clientVersions": ">=6.3.0"
@@ -819,7 +822,7 @@
       "version": 2,
       "arguments": {
         "name": "Moonci",
-        "description": "支持月之祠的片名和别名搜索。站内解析失败时，可通过该集标注的稀饭动漫线路取流。（来源：AniBaka 规则 moonci rev 7，自动转换）",
+        "description": "[选择器已自动修复] 支持月之祠的片名和别名搜索。站内解析失败时，可通过该集标注的稀饭动漫线路取流。（来源：AniBaka 规则 moonci rev 7，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-moonci.png",
         "searchConfig": {
           "searchUrl": "https://www.moonci.com/search/-------------.html?wd={keyword}",
@@ -830,7 +833,7 @@
           "requestInterval": 3000,
           "subjectFormatId": "a",
           "selectorSubjectFormatA": {
-            "selectLists": "ul.hl-one-list > li.hl-list-item a",
+            "selectLists": ".hl-item-title a[href*='/anime/']",
             "preferShorterName": true
           },
           "channelFormatId": "index-grouped",
@@ -909,7 +912,7 @@
             "scanDomMediaUrls": true
           }
         },
-        "tier": 2,
+        "tier": 1,
         "channelTiers": {}
       }
     },
@@ -1587,7 +1590,9 @@
             }
           },
           "tier": 1,
-          "channelTiers": {}
+          "channelTiers": {
+            "次元番C": 5
+          }
         },
         "clientVersions": ">=6.3.0"
       },
@@ -1868,7 +1873,7 @@
             "subjectFormatId": "json-path-indexed",
             "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
           },
-          "tier": 1,
+          "tier": 4,
           "channelTiers": {}
         },
         "clientVersions": ">=6.3.0"
@@ -1924,7 +1929,8 @@
           },
           "tier": 1,
           "channelTiers": {
-            "新番线路": 5
+            "新番线路": 5,
+            "Mahoo": 5
           }
         },
         "clientVersions": ">=6.3.0"
@@ -1935,7 +1941,7 @@
         "version": 2,
         "arguments": {
           "name": "Moonci",
-          "description": "支持月之祠的片名和别名搜索。站内解析失败时，可通过该集标注的稀饭动漫线路取流。（来源：AniBaka 规则 moonci rev 7，自动转换）",
+          "description": "[选择器已自动修复] 支持月之祠的片名和别名搜索。站内解析失败时，可通过该集标注的稀饭动漫线路取流。（来源：AniBaka 规则 moonci rev 7，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-moonci.png",
           "searchConfig": {
             "searchUrl": "https://www.moonci.com/search/-------------.html?wd={keyword}",
@@ -1946,7 +1952,7 @@
             "requestInterval": 3000,
             "subjectFormatId": "a",
             "selectorSubjectFormatA": {
-              "selectLists": "ul.hl-one-list > li.hl-list-item a",
+              "selectLists": ".hl-item-title a[href*='/anime/']",
               "preferShorterName": true
             },
             "channelFormatId": "index-grouped",
@@ -2025,7 +2031,7 @@
               "scanDomMediaUrls": true
             }
           },
-          "tier": 2,
+          "tier": 1,
           "channelTiers": {}
         }
       },
