@@ -228,12 +228,12 @@
   "hash": "1a2083df42f9d0e72615410f7398ba04f9484f3b773c7f860b54702f9d4d60f8"
  },
  "kazumi:DM84": {
-  "date": 1770015787,
-  "hash": "4fed81571de82cc91fe23ce0034da9641cc64e91e2e8c432ddb2444f3419813c"
+  "date": 1797152170,
+  "hash": "f154f8bf0e1b3fd019980e0a198d3baba3658f5a7992eb0039072d0703d17049"
  },
  "kazumi:LMM": {
-  "date": 1796532635,
-  "hash": "f16d115073e3aad1efc0cb3128646dfc0c5f38870d33741f3108768baf233343"
+  "date": 1797171907,
+  "hash": "f8949d34f9b47a8d84db58513a740b82fc591e2e90530cd4c0a906429aa0aef3"
  },
  "kazumi:bnl": {
   "date": 1796649591,
@@ -266,5 +266,9 @@
  "kazumi:xzh": {
   "date": 1796649647,
   "hash": "f7f048c44a3bdb2d9f34a1ba10501abc76a83236a35d74da73f2688b59f9a771"
+ },
+ "kazumi:zakoway": {
+  "date": 1797140048,
+  "hash": "5aa0ad708191ccb42ec7ace90d7b541849cdd4bd69427392263625f1bf6e99f8"
  }
 }
