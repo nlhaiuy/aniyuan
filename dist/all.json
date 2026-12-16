@@ -1029,7 +1029,7 @@
       "version": 2,
       "arguments": {
         "name": "ant (mayi520.org)",
-        "description": "站点 mayi520.org。（来源：纯纯看番社区源 kazumi-ant v0.0.3，自动转换）",
+        "description": "[选择器已自动修复] 站点 mayi520.org。（来源：纯纯看番社区源 kazumi-ant v0.0.3，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-ant.png",
         "searchConfig": {
           "searchUseOnlyFirstWord": true,
@@ -1038,7 +1038,7 @@
           "rawBaseUrl": "",
           "requestInterval": 3000,
           "searchUrl": "https://www.mayi520.org/vodsearch/-------------.html?wd={keyword}",
-          "subjectFormatId": "indexed",
+          "subjectFormatId": "a",
           "selectorSubjectFormatIndexed": {
             "selectNames": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul > li div:nth-of-type(2) > h3",
             "selectLinks": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul > li div:nth-of-type(2) > h3 > a",
@@ -1046,7 +1046,7 @@
           },
           "channelFormatId": "no-channel",
           "selectorChannelFormatNoChannel": {
-            "selectEpisodes": "div:nth-of-type(3) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > ul li > a",
+            "selectEpisodes": ".playlist a",
             "selectEpisodeLinks": "",
             "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
           },
@@ -1068,6 +1068,10 @@
               "referer": ""
             },
             "scanDomMediaUrls": true
+          },
+          "selectorSubjectFormatA": {
+            "selectLists": "h3 a[href*='/voddetail/']",
+            "preferShorterName": true
           }
         },
         "tier": 1,
@@ -2255,7 +2259,7 @@
         "version": 2,
         "arguments": {
           "name": "ant (mayi520.org)",
-          "description": "站点 mayi520.org。（来源：纯纯看番社区源 kazumi-ant v0.0.3，自动转换）",
+          "description": "[选择器已自动修复] 站点 mayi520.org。（来源：纯纯看番社区源 kazumi-ant v0.0.3，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-ant.png",
           "searchConfig": {
             "searchUseOnlyFirstWord": true,
@@ -2264,7 +2268,7 @@
             "rawBaseUrl": "",
             "requestInterval": 3000,
             "searchUrl": "https://www.mayi520.org/vodsearch/-------------.html?wd={keyword}",
-            "subjectFormatId": "indexed",
+            "subjectFormatId": "a",
             "selectorSubjectFormatIndexed": {
               "selectNames": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul > li div:nth-of-type(2) > h3",
               "selectLinks": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul > li div:nth-of-type(2) > h3 > a",
@@ -2272,7 +2276,7 @@
             },
             "channelFormatId": "no-channel",
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "div:nth-of-type(3) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > ul li > a",
+              "selectEpisodes": ".playlist a",
               "selectEpisodeLinks": "",
               "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
             },
@@ -2294,6 +2298,10 @@
                 "referer": ""
               },
               "scanDomMediaUrls": true
+            },
+            "selectorSubjectFormatA": {
+              "selectLists": "h3 a[href*='/voddetail/']",
+              "preferShorterName": true
             }
           },
           "tier": 1,
