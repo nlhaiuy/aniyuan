@@ -1,32 +1,32 @@
 {
  "anibaka:5dm": {
-  "blind": 78,
+  "blind": 79,
   "last": "blocked"
  },
  "anibaka:7sefun": {
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1797840969,
+  "last_ok": 1797926724,
   "lines": {
-   "七色A线": 1,
+   "七色A线": 0,
    "七色B线": 0
   },
   "play": "ok",
   "play_none": 0
  },
  "anibaka:age": {
-  "blind": 3,
-  "fails": 7,
-  "last": "unreachable",
-  "last_fail": 1797578942
+  "blind": 0,
+  "fails": 8,
+  "last": "fail",
+  "last_fail": 1797926724
  },
  "anibaka:ani_pekolove": {
-  "blind": 56,
+  "blind": 57,
   "last": "blocked"
  },
  "anibaka:anime7": {
-  "blind": 22,
+  "blind": 23,
   "fails": 0,
   "last": "unreachable",
   "last_ok": 1796037274,
@@ -37,12 +37,12 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1797840969,
+  "last_ok": 1797926724,
   "lines": {
    "BiliBili国际": 0,
-   "其他": 1,
+   "其他": 0,
    "动画疯": 0,
-   "字幕组": 1
+   "字幕组": 2
   },
   "play": "ok",
   "play_none": 0
@@ -64,7 +64,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1797840969,
+  "last_ok": 1797926724,
   "lines": {
    "次元番B": 0,
    "次元番C": 0,
@@ -78,14 +78,14 @@
  },
  "anibaka:didahd": {
   "blind": 0,
-  "fails": 64,
+  "fails": 65,
   "last": "fail",
-  "last_fail": 1797840969,
+  "last_fail": 1797926724,
   "last_ok": 1794642775,
   "play": "ok"
  },
  "anibaka:dm84": {
-  "blind": 10,
+  "blind": 11,
   "fails": 0,
   "fp": {
    "items": [
@@ -106,7 +106,7 @@
   "play_none": 0
  },
  "anibaka:ezdmw": {
-  "blind": 13,
+  "blind": 14,
   "fails": 12,
   "last": "unreachable",
   "last_fail": 1796732986,
@@ -131,7 +131,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1797840969,
+  "last_ok": 1797926724,
   "lines": {
    "快看云": 0,
    "柚子云": 0,
@@ -142,7 +142,7 @@
   "play_none": 0
  },
  "anibaka:lm6": {
-  "blind": 17,
+  "blind": 18,
   "fails": 0,
   "fp": {
    "items": [
@@ -157,7 +157,7 @@
    ],
    "kw": "葬送的芙莉莲"
   },
-  "last": "blocked",
+  "last": "unreachable",
   "last_ok": 1796351197,
   "lines": {
    "dev云播": 0,
@@ -171,7 +171,7 @@
  },
  "anibaka:mgnacg": {
   "blind": 0,
-  "fails": 1,
+  "fails": 2,
   "fp": {
    "items": [
     [
@@ -186,7 +186,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "fail",
-  "last_fail": 1797840969,
+  "last_fail": 1797926724,
   "last_ok": 1797749690,
   "lines": {
    "Mahoo": 1,
@@ -203,7 +203,23 @@
    "items": [
     [
      "228",
+     "全28集"
+    ],
+    [
+     "228",
+     "查看详情"
+    ],
+    [
+     "228",
      "葬送的芙莉莲"
+    ],
+    [
+     "272",
+     "已完结"
+    ],
+    [
+     "272",
+     "查看详情"
     ],
     [
      "272",
@@ -213,15 +229,15 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1797840969,
-  "play": "none",
+  "last_ok": 1797926724,
+  "play": "ok",
   "play_none": 0
  },
  "anibaka:silisili": {
   "blind": 0,
-  "fails": 84,
+  "fails": 85,
   "last": "fail",
-  "last_fail": 1797840969
+  "last_fail": 1797926724
  },
  "anibaka:xigua": {
   "blind": 0,
@@ -313,12 +329,12 @@
   },
   "last": "ok",
   "last_fail": 1795335727,
-  "last_ok": 1797840969,
+  "last_ok": 1797926724,
   "play": "ok",
-  "play_none": 1
+  "play_none": 2
  },
  "anibaka:xzhacg": {
-  "blind": 9,
+  "blind": 10,
   "fails": 0,
   "fp": {
    "items": [
@@ -359,13 +375,13 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1797840969,
+  "last_ok": 1797926724,
   "play": "ok",
-  "play_none": 1
+  "play_none": 2
  },
  "easybangumi:kazumi-9ciyuan": {
   "blind": 0,
-  "fails": 3,
+  "fails": 4,
   "fp": {
    "items": [
     [
@@ -384,7 +400,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "fail",
-  "last_fail": 1797840969,
+  "last_fail": 1797926724,
   "last_ok": 1797578942,
   "lines": {
    "囧动漫": 1,
@@ -395,7 +411,7 @@
   "play_none": 0
  },
  "easybangumi:kazumi-anime7": {
-  "blind": 9,
+  "blind": 10,
   "fails": 1,
   "last": "unreachable",
   "last_fail": 1797093370,
@@ -404,7 +420,7 @@
   "play_none": 0
  },
  "easybangumi:kazumi-ant": {
-  "blind": 0,
+  "blind": 1,
   "fails": 0,
   "fp": {
    "items": [
@@ -419,13 +435,13 @@
    ],
    "kw": "葬送的芙莉莲"
   },
-  "last": "ok",
+  "last": "unreachable",
   "last_ok": 1797840969,
   "play": "ok",
   "play_none": 1
  },
  "easybangumi:kazumi-baimao": {
-  "blind": 0,
+  "blind": 1,
   "fails": 0,
   "fp": {
    "items": [
@@ -444,7 +460,7 @@
    ],
    "kw": "葬送的芙莉莲"
   },
-  "last": "ok",
+  "last": "unreachable",
   "last_ok": 1797840969,
   "moved": [
    "https://www.baimaodm.com",
@@ -470,7 +486,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1797840969,
+  "last_ok": 1797926724,
   "moved": [
    "https://www.dcc3.com",
    "https://www.880nnn.com"
@@ -479,13 +495,13 @@
   "play_none": 0
  },
  "easybangumi:kazumi-omofun03": {
-  "blind": 0,
+  "blind": 1,
   "fails": 13,
-  "last": "fail",
+  "last": "unreachable",
   "last_fail": 1797840969
  },
  "easybangumi:kazumi-ylsp": {
-  "blind": 62,
+  "blind": 63,
   "fails": 26,
   "last": "unreachable",
   "last_fail": 1794816953
@@ -507,16 +523,16 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1797840969,
+  "last_ok": 1797926724,
   "lines": {
-   "七色A线": 1,
-   "七色B线": 0
+   "七色A线": 2,
+   "七色B线": 1
   },
   "play": "ok",
-  "play_none": 0
+  "play_none": 1
  },
  "kazumi:AGE": {
-  "blind": 0,
+  "blind": 1,
   "fails": 0,
   "fp": {
    "items": [
@@ -531,7 +547,7 @@
    ],
    "kw": "葬送的芙莉莲"
   },
-  "last": "ok",
+  "last": "unreachable",
   "last_ok": 1797840969,
   "play": "ok",
   "play_none": 0
@@ -557,13 +573,13 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1797840969,
+  "last_ok": 1797926724,
   "play": "ok",
   "play_none": 0
  },
  "kazumi:LMM": {
   "blind": 0,
-  "fails": 16,
+  "fails": 17,
   "fp": {
    "items": [
     [
@@ -578,7 +594,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "fail",
-  "last_fail": 1797840969,
+  "last_fail": 1797926724,
   "last_ok": 1796351197,
   "lines": {
    "dev云播": 1,
@@ -607,12 +623,12 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1797840969,
+  "last_ok": 1797926724,
   "lines": {
-   "高速线路": 1
+   "高速线路": 0
   },
   "play": "ok",
-  "play_none": 1
+  "play_none": 0
  },
  "kazumi:mifun": {
   "blind": 0,
@@ -631,8 +647,9 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1797840969,
+  "last_ok": 1797926724,
   "lines": {
+   "快看云": 0,
    "特快云": 0,
    "畅享云": 0,
    "非凡云": 0
@@ -657,12 +674,15 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1797840969,
-  "play": "none",
+  "last_ok": 1797926724,
+  "lines": {
+   "X.1": 0
+  },
+  "play": "ok",
   "play_none": 0
  },
  "kazumi:mutefun": {
-  "blind": 60,
+  "blind": 61,
   "last": "blocked"
  },
  "learned:lzizy": {
@@ -794,8 +814,8 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1797840969,
+  "last_ok": 1797926724,
   "play": "ok",
-  "play_none": 0
+  "play_none": 1
  }
 }
