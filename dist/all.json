@@ -312,7 +312,9 @@
           }
         },
         "tier": 1,
-        "channelTiers": {}
+        "channelTiers": {
+          "字幕组": 5
+        }
       },
       "clientVersions": ">=6.3.0"
     },
@@ -690,7 +692,7 @@
             "scanDomMediaUrls": true
           }
         },
-        "tier": 1,
+        "tier": 2,
         "channelTiers": {}
       }
     },
@@ -1477,7 +1479,9 @@
             }
           },
           "tier": 1,
-          "channelTiers": {}
+          "channelTiers": {
+            "字幕组": 5
+          }
         },
         "clientVersions": ">=6.3.0"
       },
@@ -1855,7 +1859,7 @@
               "scanDomMediaUrls": true
             }
           },
-          "tier": 1,
+          "tier": 2,
           "channelTiers": {}
         }
       },
