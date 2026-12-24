@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 
 from .convert.anibaka import convert_anx, site_host, source_id
 from .convert.kazumi import convert_rule
+from .convert.animeflow import convert_plugin
 from .convert.easybangumi import convert_extension
 from .check.domains import host_of, sld
 from .check import mirrors, network, ua as ua_mod
@@ -590,6 +591,39 @@ def collect_easybangumi(repo, config):
     return out
 
 
+def collect_animeflow(repo, config):
+    """AnimeFlow 的在线规则库（animeFlow-assets/plugins）：index.json 列出规则，updateTime（毫秒）是更新时间。"""
+    out = []
+    d = os.path.join(repo, "plugins")
+    index = load_json(os.path.join(d, "index.json"))
+    for item in index:
+        rel = item.get("path") or ""
+        key = os.path.splitext(os.path.basename(rel))[0]
+        path = os.path.join(d, rel)
+        c = dict(origin="animeflow", key=key, version=str(item.get("version", "")), source=None,
+                 status="missing", notes=[], info=[], guess=False,
+                 date=int(item["updateTime"]) // 1000 if str(item.get("updateTime", "")).isdigit() else None)
+        if not rel or not os.path.exists(path):
+            c["notes"] = ["index.json 里有，但仓库里没有这个规则文件"]
+            out.append(c)
+            continue
+        try:
+            rule = load_json(path)
+            res = convert_plugin(rule, config, key)
+        except (ValueError, AttributeError) as e:   # 一个文件写坏了只跳过它
+            c["notes"] = ["规则文件读不了：%s" % e]
+            out.append(c)
+            continue
+        c["raw_hash"] = file_hash(path)
+        c["version"] = str(rule.get("version", c["version"]))
+        c["live_hosts"] = list(dict.fromkeys(h for h in (host_of(rule.get("baseUrl", "")), host_of(rule.get("searchUrl", ""))) if h))
+        c.update(source=res.source, status=res.status, notes=list(res.notes), info=list(res.info))
+        if res.source is None:
+            c["notes"].append("无法转换，已跳过")
+        out.append(c)
+    return out
+
+
 def collect_custom(directory, config):
     """custom/ 里的手工规则。某个文件写坏了只跳过它（报告里写原因），不影响构建。"""
     from .convert.custom import convert_source, extract_sources
@@ -704,7 +738,7 @@ def merge(cands, config):
 
     chosen, decisions, scores = [], [], {}
     for host, members in sorted(groups.items()):
-        rank = {"custom": 4, "kazumi": 3, "easybangumi": 2, "anibaka": 1}   # 时间相同：手工 > Kazumi > 纯纯看番 > AniBaka
+        rank = {"custom": 5, "kazumi": 4, "animeflow": 3, "easybangumi": 2, "anibaka": 1}   # 时间相同：手工 > Kazumi > AnimeFlow > 纯纯看番 > AniBaka
         smoke_of = lambda c: (c.get("smoke") or {}).get("status")  # noqa: E731
         # 实测优先：检测通过 > 没测出结论（无法访问/验证码/跳过） > 明确失败；同档内再比修改时间
         def tier(c):
@@ -792,6 +826,7 @@ def main():
     ap.add_argument("--kazumi", help="KazumiRules 仓库目录")
     ap.add_argument("--anibaka", help="AniBakaRule 仓库目录")
     ap.add_argument("--easybangumi", help="CommunityJsExtensionEasyBangumi 仓库目录")
+    ap.add_argument("--animeflow", help="animeFlow-assets 仓库目录（只需要 plugins/）")
     ap.add_argument("--custom", help="手工规则目录（anirule / Animeko 导出的 JSON）")
     ap.add_argument("--official", help="官方订阅 animeko-subs 仓库目录（json-api 源缺 play 时借鉴它的写法；"
                                        "并和你的源去重互补，见 config.official_dedupe）")
@@ -816,8 +851,8 @@ def main():
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--playcheck", action="store_true", help="在 --smoke 之后再用无头浏览器检测能否播放（需要 playwright）")
     args = ap.parse_args()
-    if not (args.kazumi or args.anibaka or args.easybangumi):
-        ap.error("至少给一个 --kazumi / --anibaka / --easybangumi")
+    if not (args.kazumi or args.anibaka or args.easybangumi or args.animeflow):
+        ap.error("至少给一个 --kazumi / --anibaka / --easybangumi / --animeflow")
 
     config = load_json(args.config) if os.path.exists(args.config) else {}
     ua_mod.reset()
@@ -832,6 +867,8 @@ def main():
         cands += collect_anibaka(args.anibaka, config)
     if args.easybangumi:
         cands += collect_easybangumi(args.easybangumi, config)
+    if args.animeflow:
+        cands += collect_animeflow(args.animeflow, config)
     if args.custom:
         cands += collect_custom(args.custom, config)
 

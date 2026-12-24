@@ -18,10 +18,10 @@ PREFIX_RE = re.compile(r"^((?:\[[^\]]*\]\s*)+)")
 # 旧版转换器拼在描述里的来源说明，遇到就剥掉，避免重复
 LEGACY = [
     re.compile(r"\s*（来源：[^）]*）\s*$"),   # 本程序自己生成的来源说明
-    re.compile(r"\s*（(?:AniBaka 规则|Kazumi 规则)[^）]*自动转换）\s*$"),
+    re.compile(r"\s*（(?:AniBaka 规则|Kazumi 规则|AnimeFlow 规则)[^）]*自动转换）\s*$"),
     re.compile(r"^由(?: Kazumi 规则| 纯纯看番社区 JS 源|纯纯看番社区 JS 源)[^（]*自动转换(?:（规则更新于[^）]*）)?\s*$"),
 ]
-ORIGIN_LABEL = {"kazumi": "Kazumi 规则", "anibaka": "AniBaka 规则", "easybangumi": "纯纯看番社区源", "learned": "自动学习", "custom": "手工规则"}
+ORIGIN_LABEL = {"kazumi": "Kazumi 规则", "anibaka": "AniBaka 规则", "easybangumi": "纯纯看番社区源", "animeflow": "AnimeFlow 规则", "learned": "自动学习", "custom": "手工规则"}
 
 
 ID_PREFIX = "aniyuan-"
@@ -88,7 +88,7 @@ def source_note(c):
     if ver:
         parts.append(ver if not ver[0].isdigit() else "v" + ver)
     note = " ".join(parts)
-    if origin in ("kazumi", "anibaka", "easybangumi"):
+    if origin in ("kazumi", "anibaka", "easybangumi", "animeflow"):
         return note + "，自动转换"
     if origin == "learned":
         return "自动学习 %s" % key
