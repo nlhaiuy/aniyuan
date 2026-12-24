@@ -7,9 +7,8 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "lines": {
-   "七色A线": 0,
    "七色B线": 0
   },
   "play": "ok",
@@ -37,7 +36,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "lines": {
    "BiliBili国际": 0,
    "其他": 0,
@@ -64,7 +63,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "lines": {
    "次元番B": 0,
    "次元番C": 0,
@@ -80,7 +79,7 @@
   "blind": 0,
   "fails": 68,
   "last": "fail",
-  "last_fail": 1798098076,
+  "last_fail": 1798102638,
   "last_ok": 1794642775,
   "play": "ok"
  },
@@ -131,7 +130,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "lines": {
    "快看云": 0,
    "柚子云": 0,
@@ -186,7 +185,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "fail",
-  "last_fail": 1798098076,
+  "last_fail": 1798102638,
   "last_ok": 1797749690,
   "lines": {
    "Mahoo": 1,
@@ -229,7 +228,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "play": "ok",
   "play_none": 0
  },
@@ -237,7 +236,7 @@
   "blind": 0,
   "fails": 88,
   "last": "fail",
-  "last_fail": 1798098076
+  "last_fail": 1798102638
  },
  "anibaka:xigua": {
   "blind": 0,
@@ -329,7 +328,7 @@
   },
   "last": "ok",
   "last_fail": 1795335727,
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "play": "ok",
   "play_none": 1
  },
@@ -375,43 +374,25 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "lines": {
-   "七色A线": 0,
    "七色B线": 0
   },
   "play": "ok",
   "play_none": 0
  },
  "animeflow:age": {
-  "blind": 0,
-  "fails": 0,
-  "fp": {
-   "items": [
-    [
-     "20230207",
-     "葬送的芙莉莲"
-    ],
-    [
-     "20260029",
-     "葬送的芙莉莲第二季"
-    ]
-   ],
-   "kw": "葬送的芙莉莲"
-  },
-  "last": "ok",
-  "last_ok": 1798098076,
-  "play": "ok",
-  "play_none": 0
+  "blind": 2,
+  "last": "unreachable"
  },
  "animeflow:akianime": {
   "blind": 0,
-  "fails": 1,
-  "last": "fail",
-  "last_fail": 1798098076,
-  "last_ok": 1798077303,
+  "fails": 0,
+  "last": "ok",
+  "last_ok": 1798102638,
   "lines": {
-   "中画-不要相信视频里的广告": 0
+   "中画-不要相信视频里的广告": 0,
+   "超高画三线": 0
   },
   "play": "ok",
   "play_none": 0
@@ -420,7 +401,7 @@
   "blind": 0,
   "fails": 2,
   "last": "fail",
-  "last_fail": 1798098076
+  "last_fail": 1798102638
  },
  "animeflow:dmbus": {
   "blind": 2,
@@ -430,7 +411,7 @@
   "blind": 0,
   "fails": 2,
   "last": "fail",
-  "last_fail": 1798098076
+  "last_fail": 1798102638
  },
  "animeflow:dmxq": {
   "blind": 0,
@@ -505,7 +486,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "lines": {
    "极速蓝光": 0,
    "极速蓝光-R": 0,
@@ -536,7 +517,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "play": "ok",
   "play_none": 0
  },
@@ -544,13 +525,13 @@
   "blind": 0,
   "fails": 2,
   "last": "fail",
-  "last_fail": 1798098076
+  "last_fail": 1798102638
  },
  "animeflow:lmm": {
-  "blind": 1,
-  "fails": 1,
-  "last": "unreachable",
-  "last_fail": 1798077303,
+  "blind": 0,
+  "fails": 2,
+  "last": "fail",
+  "last_fail": 1798102638,
   "mirror_of": [
    "subs/web/t2/路漫漫.json"
   ]
@@ -559,7 +540,7 @@
   "blind": 0,
   "fails": 2,
   "last": "fail",
-  "last_fail": 1798098076
+  "last_fail": 1798102638
  },
  "animeflow:moonci": {
   "blind": 0,
@@ -578,7 +559,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "lines": {
    "X.1": 0,
    "X.2": 0
@@ -607,7 +588,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "moved": [
    "https://www.dcc3.com",
    "https://www.880nnn.com"
@@ -623,7 +604,7 @@
   "blind": 0,
   "fails": 0,
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "play": "ok",
   "play_none": 0
  },
@@ -644,8 +625,8 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
-  "play": "ok",
+  "last_ok": 1798102638,
+  "play": "none",
   "play_none": 0
  },
  "easybangumi:kazumi-9ciyuan": {
@@ -669,7 +650,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "fail",
-  "last_fail": 1798098076,
+  "last_fail": 1798102638,
   "last_ok": 1797578942,
   "lines": {
    "囧动漫": 1,
@@ -730,7 +711,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "moved": [
    "https://www.baimaodm.com",
    "https://www.bmddm.com"
@@ -755,7 +736,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "moved": [
    "https://www.dcc3.com",
    "https://www.880nnn.com"
@@ -792,9 +773,8 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "lines": {
-   "七色A线": 0,
    "七色B线": 0
   },
   "play": "ok",
@@ -817,9 +797,9 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "play": "ok",
-  "play_none": 1
+  "play_none": 0
  },
  "kazumi:Fantuan": {
   "blind": 0,
@@ -842,7 +822,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "play": "ok",
   "play_none": 0
  },
@@ -863,7 +843,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "fail",
-  "last_fail": 1798098076,
+  "last_fail": 1798102638,
   "last_ok": 1796351197,
   "lines": {
    "dev云播": 1,
@@ -892,7 +872,7 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "lines": {
    "高速线路": 0
   },
@@ -916,9 +896,9 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "lines": {
-   "快看云": 0,
+   "快看云": 1,
    "特快云": 0,
    "畅享云": 0,
    "非凡云": 0
@@ -943,10 +923,10 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "lines": {
    "X.1": 0,
-   "X.2": 1
+   "X.2": 0
   },
   "play": "ok",
   "play_none": 0
@@ -1084,8 +1064,8 @@
    "kw": "葬送的芙莉莲"
   },
   "last": "ok",
-  "last_ok": 1798098076,
+  "last_ok": 1798102638,
   "play": "ok",
-  "play_none": 1
+  "play_none": 0
  }
 }

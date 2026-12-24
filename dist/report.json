@@ -16,9 +16,9 @@
       "reason": "更新（2026-12-06）",
       "members": [
         "anibaka:7sefun(2026-12-06)",
-        "easybangumi:kazumi-7sefun(2026-10-20)",
         "animeflow:7sefun(2026-10-03)",
-        "kazumi:7sefun(2026-08-10)"
+        "kazumi:7sefun(2026-08-10)",
+        "easybangumi:kazumi-7sefun(2026-10-20)"
       ]
     },
     {
@@ -56,7 +56,7 @@
       "site": "akianime.cc",
       "winner": "animeflow:akianime",
       "id": "aniyuan-animeflow-akianime",
-      "reason": "只有这一个来源；自动检测本次未通过，但以前通过过，暂不降级",
+      "reason": "只有这一个来源",
       "members": [
         "animeflow:akianime(2026-11-02)"
       ]
@@ -357,9 +357,9 @@
       "name": "动漫共和国(应该只是个蹭热度的网站)",
       "official": "动漫共和国",
       "official_tier": 3,
-      "official_status": "fail",
+      "official_status": "ok",
       "action": "keep",
-      "note": "官方同站源检测没通过，自有源也没通过；本来就在最低档"
+      "note": "官方同站源检测通过；本来就在最低档"
     },
     {
       "id": "anibaka-ios-mifun",
@@ -398,7 +398,7 @@
       "notes": [
         "末尾 text() 已改为取元素全部文本",
         "自动分线路（2 条：七色A线、七色B线）",
-        "逐线路播放检测：七色A线=ok、七色B线=ok"
+        "逐线路播放检测：七色A线=none、七色B线=ok"
       ],
       "info": [
         "Kazumi 规则没有线路名，所有线路合并为一条"
@@ -432,8 +432,7 @@
           ]
         },
         "play": "ok",
-        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=6eda58e2747c91db24c2bbcc46ddf0d3&dis_t=1798096665"
+        "play_reason": "线路「七色B线」能播"
       },
       "smoke_direct": {
         "status": "ok",
@@ -454,7 +453,7 @@
         }
       },
       "line_play": {
-        "七色A线": "ok",
+        "七色A线": "none",
         "七色B线": "ok"
       },
       "health": {
@@ -474,10 +473,9 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "lines": {
-          "七色B线": 0,
-          "七色A线": 0
+          "七色B线": 0
         },
         "play": "ok",
         "play_none": 0,
@@ -494,7 +492,6 @@
       "version": "1.6",
       "status": "ok",
       "notes": [
-        "播放检测这次没抓到视频地址（连续 1/3 次），以前能播，暂按能播排名",
         "优先级自动设为 1（检测通过，播放检测：ok）"
       ],
       "info": [
@@ -529,26 +526,12 @@
           ]
         },
         "play": "ok",
-        "play_reason": "等了 21 秒没有出现视频地址",
-        "play_raw": "none"
+        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
+        "media": "https://v16-aiop.bytepluscdn.com/322cfcabc2051f88f94439b20b048f35/6b2ce82e/video/tos/alisg/tos-alisg-v-90231e-sg/oYfKdNAYYEW9tfsSIy0AIVIqfupRqCDgHDmr1F/"
       },
       "smoke_direct": {
-        "status": "ok",
-        "reason": "搜到 2 个条目，详情页选出 70 个剧集链接",
-        "episode_count": 70,
-        "fp": {
-          "kw": "葬送的芙莉莲",
-          "items": [
-            [
-              "20230207",
-              "葬送的芙莉莲"
-            ],
-            [
-              "20260029",
-              "葬送的芙莉莲第二季"
-            ]
-          ]
-        }
+        "status": "blocked",
+        "reason": "HTTP 403"
       },
       "health": {
         "blind": 0,
@@ -567,9 +550,9 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "play": "ok",
-        "play_none": 1,
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -666,7 +649,7 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "lines": {
           "高速线路": 0
         },
@@ -787,7 +770,7 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "play": "ok",
         "play_none": 0,
         "grace": false,
@@ -860,7 +843,7 @@
           "kw": "葬送的芙莉莲"
         },
         "last": "fail",
-        "last_fail": 1798098076,
+        "last_fail": 1798102638,
         "last_ok": 1796351197,
         "lines": {
           "dev云播": 1,
@@ -903,7 +886,8 @@
       "status": "ok",
       "notes": [
         "自动分线路（5 条：畅享云、快看云、特快云、非凡云、柚子云）",
-        "逐线路播放检测：畅享云=ok、快看云=ok、特快云=ok、非凡云=ok",
+        "逐线路播放检测：畅享云=ok、快看云=none、特快云=ok、非凡云=ok",
+        "这次没抓到视频、但以前能播的线路暂不降级：快看云（1/3）",
         "优先级自动设为 1（检测通过，播放检测：ok）",
         "官方订阅里已有同一个站的源「MiFun」，优先级降到 4（官方同站源检测通过）"
       ],
@@ -983,9 +967,9 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "lines": {
-          "快看云": 0,
+          "快看云": 1,
           "特快云": 0,
           "畅享云": 0,
           "非凡云": 0
@@ -1007,8 +991,7 @@
       "status": "ok",
       "notes": [
         "自动分线路（3 条：X.1、X.2、X.3）",
-        "逐线路播放检测：X.1=ok、X.2=none、X.3=none",
-        "这次没抓到视频、但以前能播的线路暂不降级：X.2（1/3）"
+        "逐线路播放检测：X.1=ok、X.2=ok、X.3=none"
       ],
       "info": [
         "Kazumi 规则没有线路名，所有线路合并为一条"
@@ -1084,10 +1067,10 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "lines": {
           "X.1": 0,
-          "X.2": 1
+          "X.2": 0
         },
         "play": "ok",
         "play_none": 0,
@@ -1165,8 +1148,7 @@
       "version": "1.2",
       "status": "unsupported",
       "notes": [
-        "国内出口检测unreachable，但 GitHub 海外直连通过，照样采用（排名低一级）",
-        "从播放页学习 play 失败：播放页没有发出带视频地址的 JSON 接口请求（共抓到 20 个 XHR/fetch；视频地址可能在页面 HTML / iframe 里，或需要登录 / 点击）；抓到的请求：GET https://zakoway.com/api/site/highlights；GET https://zakoway.com/api/stats/online；GET https://zakoway.com/api/site/config；POST https://zakoway.com/api/stats/ping；GET https://zakoway.com/api/stats/mappings/400602；GET https://bangumi.zakoway.com/?id=400602&page=1",
+        "从播放页学习 play 失败：播放页没有发出带视频地址的 JSON 接口请求（共抓到 20 个 XHR/fetch；视频地址可能在页面 HTML / iframe 里，或需要登录 / 点击）；抓到的请求：GET https://zakoway.com/api/stats/online；GET https://zakoway.com/api/site/highlights；GET https://zakoway.com/api/site/config；POST https://zakoway.com/api/stats/ping；GET https://zakoway.com/api/stats/mappings/515759；POST https://zakoway.com/cdn-cgi/challenge-platform/h/g/jsd/oneshot/17ee31ac63b7/0.41246280381453204:1798",
         "json-api 数据源必须有 play（取视频地址的请求）：Kazumi 规则里没有，官方订阅里没有同一接口的源，也没能从播放页学出来，没法自动补"
       ],
       "info": [
@@ -1220,7 +1202,7 @@
       "status": "ok",
       "notes": [
         "自动分线路（2 条：七色A线、七色B线）",
-        "逐线路播放检测：七色A线=ok、七色B线=ok",
+        "逐线路播放检测：七色A线=none、七色B线=ok",
         "优先级自动设为 1（检测通过，播放检测：ok）",
         "官方订阅里已有同一个站的源「七色番」，优先级降到 4（官方同站源检测通过）"
       ],
@@ -1242,8 +1224,7 @@
         "episode_count": 20,
         "episode_url": "https://www.7sefun.top/vodplay/26976-2-1.html",
         "play": "ok",
-        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=6eda58e2747c91db24c2bbcc46ddf0d3&dis_t=1798096665"
+        "play_reason": "线路「七色B线」能播"
       },
       "smoke_direct": {
         "status": "ok",
@@ -1251,16 +1232,15 @@
         "episode_count": 20
       },
       "line_play": {
-        "七色A线": "ok",
+        "七色A线": "none",
         "七色B线": "ok"
       },
       "health": {
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "lines": {
-          "七色A线": 0,
           "七色B线": 0
         },
         "play": "ok",
@@ -1357,7 +1337,7 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "lines": {
           "次元番B": 0,
           "次元番C": 0,
@@ -1605,9 +1585,8 @@
         "media": "https://animoe.org/m3u8/video/54d6ad84e436e5ddca9752ea4b41f772.m3u8"
       },
       "smoke_direct": {
-        "status": "ok",
-        "reason": "搜到 1 个条目，详情页选出 100 个剧集链接",
-        "episode_count": 100
+        "status": "blocked",
+        "reason": "HTTP 403"
       },
       "line_play": {
         "字幕组": "ok",
@@ -1619,7 +1598,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "lines": {
           "BiliBili国际": 0,
           "其他": 0,
@@ -1740,7 +1719,7 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "lines": {
           "快看云": 0,
           "柚子云": 0,
@@ -1809,7 +1788,7 @@
         "blind": 0,
         "fails": 68,
         "last": "fail",
-        "last_fail": 1798098076,
+        "last_fail": 1798102638,
         "last_ok": 1794642775,
         "play": "ok",
         "grace": false,
@@ -1846,8 +1825,8 @@
         "reason": "HTTP 500"
       },
       "smoke_direct": {
-        "status": "fail",
-        "reason": "搜索页能打开，但选择器没有选中任何结果"
+        "status": "unreachable",
+        "reason": "HTTP 500"
       },
       "health": {
         "blind": 26,
@@ -1955,8 +1934,7 @@
       "status": "partial",
       "notes": [
         "searchList 没有 detailPattern，条目里的所有链接都会被当作结果（已启用 preferShorterName）",
-        "同站其它来源提供了 2 个结果选择器，检测时一并比较",
-        "国内出口检测unreachable，但 GitHub 海外直连通过，照样采用（排名低一级）"
+        "同站其它来源提供了 2 个结果选择器，检测时一并比较"
       ],
       "info": [],
       "guess": false,
@@ -1979,34 +1957,8 @@
         "reason": "请求失败：SSLError"
       },
       "smoke_direct": {
-        "status": "ok",
-        "reason": "搜到 8 个条目，详情页选出 70 个剧集链接",
-        "episode_count": 70,
-        "fp": {
-          "kw": "葬送的芙莉莲",
-          "items": [
-            [
-              "1",
-              "在线播放"
-            ],
-            [
-              "20230207",
-              "葬送的芙莉莲"
-            ],
-            [
-              "20230207",
-              "资源详情"
-            ],
-            [
-              "20260029",
-              "葬送的芙莉莲第二季"
-            ],
-            [
-              "20260029",
-              "资源详情"
-            ]
-          ]
-        }
+        "status": "blocked",
+        "reason": "HTTP 403"
       },
       "health": {
         "blind": 2,
@@ -2138,8 +2090,94 @@
         "play_raw": "none"
       },
       "smoke_direct": {
-        "status": "unreachable",
-        "reason": "HTTP 502"
+        "status": "ok",
+        "reason": "搜到 100 个条目，详情页选出 38 个剧集链接",
+        "episode_count": 38,
+        "fp": {
+          "kw": "葬送的芙莉莲",
+          "items": [
+            [
+              "1",
+              "剧情短篇喜剧富岡聡[国漫]闪电宅急送【第1季】"
+            ],
+            [
+              "1",
+              "古装剧情恋爱白羽摘雕弓[国漫]黑莲花攻略手册第1季动态漫画"
+            ],
+            [
+              "1",
+              "少儿奇幻冒险腾讯视频[regions.us]班班和莉莉的小王国第1季【国语】"
+            ],
+            [
+              "1",
+              "战争剧情励志XEBEC[日本]苍穹之法芙娜(苍穹之战神)第1季【国语】"
+            ],
+            [
+              "1",
+              "搞笑冒险玄幻圣骑士的传说[国漫]修真聊天群动态漫画第1季"
+            ],
+            [
+              "1",
+              "热血战斗冒险大今良时[日本]致不灭的你(给不灭的你)第1季【日语】"
+            ],
+            [
+              "1",
+              "热血科幻动作莲井隆弘[日本]灵能百分百(路人超能100)第1-3季【日语】"
+            ],
+            [
+              "16",
+              "剧情都市日常若木民喜、みつみ美里、甘露树[日本]16bit的感动ANOTHERLAYER(16位的辉煌)【日语】"
+            ],
+            [
+              "2",
+              "剧情战斗冒险大今良时[日本]致不灭的你(给不灭的你)第2季【日语】"
+            ],
+            [
+              "2",
+              "剧情日常恋爱押切莲介[日本]高分少女(HighScoreGirl)第1-2季【日语】"
+            ],
+            [
+              "2",
+              "热血动作剧情发飙的蜗牛[国漫]星武神诀第1-2季【国语】"
+            ],
+            [
+              "2",
+              "短篇剧情喜剧富冈聪[日本]闪电宅急送【第2季】"
+            ],
+            [
+              "3",
+              "战争剧情成长XEBEC[日本]苍穹之法芙娜(苍穹之战神)第1-3季【日语】"
+            ],
+            [
+              "4",
+              "剧情奇幻魔法广山弘,TYPE-MOON[日本]魔法少女伊莉雅(魔法少女☆伊莉雅)第1-4季【日语】"
+            ],
+            [
+              "4",
+              "热血动作玄幻雪中的骆驼[国漫]修罗剑尊动态漫画(4K)"
+            ],
+            [
+              "4",
+              "穿越热血战斗迷失的柴犬[国漫]最强神王在地球动态漫画(4K)"
+            ],
+            [
+              "4",
+              "都市励志恋爱会说话的香烟[国漫]最豪赘婿:龙王殿动态漫画(4K)"
+            ],
+            [
+              "4",
+              "都市奇幻搞笑吹不起的泡泡[国漫]我送快递有神豪奖励动态漫画(4K)"
+            ],
+            [
+              "5",
+              "热血奇幻晚睡的大树[国漫]神武天尊【国语】"
+            ],
+            [
+              "8",
+              "热血武侠小说改愤怒的香蕉[国漫]赘婿第1、2季【国语】"
+            ]
+          ]
+        }
       },
       "health": {
         "blind": 0,
@@ -2231,7 +2269,7 @@
         },
         "last": "ok",
         "last_fail": 1795335727,
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "play": "ok",
         "play_none": 1,
         "grace": false,
@@ -2398,7 +2436,7 @@
         "play_none": 0,
         "grace": false,
         "carry": true,
-        "carry_age": 12.6,
+        "carry_age": 12.7,
         "hold": false
       },
       "site": "dmbus.cc",
@@ -2470,7 +2508,7 @@
           "kw": "葬送的芙莉莲"
         },
         "last": "fail",
-        "last_fail": 1798098076,
+        "last_fail": 1798102638,
         "last_ok": 1797749690,
         "lines": {
           "Mahoo": 1,
@@ -2618,7 +2656,7 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "play": "ok",
         "play_none": 0,
         "grace": false,
@@ -2663,7 +2701,7 @@
         "blind": 0,
         "fails": 88,
         "last": "fail",
-        "last_fail": 1798098076,
+        "last_fail": 1798102638,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -2730,7 +2768,7 @@
       "status": "ok",
       "notes": [
         "国内出口检测被拦（连续 13 次），12 天前通过过，暂按上次的成绩排名",
-        "优先级自动设为 1（国内出口检测被拦，沿用 11.6 天前通过时的成绩，播放检测：ok）"
+        "优先级自动设为 1（国内出口检测被拦，沿用 11.7 天前通过时的成绩，播放检测：ok）"
       ],
       "info": [],
       "guess": false,
@@ -2778,7 +2816,7 @@
         "play_none": 1,
         "grace": false,
         "carry": true,
-        "carry_age": 11.6,
+        "carry_age": 11.7,
         "hold": false
       },
       "site": "xzhacg.com",
@@ -2934,9 +2972,8 @@
             ]
           ]
         },
-        "play": "ok",
-        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=6eda58e2747c91db24c2bbcc46ddf0d3&dis_t=1798096665"
+        "play": "none",
+        "play_reason": "等了 36 秒没有出现视频地址"
       },
       "smoke_direct": {
         "status": "ok",
@@ -2973,8 +3010,8 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
-        "play": "ok",
+        "last_ok": 1798102638,
+        "play": "none",
         "play_none": 0,
         "grace": false,
         "carry": false,
@@ -3032,7 +3069,7 @@
           "kw": "葬送的芙莉莲"
         },
         "last": "fail",
-        "last_fail": 1798098076,
+        "last_fail": 1798102638,
         "last_ok": 1797578942,
         "lines": {
           "囧动漫": 1,
@@ -3075,8 +3112,8 @@
         "reason": "HTTP 500"
       },
       "smoke_direct": {
-        "status": "fail",
-        "reason": "搜索页能打开，但选择器没有选中任何结果"
+        "status": "unreachable",
+        "reason": "HTTP 500"
       },
       "health": {
         "blind": 13,
@@ -3248,7 +3285,7 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "moved": [
           "https://www.baimaodm.com",
           "https://www.bmddm.com"
@@ -3405,7 +3442,7 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "moved": [
           "https://www.dcc3.com",
           "https://www.880nnn.com"
@@ -3899,7 +3936,7 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "lines": {
           "极速蓝光": 0,
           "极速蓝光-R": 0,
@@ -4005,7 +4042,7 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "play": "ok",
         "play_none": 0,
         "grace": false,
@@ -4035,18 +4072,19 @@
       "origin_digest": "d18cc6ee4d25a1eb",
       "orig_site": "lmm21.com",
       "smoke": {
-        "status": "unreachable",
-        "reason": "请求失败：SSLError"
+        "status": "fail",
+        "reason": "搜索页能打开，但选择器没有选中任何结果（自动修复也失败：在真实搜索页上没找到合适的结果链接选择器）",
+        "stage": "search"
       },
       "smoke_direct": {
         "status": "fail",
         "reason": "搜索页能打开，但选择器没有选中任何结果"
       },
       "health": {
-        "blind": 1,
-        "fails": 1,
-        "last": "unreachable",
-        "last_fail": 1798077303,
+        "blind": 0,
+        "fails": 2,
+        "last": "fail",
+        "last_fail": 1798102638,
         "mirror_of": [
           "subs/web/t2/路漫漫.json"
         ],
@@ -4088,7 +4126,7 @@
         "blind": 0,
         "fails": 2,
         "last": "fail",
-        "last_fail": 1798098076,
+        "last_fail": 1798102638,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -4103,10 +4141,9 @@
       "version": "1.0.0",
       "status": "ok",
       "notes": [
-        "国内出口检测fail，但 GitHub 海外直连通过，照样采用（排名低一级）",
         "自动分线路（3 条：超高画三线、中画-不要相信视频里的广告、【高画2】B站片源-App专享）",
-        "自动检测未通过（连续 1/2 次），以前通过过，暂不降级、不加警告",
-        "优先级自动设为 2（国内出口fail，GitHub 海外直连通过，照样采用（排名低一级））"
+        "逐线路播放检测：超高画三线=ok、中画-不要相信视频里的广告=ok、【高画2】B站片源-App专享=none",
+        "优先级自动设为 1（检测通过，播放检测：ok）"
       ],
       "info": [
         "Kazumi 规则没有线路名，所有线路合并为一条"
@@ -4121,27 +4158,36 @@
       "origin_digest": "bc6b151cce443f59",
       "orig_site": "akianime.cc",
       "smoke": {
-        "status": "fail",
-        "reason": "详情页选择器没有选中剧集（https://www.akianime.cc/bgmsearch/-----%E6%96%8B%E8%97%A4%E5%9C%AD%E4%B8%80%E9%83%8E--------.html）（自动修复也失败：在真实详情页上没找到合适的剧集列表选择器）",
-        "stage": "episodes"
+        "status": "ok",
+        "reason": "搜到 2 个条目，详情页选出 84 个剧集链接",
+        "episode_count": 84,
+        "episode_url": "https://www.akianime.cc/bgmplay/dPDDDE-5-1.html",
+        "play": "ok",
+        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
+        "media": "https://hcyykj-eos-hhht5-01.eos.huhehaote-8.cmecloud.cn/8d445ce3e7934067863bac5949db46be086?response-content-disposition=attachment%3B%20filename%2A%3DUTF-8%27%27%25E7%25AC%25AC01%25E9%259B%2586.mp4&X"
       },
       "smoke_direct": {
         "status": "ok",
         "reason": "搜到 2 个条目，详情页选出 84 个剧集链接",
         "episode_count": 84
       },
+      "line_play": {
+        "超高画三线": "ok",
+        "中画-不要相信视频里的广告": "ok",
+        "【高画2】B站片源-App专享": "none"
+      },
       "health": {
         "blind": 0,
-        "fails": 1,
-        "last": "fail",
-        "last_ok": 1798077303,
+        "fails": 0,
+        "last": "ok",
+        "last_ok": 1798102638,
         "lines": {
-          "中画-不要相信视频里的广告": 0
+          "中画-不要相信视频里的广告": 0,
+          "超高画三线": 0
         },
         "play": "ok",
         "play_none": 0,
-        "last_fail": 1798098076,
-        "grace": true,
+        "grace": false,
         "carry": false,
         "carry_age": null,
         "hold": false
@@ -4232,7 +4278,7 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "lines": {
           "X.1": 0,
           "X.2": 0
@@ -4296,7 +4342,7 @@
         "blind": 0,
         "fails": 2,
         "last": "fail",
-        "last_fail": 1798098076,
+        "last_fail": 1798102638,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -4387,7 +4433,7 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "moved": [
           "https://www.dcc3.com",
           "https://www.880nnn.com"
@@ -4409,7 +4455,7 @@
       "notes": [
         "末尾 text() 已改为取元素全部文本",
         "自动分线路（2 条：七色A线、七色B线）",
-        "逐线路播放检测：七色A线=ok、七色B线=ok"
+        "逐线路播放检测：七色A线=none、七色B线=ok"
       ],
       "info": [
         "Kazumi 规则没有线路名，所有线路合并为一条"
@@ -4442,8 +4488,7 @@
           ]
         },
         "play": "ok",
-        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://groupvideo.photo.qq.com/1071_0bc33madsaaaaaafwptwarus7wyehhnqaoka.f0.mp4?dis_k=6eda58e2747c91db24c2bbcc46ddf0d3&dis_t=1798096665"
+        "play_reason": "线路「七色B线」能播"
       },
       "smoke_direct": {
         "status": "ok",
@@ -4464,7 +4509,7 @@
         }
       },
       "line_play": {
-        "七色A线": "ok",
+        "七色A线": "none",
         "七色B线": "ok"
       },
       "health": {
@@ -4484,10 +4529,9 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "lines": {
-          "七色B线": 0,
-          "七色A线": 0
+          "七色B线": 0
         },
         "play": "ok",
         "play_none": 0,
@@ -4529,7 +4573,7 @@
         "blind": 0,
         "fails": 2,
         "last": "fail",
-        "last_fail": 1798098076,
+        "last_fail": 1798102638,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -4576,7 +4620,7 @@
         "blind": 0,
         "fails": 0,
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "play": "ok",
         "play_none": 0,
         "grace": false,
@@ -4670,7 +4714,7 @@
         "blind": 0,
         "fails": 2,
         "last": "fail",
-        "last_fail": 1798098076,
+        "last_fail": 1798102638,
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -4733,65 +4777,16 @@
       "origin_digest": "63e716b945528645",
       "orig_site": "agedm.io",
       "smoke": {
-        "status": "ok",
-        "reason": "搜到 2 个条目，详情页选出 70 个剧集链接",
-        "episode_count": 70,
-        "episode_url": "https://www.agedm.io/play/20260029/1/1",
-        "fp": {
-          "kw": "葬送的芙莉莲",
-          "items": [
-            [
-              "20230207",
-              "葬送的芙莉莲"
-            ],
-            [
-              "20260029",
-              "葬送的芙莉莲第二季"
-            ]
-          ]
-        },
-        "play": "ok",
-        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
-        "media": "https://v16m-default.akamaized.net/7eaaba67718d8c83c4993842980b2f04/6b2cd3c4/video/tos/alisg/tos-alisg-v-90231e-sg/oYfKdNAYYEW9tfsSIy0AIVIqfupRqCDgHDmr1F/"
+        "status": "unreachable",
+        "reason": "请求失败：SSLError"
       },
       "smoke_direct": {
-        "status": "ok",
-        "reason": "搜到 2 个条目，详情页选出 70 个剧集链接",
-        "episode_count": 70,
-        "fp": {
-          "kw": "葬送的芙莉莲",
-          "items": [
-            [
-              "20230207",
-              "葬送的芙莉莲"
-            ],
-            [
-              "20260029",
-              "葬送的芙莉莲第二季"
-            ]
-          ]
-        }
+        "status": "blocked",
+        "reason": "HTTP 403"
       },
       "health": {
-        "blind": 0,
-        "last": "ok",
-        "play_none": 0,
-        "fails": 0,
-        "last_ok": 1798098076,
-        "play": "ok",
-        "fp": {
-          "kw": "葬送的芙莉莲",
-          "items": [
-            [
-              "20230207",
-              "葬送的芙莉莲"
-            ],
-            [
-              "20260029",
-              "葬送的芙莉莲第二季"
-            ]
-          ]
-        },
+        "blind": 2,
+        "last": "unreachable",
         "grace": false,
         "carry": false,
         "carry_age": null,
@@ -4806,12 +4801,11 @@
       "status": "partial",
       "notes": [
         "自动学习：搜索 a[href*='/detail/']（命中 3/23），剧集 .playlist a（30 集），在国内出口学到（沿用上次学到的规则）",
-        "播放检测这次没抓到视频地址（连续 1/3 次），以前能播，暂按能播排名",
         "优先级自动设为 1（检测通过，播放检测：ok）"
       ],
       "info": [],
       "guess": false,
-      "date": 1798096524,
+      "date": 1798098961,
       "raw_hash": "f55d5dd37ca11800b40378faab532f221ffbd013bf3e2369e9a97b338b0ad62d",
       "live_hosts": [
         "lzizy.net"
@@ -4951,8 +4945,8 @@
           ]
         },
         "play": "ok",
-        "play_reason": "等了 21 秒没有出现视频地址",
-        "play_raw": "none"
+        "play_reason": "抓到视频地址并被 matchVideoUrl 认出",
+        "media": "https://v.lzv22.com/20260116/33529_b609923a/index.m3u8?sign=21c9986e0b595f4a92ecad8c91b3fcc3"
       },
       "smoke_direct": {
         "status": "ok",
@@ -5213,9 +5207,9 @@
           ]
         },
         "last": "ok",
-        "last_ok": 1798098076,
+        "last_ok": 1798102638,
         "play": "ok",
-        "play_none": 1,
+        "play_none": 0,
         "grace": false,
         "carry": false,
         "carry_age": null,

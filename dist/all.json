@@ -107,7 +107,9 @@
           }
         },
         "tier": 4,
-        "channelTiers": {}
+        "channelTiers": {
+          "七色A线": 5
+        }
       }
     },
     {
@@ -849,8 +851,10 @@
             "selectEpisodesFromList": "a"
           }
         },
-        "tier": 2,
-        "channelTiers": {}
+        "tier": 1,
+        "channelTiers": {
+          "【高画2】B站片源-App专享": 5
+        }
       }
     },
     {
@@ -1592,7 +1596,9 @@
             }
           },
           "tier": 4,
-          "channelTiers": {}
+          "channelTiers": {
+            "七色A线": 5
+          }
         }
       },
       {
@@ -2334,8 +2340,10 @@
               "selectEpisodesFromList": "a"
             }
           },
-          "tier": 2,
-          "channelTiers": {}
+          "tier": 1,
+          "channelTiers": {
+            "【高画2】B站片源-App专享": 5
+          }
         }
       },
       {
