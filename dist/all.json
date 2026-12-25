@@ -1075,7 +1075,7 @@
       "version": 2,
       "arguments": {
         "name": "动漫KIKU",
-        "description": "站点 dmmiku.com。（来源：AnimeFlow 规则 yishijie v1.0.0，自动转换）",
+        "description": "[选择器已自动修复] 站点 dmmiku.com。（来源：AnimeFlow 规则 yishijie v1.0.0，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-animeflow-yishijie.png",
         "searchConfig": {
           "searchUseOnlyFirstWord": true,
@@ -1086,12 +1086,12 @@
           "searchUrl": "https://www.dmmiku.com/index.php/vod/search.html?wd={keyword}&submit=",
           "subjectFormatId": "a",
           "selectorSubjectFormatA": {
-            "selectLists": "ul[class=\"vodlist clearfix\"] > li div:nth-of-type(2) > h4 > a",
+            "selectLists": "h4 a[href*='/vod/']",
             "preferShorterName": true
           },
           "channelFormatId": "no-channel",
           "selectorChannelFormatNoChannel": {
-            "selectEpisodes": "div[class=\"play_source\"] > div:nth-of-type(2) > div:nth-of-type(3) ul > li > a",
+            "selectEpisodes": ".content_playlist a",
             "selectEpisodeLinks": "",
             "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
           },
@@ -2564,7 +2564,7 @@
         "version": 2,
         "arguments": {
           "name": "动漫KIKU",
-          "description": "站点 dmmiku.com。（来源：AnimeFlow 规则 yishijie v1.0.0，自动转换）",
+          "description": "[选择器已自动修复] 站点 dmmiku.com。（来源：AnimeFlow 规则 yishijie v1.0.0，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-animeflow-yishijie.png",
           "searchConfig": {
             "searchUseOnlyFirstWord": true,
@@ -2575,12 +2575,12 @@
             "searchUrl": "https://www.dmmiku.com/index.php/vod/search.html?wd={keyword}&submit=",
             "subjectFormatId": "a",
             "selectorSubjectFormatA": {
-              "selectLists": "ul[class=\"vodlist clearfix\"] > li div:nth-of-type(2) > h4 > a",
+              "selectLists": "h4 a[href*='/vod/']",
               "preferShorterName": true
             },
             "channelFormatId": "no-channel",
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "div[class=\"play_source\"] > div:nth-of-type(2) > div:nth-of-type(3) ul > li > a",
+              "selectEpisodes": ".content_playlist a",
               "selectEpisodeLinks": "",
               "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
             },
