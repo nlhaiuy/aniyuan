@@ -368,9 +368,7 @@
           }
         },
         "tier": 4,
-        "channelTiers": {
-          "次元番C": 5
-        }
+        "channelTiers": {}
       },
       "clientVersions": ">=6.3.0"
     },
@@ -801,7 +799,9 @@
           }
         },
         "tier": 1,
-        "channelTiers": {}
+        "channelTiers": {
+          "极速蓝光-R": 5
+        }
       }
     },
     {
@@ -1696,9 +1696,7 @@
             }
           },
           "tier": 4,
-          "channelTiers": {
-            "次元番C": 5
-          }
+          "channelTiers": {}
         },
         "clientVersions": ">=6.3.0"
       },
@@ -2129,7 +2127,9 @@
             }
           },
           "tier": 1,
-          "channelTiers": {}
+          "channelTiers": {
+            "极速蓝光-R": 5
+          }
         }
       },
       {
