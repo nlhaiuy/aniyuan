@@ -135,9 +135,9 @@
   "date": 1793631000,
   "hash": "00b2432264bc0ee9bd73e8bf664aa0ba4ec79add7301d23b3cf349d7e14f450d"
  },
- "animeflow:cyc": {
-  "date": 1797621221,
-  "hash": "00387bd563c968b0c15db69c2be32dc39879c1cfc67533c3a99340b48caf9eb0"
+ "animeflow:cyfz": {
+  "date": 1798635701,
+  "hash": "f71d2f61855f7af34489a32bfe89d01b35e14792efb7bf97bf9866cb1df7e3d2"
  },
  "animeflow:didahd": {
   "date": 1791327811,
@@ -179,10 +179,6 @@
   "date": 1791033941,
   "hash": "d34e4dfd0146ba3519091ff15c830ca63a64e64442d9b52fefe63a63f10191fd"
  },
- "animeflow:milimili": {
-  "date": 1797621221,
-  "hash": "3e78d4ca26397d8d73c26c7fca8739744b4ae02bd8e740a80c4d0a6d0553dd03"
- },
  "animeflow:moonci": {
   "date": 1793627162,
   "hash": "dd944377343ef117c59c679a9f1f977882cd80723c6cc4654269b956472b86ee"
@@ -199,9 +195,17 @@
   "date": 1797623631,
   "hash": "1ee239a463a004e7fc76163c2d89a7e1342f02d30dd2ad6bcc9c5466cccd53c2"
  },
+ "animeflow:xfdmnext": {
+  "date": 1798625550,
+  "hash": "071fc1453bc9a968a55435d1c04e6022e8160841f63035078b57b7e7b5c4a0e2"
+ },
  "animeflow:yishijie": {
   "date": 1791033941,
   "hash": "e4f3956a2aa54e7adfe025b5575e58c2978cfd666f5456598b213b1481d5ef44"
+ },
+ "animeflow:zakoway": {
+  "date": 1798691762,
+  "hash": "4518634bf3589793bedb4a48267eed4cd2c164a98893844e36d98e4b3ff7316a"
  },
  "easybangumi:Jellyfin_v1.8_lib7": {
   "date": 1760253322,
