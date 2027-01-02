@@ -55,10 +55,10 @@
   "v": 2
  },
  "lzizy.net": {
-  "at": 1798269607,
-  "exit": "国内出口",
+  "at": 1798876091,
+  "exit": "直连",
   "guess": false,
-  "note": "自动学习：搜索 a[href*='/detail/']（命中 3/23），剧集 .playlist a（30 集），在国内出口学到",
+  "note": "自动学习：搜索 a[href*='/detail/']（命中 3/23），剧集 .playlist a（30 集），在直连学到",
   "source": {
    "arguments": {
     "channelTiers": {},

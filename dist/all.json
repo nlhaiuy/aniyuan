@@ -419,7 +419,7 @@
             "scanDomMediaUrls": true
           }
         },
-        "tier": 2,
+        "tier": 1,
         "channelTiers": {}
       }
     },
@@ -540,8 +540,8 @@
       "factoryId": "web-selector",
       "version": 2,
       "arguments": {
-        "name": "月之祠",
-        "description": "站点 moonci.com。（来源：AnimeFlow 规则 moonci v1.0.0，自动转换）",
+        "name": "moonci",
+        "description": "站点 moonci.com。（来源：Kazumi 规则 moonci v1.1，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-moonci.png",
         "searchConfig": {
           "searchUseOnlyFirstWord": true,
@@ -549,15 +549,17 @@
           "searchUseSubjectNamesCount": 1,
           "rawBaseUrl": "",
           "requestInterval": 3000,
-          "searchUrl": "https://www.moonci.com/search/-------------.html?wd={keyword}",
-          "subjectFormatId": "a",
-          "selectorSubjectFormatA": {
-            "selectLists": "ul[class*=\"hl-one-list\"] > li[class*=\"hl-list-item\"] div[class=\"hl-item-content\"] > div:nth-of-type(1) > a",
+          "searchUrl": "https://www.moonci.com/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectLinks": "$.list[*]['id']",
+            "selectNames": "$.list[*]['name']",
+            "linkTemplate": "/anime/{value}.html",
             "preferShorterName": true
           },
           "channelFormatId": "index-grouped",
           "selectorChannelFormatNoChannel": {
-            "selectEpisodes": "div[class=\"hl-play-source hl-hidden\"] div[class=\"hl-tabs-box hl-fadeIn\"] ul a",
+            "selectEpisodes": "div[class*=\"hl-play-source\"] ul[class*=\"hl-plays-list\"] a[href*=\"/play/\"]",
             "selectEpisodeLinks": "",
             "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
           },
@@ -583,17 +585,19 @@
           "selectorChannelFormatFlattened": {
             "matchChannelName": "^(?<ch>.+)$",
             "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
-            "selectChannelNames": ".hl-rb-tips span.hl-text-site",
+            "selectChannelNames": ".hl-plays-from .hl-tabs-btn",
             "selectEpisodeLinksFromList": "",
-            "selectEpisodeLists": ".hl-tabs-box .hl-list-wrap",
+            "selectEpisodeLists": "#playlist .hl-tabs-box",
             "selectEpisodesFromList": "a"
           }
         },
         "tier": 1,
         "channelTiers": {
+          "X.2": 5,
           "X.3": 5
         }
-      }
+      },
+      "clientVersions": ">=6.3.0"
     },
     {
       "id": "aniyuan-xigua",
@@ -691,9 +695,7 @@
           }
         },
         "tier": 1,
-        "channelTiers": {
-          "X.": 5
-        }
+        "channelTiers": {}
       }
     },
     {
@@ -761,7 +763,7 @@
       "version": 2,
       "arguments": {
         "name": "动漫共和国 (应该只是个蹭热度的网站)",
-        "description": "站点 dmghg1.com。（来源：AnimeFlow 规则 dmghg v1.0.4，自动转换）",
+        "description": "[选择器已自动修复] 站点 dmghg1.com。（来源：AnimeFlow 规则 dmghg v1.0.4，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-animeflow-dmghg.png",
         "searchConfig": {
           "searchUseOnlyFirstWord": true,
@@ -770,7 +772,7 @@
           "rawBaseUrl": "",
           "requestInterval": 3000,
           "searchUrl": "https://dmghg1.com/index.php/vod/search.html?wd={keyword}",
-          "subjectFormatId": "indexed",
+          "subjectFormatId": "a",
           "selectorSubjectFormatIndexed": {
             "selectNames": "div[class=\"module-main module-page\"] > div:nth-of-type(1) > div div:nth-of-type(2) > div:nth-of-type(1) strong",
             "selectLinks": "div[class=\"module-main module-page\"] > div:nth-of-type(1) > div a",
@@ -778,7 +780,7 @@
           },
           "channelFormatId": "index-grouped",
           "selectorChannelFormatNoChannel": {
-            "selectEpisodes": "div[class=\"module-play-list\"] a",
+            "selectEpisodes": "#panel1 a",
             "selectEpisodeLinks": "",
             "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
           },
@@ -800,6 +802,10 @@
               "referer": ""
             },
             "scanDomMediaUrls": true
+          },
+          "selectorSubjectFormatA": {
+            "selectLists": ".module-card-item-title a[href*='/vod/']",
+            "preferShorterName": true
           },
           "selectorChannelFormatFlattened": {
             "selectChannelNames": ".module-tab-item.tab-item span",
@@ -823,41 +829,31 @@
         "description": "站点 dmxq30.com。（来源：AnimeFlow 规则 dmxq v1.0.0，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-animeflow-dmxq.png",
         "searchConfig": {
-          "searchUseOnlyFirstWord": true,
-          "searchRemoveSpecial": true,
-          "searchUseSubjectNamesCount": 1,
-          "rawBaseUrl": "",
-          "requestInterval": 3000,
-          "searchUrl": "https://www.dmxq30.com/vodsearch/-------------.html?wd={keyword}",
-          "subjectFormatId": "a",
-          "selectorSubjectFormatA": {
-            "selectLists": "[id=\"main-content\"] div[class=\"module-items module-card-items\"] > div div[class=\"module-card-item-info\"] > div[class=\"module-card-item-title\"] > a",
-            "preferShorterName": true
-          },
           "channelFormatId": "index-grouped",
-          "selectorChannelFormatNoChannel": {
-            "selectEpisodes": "[id=\"panel1\"] > div[class=\"module-play-list\"] div > a",
-            "selectEpisodeLinks": "",
-            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
-          },
           "defaultResolution": "1080P",
           "defaultSubtitleLanguage": "CHS",
-          "onlySupportsPlayers": [],
           "filterByEpisodeSort": true,
           "filterBySubjectName": true,
-          "selectMedia": {
-            "distinguishSubjectName": true,
-            "distinguishChannelName": true
-          },
           "matchVideo": {
-            "enableNestedUrl": false,
-            "matchNestedUrl": "$^",
-            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-            "cookies": "quality=1080",
             "addHeadersToVideo": {
               "referer": ""
             },
+            "cookies": "quality=1080",
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
             "scanDomMediaUrls": true
+          },
+          "onlySupportsPlayers": [],
+          "rawBaseUrl": "",
+          "requestInterval": 3000,
+          "searchRemoveSpecial": true,
+          "searchUrl": "https://www.dmxq30.com/vodsearch/-------------.html?wd={keyword}",
+          "searchUseOnlyFirstWord": true,
+          "searchUseSubjectNamesCount": 1,
+          "selectMedia": {
+            "distinguishChannelName": true,
+            "distinguishSubjectName": true
           },
           "selectorChannelFormatFlattened": {
             "matchChannelName": "^(?<ch>.+)$",
@@ -866,7 +862,17 @@
             "selectEpisodeLinksFromList": "",
             "selectEpisodeLists": ".module-play-list-content",
             "selectEpisodesFromList": "a"
-          }
+          },
+          "selectorChannelFormatNoChannel": {
+            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+            "selectEpisodeLinks": "",
+            "selectEpisodes": "[id=\"panel1\"] > div[class=\"module-play-list\"] div > a"
+          },
+          "selectorSubjectFormatA": {
+            "preferShorterName": true,
+            "selectLists": "[id=\"main-content\"] div[class=\"module-items module-card-items\"] > div div[class=\"module-card-item-info\"] > div[class=\"module-card-item-title\"] > a"
+          },
+          "subjectFormatId": "a"
         },
         "tier": 1,
         "channelTiers": {}
@@ -878,7 +884,7 @@
       "version": 2,
       "arguments": {
         "name": "NeoSekai (需要梯子访问)",
-        "description": "站点 neosek.ai。（来源：AnimeFlow 规则 neosek v1.0.1，自动转换）",
+        "description": "[自动检测未通过：详情页 HTTP 404（https://neosek.ai/anime/{source}）（自动修复也失败：没有详情页内容可用来修复剧集选择器）] 站点 neosek.ai。（来源：AnimeFlow 规则 neosek v1.0.1，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-animeflow-neosek.png",
         "searchConfig": {
           "searchUseOnlyFirstWord": true,
@@ -920,7 +926,7 @@
             "scanDomMediaUrls": true
           }
         },
-        "tier": 3,
+        "tier": 4,
         "channelTiers": {}
       },
       "clientVersions": ">=6.3.0"
@@ -931,7 +937,7 @@
       "version": 2,
       "arguments": {
         "name": "动漫KIKU",
-        "description": "[选择器已自动修复] 站点 dmmiku.com。（来源：AnimeFlow 规则 yishijie v1.0.0，自动转换）",
+        "description": "站点 dmmiku.com。（来源：AnimeFlow 规则 yishijie v1.0.0，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-animeflow-yishijie.png",
         "searchConfig": {
           "searchUseOnlyFirstWord": true,
@@ -942,12 +948,12 @@
           "searchUrl": "https://www.dmmiku.com/index.php/vod/search.html?wd={keyword}&submit=",
           "subjectFormatId": "a",
           "selectorSubjectFormatA": {
-            "selectLists": "h4 a[href*='/vod/']",
+            "selectLists": "ul[class=\"vodlist clearfix\"] > li div:nth-of-type(2) > h4 > a",
             "preferShorterName": true
           },
           "channelFormatId": "no-channel",
           "selectorChannelFormatNoChannel": {
-            "selectEpisodes": ".content_playlist a",
+            "selectEpisodes": "div[class=\"play_source\"] > div:nth-of-type(2) > div:nth-of-type(3) ul > li > a",
             "selectEpisodeLinks": "",
             "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
           },
@@ -976,83 +982,32 @@
       }
     },
     {
-      "arguments": {
-        "channelTiers": {},
-        "description": "站点 lzizy.net。（来源：自动学习 lzizy）",
-        "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-lzizy.png",
-        "name": "lzizy",
-        "searchConfig": {
-          "channelFormatId": "no-channel",
-          "defaultResolution": "1080P",
-          "defaultSubtitleLanguage": "CHS",
-          "filterByEpisodeSort": true,
-          "filterBySubjectName": true,
-          "matchVideo": {
-            "addHeadersToVideo": {
-              "referer": "https://lzizy.net/"
-            },
-            "cookies": "quality=1080",
-            "enableNestedUrl": false,
-            "matchNestedUrl": "$^",
-            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-            "scanDomMediaUrls": true
-          },
-          "onlySupportsPlayers": [],
-          "rawBaseUrl": "https://lzizy.net",
-          "requestInterval": 3000,
-          "searchRemoveSpecial": true,
-          "searchUrl": "https://lzizy.net/index.php/vod/search.html?wd={keyword}",
-          "searchUseOnlyFirstWord": true,
-          "searchUseSubjectNamesCount": 1,
-          "selectMedia": {
-            "distinguishChannelName": false,
-            "distinguishSubjectName": true
-          },
-          "selectorChannelFormatNoChannel": {
-            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
-            "selectEpisodeLinks": "",
-            "selectEpisodes": ".playlist a"
-          },
-          "selectorSubjectFormatA": {
-            "preferShorterName": true,
-            "selectLists": "a[href*='/detail/']"
-          },
-          "subjectFormatId": "a",
-          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
-        },
-        "tier": 1
-      },
-      "factoryId": "web-selector",
       "id": "aniyuan-lzizy",
-      "version": 2
-    },
-    {
-      "id": "aniyuan-9ciyuan",
       "factoryId": "web-selector",
       "version": 2,
       "arguments": {
-        "name": "9ciyuan (jcydm1.com)",
-        "description": "[选择器已自动修复] 站点 jcydm1.com。（来源：纯纯看番社区源 kazumi-9ciyuan v1.3.1，自动转换）",
-        "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-9ciyuan.png",
+        "name": "lzizy",
+        "description": "站点 lzizy.net。（来源：自动学习 lzizy）",
+        "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-lzizy.png",
         "searchConfig": {
+          "searchUrl": "https://lzizy.net/index.php/vod/search.html?wd={keyword}",
           "searchUseOnlyFirstWord": true,
           "searchRemoveSpecial": true,
           "searchUseSubjectNamesCount": 1,
-          "rawBaseUrl": "",
+          "rawBaseUrl": "https://lzizy.net",
           "requestInterval": 3000,
-          "searchUrl": "https://www.jcydm1.com/index.php/vod/search.html?wd={keyword}",
           "subjectFormatId": "a",
-          "selectorSubjectFormatIndexed": {
-            "selectNames": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(1) div div:nth-of-type(2) > div:nth-of-type(1) > a > strong",
-            "selectLinks": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(1) div div:nth-of-type(3) > a:nth-of-type(2)",
+          "selectorSubjectFormatA": {
+            "selectLists": "a[href*='/detail/']",
             "preferShorterName": true
           },
-          "channelFormatId": "index-grouped",
+          "channelFormatId": "no-channel",
           "selectorChannelFormatNoChannel": {
-            "selectEpisodes": "#panel1 a",
+            "selectEpisodes": ".playlist a",
             "selectEpisodeLinks": "",
             "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
           },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",
           "defaultResolution": "1080P",
           "defaultSubtitleLanguage": "CHS",
           "onlySupportsPlayers": [],
@@ -1060,7 +1015,7 @@
           "filterBySubjectName": true,
           "selectMedia": {
             "distinguishSubjectName": true,
-            "distinguishChannelName": true
+            "distinguishChannelName": false
           },
           "matchVideo": {
             "enableNestedUrl": false,
@@ -1068,13 +1023,49 @@
             "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
             "cookies": "quality=1080",
             "addHeadersToVideo": {
-              "referer": ""
+              "referer": "https://lzizy.net/"
             },
             "scanDomMediaUrls": true
+          }
+        },
+        "tier": 1,
+        "channelTiers": {}
+      }
+    },
+    {
+      "id": "aniyuan-9ciyuan",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "9ciyuan (jcydm1.com)",
+        "description": "站点 jcydm1.com。（来源：纯纯看番社区源 kazumi-9ciyuan v1.3.1，自动转换）",
+        "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-9ciyuan.png",
+        "searchConfig": {
+          "channelFormatId": "index-grouped",
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "filterByEpisodeSort": true,
+          "filterBySubjectName": true,
+          "matchVideo": {
+            "addHeadersToVideo": {
+              "referer": ""
+            },
+            "cookies": "quality=1080",
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
+            "scanDomMediaUrls": true
           },
-          "selectorSubjectFormatA": {
-            "selectLists": ".module-card-item-title a[href*='/vod/']",
-            "preferShorterName": true
+          "onlySupportsPlayers": [],
+          "rawBaseUrl": "",
+          "requestInterval": 3000,
+          "searchRemoveSpecial": true,
+          "searchUrl": "https://www.jcydm1.com/index.php/vod/search.html?wd={keyword}",
+          "searchUseOnlyFirstWord": true,
+          "searchUseSubjectNamesCount": 1,
+          "selectMedia": {
+            "distinguishChannelName": true,
+            "distinguishSubjectName": true
           },
           "selectorChannelFormatFlattened": {
             "matchChannelName": "^(?<ch>.+)$",
@@ -1083,7 +1074,22 @@
             "selectEpisodeLinksFromList": "",
             "selectEpisodeLists": ".module-play-list-content",
             "selectEpisodesFromList": "a"
-          }
+          },
+          "selectorChannelFormatNoChannel": {
+            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+            "selectEpisodeLinks": "",
+            "selectEpisodes": "#panel1 a"
+          },
+          "selectorSubjectFormatA": {
+            "preferShorterName": true,
+            "selectLists": ".module-card-item-title a[href*='/vod/']"
+          },
+          "selectorSubjectFormatIndexed": {
+            "preferShorterName": true,
+            "selectLinks": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(1) div div:nth-of-type(3) > a:nth-of-type(2)",
+            "selectNames": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(1) div div:nth-of-type(2) > div:nth-of-type(1) > a > strong"
+          },
+          "subjectFormatId": "a"
         },
         "tier": 1,
         "channelTiers": {}
@@ -1199,43 +1205,31 @@
         "description": "站点 sbdl.cc。（来源：Kazumi 规则 dalvdm v1.2，自动转换）",
         "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-dalvdm.png",
         "searchConfig": {
-          "searchUseOnlyFirstWord": true,
-          "searchRemoveSpecial": true,
-          "searchUseSubjectNamesCount": 1,
-          "rawBaseUrl": "",
-          "requestInterval": 3000,
-          "searchUrl": "https://www.sbdl.cc/index.php/ajax/suggest?mid=1&wd={keyword}",
-          "subjectFormatId": "json-path-indexed",
-          "selectorSubjectFormatJsonPathIndexed": {
-            "selectLinks": "$.list[*]['id']",
-            "selectNames": "$.list[*]['name']",
-            "linkTemplate": "/index.php/vod/detail/id/{value}.html",
-            "preferShorterName": true
-          },
           "channelFormatId": "index-grouped",
-          "selectorChannelFormatNoChannel": {
-            "selectEpisodes": "div[id^=\"playlist\"][class*=\"lists-box\"] a[href*=\"/index.php/vod/play/\"]",
-            "selectEpisodeLinks": "",
-            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
-          },
           "defaultResolution": "1080P",
           "defaultSubtitleLanguage": "CHS",
-          "onlySupportsPlayers": [],
           "filterByEpisodeSort": true,
           "filterBySubjectName": true,
-          "selectMedia": {
-            "distinguishSubjectName": true,
-            "distinguishChannelName": true
-          },
           "matchVideo": {
-            "enableNestedUrl": false,
-            "matchNestedUrl": "$^",
-            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-            "cookies": "quality=1080",
             "addHeadersToVideo": {
               "referer": ""
             },
+            "cookies": "quality=1080",
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
             "scanDomMediaUrls": true
+          },
+          "onlySupportsPlayers": [],
+          "rawBaseUrl": "",
+          "requestInterval": 3000,
+          "searchRemoveSpecial": true,
+          "searchUrl": "https://www.sbdl.cc/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "searchUseOnlyFirstWord": true,
+          "searchUseSubjectNamesCount": 1,
+          "selectMedia": {
+            "distinguishChannelName": true,
+            "distinguishSubjectName": true
           },
           "selectorChannelFormatFlattened": {
             "matchChannelName": "^(?<ch>.+)$",
@@ -1244,14 +1238,22 @@
             "selectEpisodeLinksFromList": "",
             "selectEpisodeLists": "div[id^=\"playlist\"][class*=\"lists-box\"]",
             "selectEpisodesFromList": "a"
-          }
+          },
+          "selectorChannelFormatNoChannel": {
+            "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+            "selectEpisodeLinks": "",
+            "selectEpisodes": "div[id^=\"playlist\"][class*=\"lists-box\"] a[href*=\"/index.php/vod/play/\"]"
+          },
+          "selectorSubjectFormatJsonPathIndexed": {
+            "linkTemplate": "/index.php/vod/detail/id/{value}.html",
+            "preferShorterName": true,
+            "selectLinks": "$.list[*]['id']",
+            "selectNames": "$.list[*]['name']"
+          },
+          "subjectFormatId": "json-path-indexed"
         },
         "tier": 1,
-        "channelTiers": {
-          "默认线路": 5,
-          "高速线路2": 5,
-          "超清专线": 5
-        }
+        "channelTiers": {}
       },
       "clientVersions": ">=6.3.0"
     },
@@ -1827,7 +1829,7 @@
               "scanDomMediaUrls": true
             }
           },
-          "tier": 2,
+          "tier": 1,
           "channelTiers": {}
         }
       },
@@ -1948,8 +1950,8 @@
         "factoryId": "web-selector",
         "version": 2,
         "arguments": {
-          "name": "月之祠",
-          "description": "站点 moonci.com。（来源：AnimeFlow 规则 moonci v1.0.0，自动转换）",
+          "name": "moonci",
+          "description": "站点 moonci.com。（来源：Kazumi 规则 moonci v1.1，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-moonci.png",
           "searchConfig": {
             "searchUseOnlyFirstWord": true,
@@ -1957,15 +1959,17 @@
             "searchUseSubjectNamesCount": 1,
             "rawBaseUrl": "",
             "requestInterval": 3000,
-            "searchUrl": "https://www.moonci.com/search/-------------.html?wd={keyword}",
-            "subjectFormatId": "a",
-            "selectorSubjectFormatA": {
-              "selectLists": "ul[class*=\"hl-one-list\"] > li[class*=\"hl-list-item\"] div[class=\"hl-item-content\"] > div:nth-of-type(1) > a",
+            "searchUrl": "https://www.moonci.com/index.php/ajax/suggest?mid=1&wd={keyword}",
+            "subjectFormatId": "json-path-indexed",
+            "selectorSubjectFormatJsonPathIndexed": {
+              "selectLinks": "$.list[*]['id']",
+              "selectNames": "$.list[*]['name']",
+              "linkTemplate": "/anime/{value}.html",
               "preferShorterName": true
             },
             "channelFormatId": "index-grouped",
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "div[class=\"hl-play-source hl-hidden\"] div[class=\"hl-tabs-box hl-fadeIn\"] ul a",
+              "selectEpisodes": "div[class*=\"hl-play-source\"] ul[class*=\"hl-plays-list\"] a[href*=\"/play/\"]",
               "selectEpisodeLinks": "",
               "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
             },
@@ -1991,17 +1995,19 @@
             "selectorChannelFormatFlattened": {
               "matchChannelName": "^(?<ch>.+)$",
               "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
-              "selectChannelNames": ".hl-rb-tips span.hl-text-site",
+              "selectChannelNames": ".hl-plays-from .hl-tabs-btn",
               "selectEpisodeLinksFromList": "",
-              "selectEpisodeLists": ".hl-tabs-box .hl-list-wrap",
+              "selectEpisodeLists": "#playlist .hl-tabs-box",
               "selectEpisodesFromList": "a"
             }
           },
           "tier": 1,
           "channelTiers": {
+            "X.2": 5,
             "X.3": 5
           }
-        }
+        },
+        "clientVersions": ">=6.3.0"
       },
       {
         "id": "aniyuan-xigua",
@@ -2099,9 +2105,7 @@
             }
           },
           "tier": 1,
-          "channelTiers": {
-            "X.": 5
-          }
+          "channelTiers": {}
         }
       },
       {
@@ -2169,7 +2173,7 @@
         "version": 2,
         "arguments": {
           "name": "动漫共和国 (应该只是个蹭热度的网站)",
-          "description": "站点 dmghg1.com。（来源：AnimeFlow 规则 dmghg v1.0.4，自动转换）",
+          "description": "[选择器已自动修复] 站点 dmghg1.com。（来源：AnimeFlow 规则 dmghg v1.0.4，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-animeflow-dmghg.png",
           "searchConfig": {
             "searchUseOnlyFirstWord": true,
@@ -2178,7 +2182,7 @@
             "rawBaseUrl": "",
             "requestInterval": 3000,
             "searchUrl": "https://dmghg1.com/index.php/vod/search.html?wd={keyword}",
-            "subjectFormatId": "indexed",
+            "subjectFormatId": "a",
             "selectorSubjectFormatIndexed": {
               "selectNames": "div[class=\"module-main module-page\"] > div:nth-of-type(1) > div div:nth-of-type(2) > div:nth-of-type(1) strong",
               "selectLinks": "div[class=\"module-main module-page\"] > div:nth-of-type(1) > div a",
@@ -2186,7 +2190,7 @@
             },
             "channelFormatId": "index-grouped",
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "div[class=\"module-play-list\"] a",
+              "selectEpisodes": "#panel1 a",
               "selectEpisodeLinks": "",
               "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
             },
@@ -2208,6 +2212,10 @@
                 "referer": ""
               },
               "scanDomMediaUrls": true
+            },
+            "selectorSubjectFormatA": {
+              "selectLists": ".module-card-item-title a[href*='/vod/']",
+              "preferShorterName": true
             },
             "selectorChannelFormatFlattened": {
               "selectChannelNames": ".module-tab-item.tab-item span",
@@ -2231,41 +2239,31 @@
           "description": "站点 dmxq30.com。（来源：AnimeFlow 规则 dmxq v1.0.0，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-animeflow-dmxq.png",
           "searchConfig": {
-            "searchUseOnlyFirstWord": true,
-            "searchRemoveSpecial": true,
-            "searchUseSubjectNamesCount": 1,
-            "rawBaseUrl": "",
-            "requestInterval": 3000,
-            "searchUrl": "https://www.dmxq30.com/vodsearch/-------------.html?wd={keyword}",
-            "subjectFormatId": "a",
-            "selectorSubjectFormatA": {
-              "selectLists": "[id=\"main-content\"] div[class=\"module-items module-card-items\"] > div div[class=\"module-card-item-info\"] > div[class=\"module-card-item-title\"] > a",
-              "preferShorterName": true
-            },
             "channelFormatId": "index-grouped",
-            "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "[id=\"panel1\"] > div[class=\"module-play-list\"] div > a",
-              "selectEpisodeLinks": "",
-              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
-            },
             "defaultResolution": "1080P",
             "defaultSubtitleLanguage": "CHS",
-            "onlySupportsPlayers": [],
             "filterByEpisodeSort": true,
             "filterBySubjectName": true,
-            "selectMedia": {
-              "distinguishSubjectName": true,
-              "distinguishChannelName": true
-            },
             "matchVideo": {
-              "enableNestedUrl": false,
-              "matchNestedUrl": "$^",
-              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-              "cookies": "quality=1080",
               "addHeadersToVideo": {
                 "referer": ""
               },
+              "cookies": "quality=1080",
+              "enableNestedUrl": false,
+              "matchNestedUrl": "$^",
+              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
               "scanDomMediaUrls": true
+            },
+            "onlySupportsPlayers": [],
+            "rawBaseUrl": "",
+            "requestInterval": 3000,
+            "searchRemoveSpecial": true,
+            "searchUrl": "https://www.dmxq30.com/vodsearch/-------------.html?wd={keyword}",
+            "searchUseOnlyFirstWord": true,
+            "searchUseSubjectNamesCount": 1,
+            "selectMedia": {
+              "distinguishChannelName": true,
+              "distinguishSubjectName": true
             },
             "selectorChannelFormatFlattened": {
               "matchChannelName": "^(?<ch>.+)$",
@@ -2274,7 +2272,17 @@
               "selectEpisodeLinksFromList": "",
               "selectEpisodeLists": ".module-play-list-content",
               "selectEpisodesFromList": "a"
-            }
+            },
+            "selectorChannelFormatNoChannel": {
+              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+              "selectEpisodeLinks": "",
+              "selectEpisodes": "[id=\"panel1\"] > div[class=\"module-play-list\"] div > a"
+            },
+            "selectorSubjectFormatA": {
+              "preferShorterName": true,
+              "selectLists": "[id=\"main-content\"] div[class=\"module-items module-card-items\"] > div div[class=\"module-card-item-info\"] > div[class=\"module-card-item-title\"] > a"
+            },
+            "subjectFormatId": "a"
           },
           "tier": 1,
           "channelTiers": {}
@@ -2286,7 +2294,7 @@
         "version": 2,
         "arguments": {
           "name": "NeoSekai (需要梯子访问)",
-          "description": "站点 neosek.ai。（来源：AnimeFlow 规则 neosek v1.0.1，自动转换）",
+          "description": "[自动检测未通过：详情页 HTTP 404（https://neosek.ai/anime/{source}）（自动修复也失败：没有详情页内容可用来修复剧集选择器）] 站点 neosek.ai。（来源：AnimeFlow 规则 neosek v1.0.1，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-animeflow-neosek.png",
           "searchConfig": {
             "searchUseOnlyFirstWord": true,
@@ -2328,7 +2336,7 @@
               "scanDomMediaUrls": true
             }
           },
-          "tier": 3,
+          "tier": 4,
           "channelTiers": {}
         },
         "clientVersions": ">=6.3.0"
@@ -2339,7 +2347,7 @@
         "version": 2,
         "arguments": {
           "name": "动漫KIKU",
-          "description": "[选择器已自动修复] 站点 dmmiku.com。（来源：AnimeFlow 规则 yishijie v1.0.0，自动转换）",
+          "description": "站点 dmmiku.com。（来源：AnimeFlow 规则 yishijie v1.0.0，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-animeflow-yishijie.png",
           "searchConfig": {
             "searchUseOnlyFirstWord": true,
@@ -2350,12 +2358,12 @@
             "searchUrl": "https://www.dmmiku.com/index.php/vod/search.html?wd={keyword}&submit=",
             "subjectFormatId": "a",
             "selectorSubjectFormatA": {
-              "selectLists": "h4 a[href*='/vod/']",
+              "selectLists": "ul[class=\"vodlist clearfix\"] > li div:nth-of-type(2) > h4 > a",
               "preferShorterName": true
             },
             "channelFormatId": "no-channel",
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": ".content_playlist a",
+              "selectEpisodes": "div[class=\"play_source\"] > div:nth-of-type(2) > div:nth-of-type(3) ul > li > a",
               "selectEpisodeLinks": "",
               "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
             },
@@ -2384,83 +2392,32 @@
         }
       },
       {
-        "arguments": {
-          "channelTiers": {},
-          "description": "站点 lzizy.net。（来源：自动学习 lzizy）",
-          "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-lzizy.png",
-          "name": "lzizy",
-          "searchConfig": {
-            "channelFormatId": "no-channel",
-            "defaultResolution": "1080P",
-            "defaultSubtitleLanguage": "CHS",
-            "filterByEpisodeSort": true,
-            "filterBySubjectName": true,
-            "matchVideo": {
-              "addHeadersToVideo": {
-                "referer": "https://lzizy.net/"
-              },
-              "cookies": "quality=1080",
-              "enableNestedUrl": false,
-              "matchNestedUrl": "$^",
-              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-              "scanDomMediaUrls": true
-            },
-            "onlySupportsPlayers": [],
-            "rawBaseUrl": "https://lzizy.net",
-            "requestInterval": 3000,
-            "searchRemoveSpecial": true,
-            "searchUrl": "https://lzizy.net/index.php/vod/search.html?wd={keyword}",
-            "searchUseOnlyFirstWord": true,
-            "searchUseSubjectNamesCount": 1,
-            "selectMedia": {
-              "distinguishChannelName": false,
-              "distinguishSubjectName": true
-            },
-            "selectorChannelFormatNoChannel": {
-              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
-              "selectEpisodeLinks": "",
-              "selectEpisodes": ".playlist a"
-            },
-            "selectorSubjectFormatA": {
-              "preferShorterName": true,
-              "selectLists": "a[href*='/detail/']"
-            },
-            "subjectFormatId": "a",
-            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
-          },
-          "tier": 1
-        },
-        "factoryId": "web-selector",
         "id": "aniyuan-lzizy",
-        "version": 2
-      },
-      {
-        "id": "aniyuan-9ciyuan",
         "factoryId": "web-selector",
         "version": 2,
         "arguments": {
-          "name": "9ciyuan (jcydm1.com)",
-          "description": "[选择器已自动修复] 站点 jcydm1.com。（来源：纯纯看番社区源 kazumi-9ciyuan v1.3.1，自动转换）",
-          "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-9ciyuan.png",
+          "name": "lzizy",
+          "description": "站点 lzizy.net。（来源：自动学习 lzizy）",
+          "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-lzizy.png",
           "searchConfig": {
+            "searchUrl": "https://lzizy.net/index.php/vod/search.html?wd={keyword}",
             "searchUseOnlyFirstWord": true,
             "searchRemoveSpecial": true,
             "searchUseSubjectNamesCount": 1,
-            "rawBaseUrl": "",
+            "rawBaseUrl": "https://lzizy.net",
             "requestInterval": 3000,
-            "searchUrl": "https://www.jcydm1.com/index.php/vod/search.html?wd={keyword}",
             "subjectFormatId": "a",
-            "selectorSubjectFormatIndexed": {
-              "selectNames": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(1) div div:nth-of-type(2) > div:nth-of-type(1) > a > strong",
-              "selectLinks": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(1) div div:nth-of-type(3) > a:nth-of-type(2)",
+            "selectorSubjectFormatA": {
+              "selectLists": "a[href*='/detail/']",
               "preferShorterName": true
             },
-            "channelFormatId": "index-grouped",
+            "channelFormatId": "no-channel",
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "#panel1 a",
+              "selectEpisodes": ".playlist a",
               "selectEpisodeLinks": "",
               "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
             },
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",
             "defaultResolution": "1080P",
             "defaultSubtitleLanguage": "CHS",
             "onlySupportsPlayers": [],
@@ -2468,7 +2425,7 @@
             "filterBySubjectName": true,
             "selectMedia": {
               "distinguishSubjectName": true,
-              "distinguishChannelName": true
+              "distinguishChannelName": false
             },
             "matchVideo": {
               "enableNestedUrl": false,
@@ -2476,13 +2433,49 @@
               "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
               "cookies": "quality=1080",
               "addHeadersToVideo": {
-                "referer": ""
+                "referer": "https://lzizy.net/"
               },
               "scanDomMediaUrls": true
+            }
+          },
+          "tier": 1,
+          "channelTiers": {}
+        }
+      },
+      {
+        "id": "aniyuan-9ciyuan",
+        "factoryId": "web-selector",
+        "version": 2,
+        "arguments": {
+          "name": "9ciyuan (jcydm1.com)",
+          "description": "站点 jcydm1.com。（来源：纯纯看番社区源 kazumi-9ciyuan v1.3.1，自动转换）",
+          "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-9ciyuan.png",
+          "searchConfig": {
+            "channelFormatId": "index-grouped",
+            "defaultResolution": "1080P",
+            "defaultSubtitleLanguage": "CHS",
+            "filterByEpisodeSort": true,
+            "filterBySubjectName": true,
+            "matchVideo": {
+              "addHeadersToVideo": {
+                "referer": ""
+              },
+              "cookies": "quality=1080",
+              "enableNestedUrl": false,
+              "matchNestedUrl": "$^",
+              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
+              "scanDomMediaUrls": true
             },
-            "selectorSubjectFormatA": {
-              "selectLists": ".module-card-item-title a[href*='/vod/']",
-              "preferShorterName": true
+            "onlySupportsPlayers": [],
+            "rawBaseUrl": "",
+            "requestInterval": 3000,
+            "searchRemoveSpecial": true,
+            "searchUrl": "https://www.jcydm1.com/index.php/vod/search.html?wd={keyword}",
+            "searchUseOnlyFirstWord": true,
+            "searchUseSubjectNamesCount": 1,
+            "selectMedia": {
+              "distinguishChannelName": true,
+              "distinguishSubjectName": true
             },
             "selectorChannelFormatFlattened": {
               "matchChannelName": "^(?<ch>.+)$",
@@ -2491,7 +2484,22 @@
               "selectEpisodeLinksFromList": "",
               "selectEpisodeLists": ".module-play-list-content",
               "selectEpisodesFromList": "a"
-            }
+            },
+            "selectorChannelFormatNoChannel": {
+              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+              "selectEpisodeLinks": "",
+              "selectEpisodes": "#panel1 a"
+            },
+            "selectorSubjectFormatA": {
+              "preferShorterName": true,
+              "selectLists": ".module-card-item-title a[href*='/vod/']"
+            },
+            "selectorSubjectFormatIndexed": {
+              "preferShorterName": true,
+              "selectLinks": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(1) div div:nth-of-type(3) > a:nth-of-type(2)",
+              "selectNames": "div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(1) div div:nth-of-type(2) > div:nth-of-type(1) > a > strong"
+            },
+            "subjectFormatId": "a"
           },
           "tier": 1,
           "channelTiers": {}
@@ -2607,43 +2615,31 @@
           "description": "站点 sbdl.cc。（来源：Kazumi 规则 dalvdm v1.2，自动转换）",
           "iconUrl": "https://raw.githubusercontent.com/nlhaiuy/aniyuan/main/icons/aniyuan-dalvdm.png",
           "searchConfig": {
-            "searchUseOnlyFirstWord": true,
-            "searchRemoveSpecial": true,
-            "searchUseSubjectNamesCount": 1,
-            "rawBaseUrl": "",
-            "requestInterval": 3000,
-            "searchUrl": "https://www.sbdl.cc/index.php/ajax/suggest?mid=1&wd={keyword}",
-            "subjectFormatId": "json-path-indexed",
-            "selectorSubjectFormatJsonPathIndexed": {
-              "selectLinks": "$.list[*]['id']",
-              "selectNames": "$.list[*]['name']",
-              "linkTemplate": "/index.php/vod/detail/id/{value}.html",
-              "preferShorterName": true
-            },
             "channelFormatId": "index-grouped",
-            "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "div[id^=\"playlist\"][class*=\"lists-box\"] a[href*=\"/index.php/vod/play/\"]",
-              "selectEpisodeLinks": "",
-              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)"
-            },
             "defaultResolution": "1080P",
             "defaultSubtitleLanguage": "CHS",
-            "onlySupportsPlayers": [],
             "filterByEpisodeSort": true,
             "filterBySubjectName": true,
-            "selectMedia": {
-              "distinguishSubjectName": true,
-              "distinguishChannelName": true
-            },
             "matchVideo": {
-              "enableNestedUrl": false,
-              "matchNestedUrl": "$^",
-              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
-              "cookies": "quality=1080",
               "addHeadersToVideo": {
                 "referer": ""
               },
+              "cookies": "quality=1080",
+              "enableNestedUrl": false,
+              "matchNestedUrl": "$^",
+              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/alisg\\/)|(\\/video\\/.*mime_type=video)",
               "scanDomMediaUrls": true
+            },
+            "onlySupportsPlayers": [],
+            "rawBaseUrl": "",
+            "requestInterval": 3000,
+            "searchRemoveSpecial": true,
+            "searchUrl": "https://www.sbdl.cc/index.php/ajax/suggest?mid=1&wd={keyword}",
+            "searchUseOnlyFirstWord": true,
+            "searchUseSubjectNamesCount": 1,
+            "selectMedia": {
+              "distinguishChannelName": true,
+              "distinguishSubjectName": true
             },
             "selectorChannelFormatFlattened": {
               "matchChannelName": "^(?<ch>.+)$",
@@ -2652,14 +2648,22 @@
               "selectEpisodeLinksFromList": "",
               "selectEpisodeLists": "div[id^=\"playlist\"][class*=\"lists-box\"]",
               "selectEpisodesFromList": "a"
-            }
+            },
+            "selectorChannelFormatNoChannel": {
+              "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
+              "selectEpisodeLinks": "",
+              "selectEpisodes": "div[id^=\"playlist\"][class*=\"lists-box\"] a[href*=\"/index.php/vod/play/\"]"
+            },
+            "selectorSubjectFormatJsonPathIndexed": {
+              "linkTemplate": "/index.php/vod/detail/id/{value}.html",
+              "preferShorterName": true,
+              "selectLinks": "$.list[*]['id']",
+              "selectNames": "$.list[*]['name']"
+            },
+            "subjectFormatId": "json-path-indexed"
           },
           "tier": 1,
-          "channelTiers": {
-            "默认线路": 5,
-            "高速线路2": 5,
-            "超清专线": 5
-          }
+          "channelTiers": {}
         },
         "clientVersions": ">=6.3.0"
       },

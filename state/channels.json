@@ -244,7 +244,7 @@
    "selectEpisodeLists": ".module-play-list-content",
    "selectEpisodesFromList": "a"
   },
-  "for": "v2|dmghg1.com|div[class=\"module-play-list\"] a",
+  "for": "v2|dmghg1.com|#panel1 a",
   "origin": "0550e7f7daab58d7",
   "search_config": {
    "channelFormatId": "index-grouped",
@@ -284,14 +284,18 @@
    "selectorChannelFormatNoChannel": {
     "matchEpisodeSortFromName": "(第\\s*(?<ep>.+?)\\s*[话集])|(\\d+)",
     "selectEpisodeLinks": "",
-    "selectEpisodes": "div[class=\"module-play-list\"] a"
+    "selectEpisodes": "#panel1 a"
+   },
+   "selectorSubjectFormatA": {
+    "preferShorterName": true,
+    "selectLists": ".module-card-item-title a[href*='/vod/']"
    },
    "selectorSubjectFormatIndexed": {
     "preferShorterName": true,
     "selectLinks": "div[class=\"module-main module-page\"] > div:nth-of-type(1) > div a",
     "selectNames": "div[class=\"module-main module-page\"] > div:nth-of-type(1) > div div:nth-of-type(2) > div:nth-of-type(1) strong"
    },
-   "subjectFormatId": "indexed"
+   "subjectFormatId": "a"
   }
  },
  "animeflow:dmxq": {
